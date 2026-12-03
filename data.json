@@ -1,0 +1,198 @@
+{
+  "aboutData": {
+    "className": "9-\"E\" sinf",
+    "classYear": "2026/2027 o‘quv yili",
+    "schoolTitle": "5-maktab",
+    "schoolSub": "Bekobod shahri",
+    "teacherName": "Sultonova Ma'mura",
+    "teacherRole": "Sinf rahbari",
+    "description": "Xush kelibsiz! Bu yerda Toshkent viloyati, Bekobod shahar 5-sonli umumta'lim maktabining 9-\"E\" sinfi kundalik hayoti, esdalik rasm va videolari, dars jadvali hamda muhim e'lonlar jamlangan."
+  },
+  "scheduleData": [
+    {
+      "day": "Dushanba",
+      "lessons": [
+        {
+          "subject": "Kelajak soati",
+          "teacher": "Sultonova M.D."
+        },
+        {
+          "subject": "Jismoniy tarbiya",
+          "teacher": "Xodjanazarov A. / Sadullayev S.S."
+        },
+        {
+          "subject": "Ona tili",
+          "teacher": "Fayziyeva Z.T."
+        },
+        {
+          "subject": "Informatika",
+          "teacher": "Abdukasimov A.M. / Karimova I.Y."
+        },
+        {
+          "subject": "Algebra",
+          "teacher": "Omanov Z.Y."
+        },
+        {
+          "subject": "Ingliz tili",
+          "teacher": "Azamjonov B.U. / Umarova G.X."
+        }
+      ]
+    },
+    {
+      "day": "Seshanba",
+      "lessons": [
+        {
+          "subject": "O‘zbekiston tarixi",
+          "teacher": ""
+        },
+        {
+          "subject": "Texnologiya",
+          "teacher": "Xudaykulova M.R. / O‘rozmatov M.E."
+        },
+        {
+          "subject": "Kimyo",
+          "teacher": "Turonova M.I."
+        },
+        {
+          "subject": "Jismoniy tarbiya",
+          "teacher": "Xodjanazarov A. / Sadullayev S.S."
+        },
+        {
+          "subject": "Biologiya",
+          "teacher": "Urisheva M.G."
+        },
+        {
+          "subject": "Algebra",
+          "teacher": "Omanov Z.Y."
+        }
+      ]
+    },
+    {
+      "day": "Chorshanba",
+      "lessons": [
+        {
+          "subject": "Ingliz tili",
+          "teacher": "Umarova G.X. / Azamjonov B.U."
+        },
+        {
+          "subject": "Algebra",
+          "teacher": "Omanov Z.Y."
+        },
+        {
+          "subject": "Ona tili",
+          "teacher": "Fayziyeva Z.T."
+        },
+        {
+          "subject": "Rus tili (n)",
+          "teacher": "Eshankulov N.X. / Karimbayev U.O."
+        },
+        {
+          "subject": "Adabiyot",
+          "teacher": "Fayziyeva Z.T."
+        }
+      ]
+    },
+    {
+      "day": "Payshanba",
+      "lessons": [
+        {
+          "subject": "Ona tili",
+          "teacher": "Fayziyeva Z.T."
+        },
+        {
+          "subject": "Davlat va huquq asoslari",
+          "teacher": "Salimbayev U.B."
+        },
+        {
+          "subject": "Rus tili (n)",
+          "teacher": "Eshankulov N.X. / Karimbayev U.O."
+        },
+        {
+          "subject": "Tarbiya",
+          "teacher": "Mirzayeva B.X."
+        },
+        {
+          "subject": "Geografiya",
+          "teacher": "Goyipov T.S."
+        },
+        {
+          "subject": "Fizika",
+          "teacher": "Sultonova M.D."
+        }
+      ]
+    },
+    {
+      "day": "Juma",
+      "lessons": [
+        {
+          "subject": "Ona tili",
+          "teacher": "Fayziyeva Z.T."
+        },
+        {
+          "subject": "Geometriya",
+          "teacher": "Omanov Z.Y."
+        },
+        {
+          "subject": "Chizmachilik",
+          "teacher": "Kasimova D.F."
+        },
+        {
+          "subject": "Fizika",
+          "teacher": "Sultonova M.D."
+        },
+        {
+          "subject": "Informatika",
+          "teacher": "Karimova I.Y. / Abdukasimov A.M."
+        },
+        {
+          "subject": "Kimyo",
+          "teacher": "Turonova M.I."
+        }
+      ]
+    },
+    {
+      "day": "Shanba",
+      "lessons": [
+        {
+          "subject": "Geografiya",
+          "teacher": "Goyipov T.S."
+        },
+        {
+          "subject": "Geometriya",
+          "teacher": "Omanov Z.Y."
+        },
+        {
+          "subject": "O‘zbekiston tarixi",
+          "teacher": ""
+        },
+        {
+          "subject": "Jahon tarixi",
+          "teacher": "Matoboyeva D.A."
+        },
+        {
+          "subject": "Biologiya",
+          "teacher": "Urisheva M.G."
+        },
+        {
+          "subject": "Ingliz tili",
+          "teacher": "Umarova G.X. / Azamjonov B.U."
+        }
+      ]
+    }
+  ],
+  "students": [
+    "1-o‘quvchi (Ism Familiya)",
+    "2-o‘quvchi (Ism Familiya)",
+    "3-o‘quvchi (Ism Familiya)",
+    "4-o‘quvchi (Ism Familiya)"
+  ],
+  "newsItems": [
+    {
+      "date": "2026-yil, Dekabr",
+      "title": "Yangi yil tadbiriga tayyorgarlik!",
+      "text": "Barcha sinfdoshlarimizni maktab tadbirida faol qatnashishga chorlaymiz."
+    }
+  ],
+  "mediaItems": [],
+  "updatedAt": "2026-12-03T17:24:19.019Z"
+}
