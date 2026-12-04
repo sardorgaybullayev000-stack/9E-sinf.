@@ -1109,6 +1109,10 @@
             header h1 { font-size: 1.35rem; }
         }
     </style>
+
+    <!-- Firebase SDK (Realtime Database) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 </head>
 <body>
 
@@ -1587,6 +1591,84 @@
     <div class="sync-toast" id="syncToast"></div>
 
     <script>
+        
+        // ==========================================
+        // FIREBASE REALTIME DATABASE (JONLI CHAT)
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyBgyNin-QnwllskvY-je17m9S_nD3t9LsQ4",
+            authDomain: "maktab-5.firebaseapp.com",
+            databaseURL: "https://maktab-5-default-rtdb.firebaseio.com",
+            projectId: "maktab-5",
+            storageBucket: "maktab-5.firebasestorage.app",
+            messagingSenderId: "38969573672",
+            appId: "1:38969573672:web:bda97d4e5e28b6bf7e101d",
+            measurementId: "G-T3PN1VLQML"
+        };
+
+        let fbDb = null;
+        let activeClassChatRef = null;
+        let teacherChatRef = null;
+
+        try {
+            if (window.firebase) {
+                const fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+                fbDb = firebase.database(fbApp);
+            }
+        } catch (e) {
+            console.warn('Firebase init error:', e);
+        }
+
+        function attachClassChatListener(classId) {
+            if (!fbDb || !classId) return;
+            if (activeClassChatRef) {
+                activeClassChatRef.off();
+                activeClassChatRef = null;
+            }
+            activeClassChatRef = fbDb.ref('chats/classes/' + classId);
+            activeClassChatRef.limitToLast(200).on('value', (snap) => {
+                const val = snap.val();
+                const list = [];
+                if (val && typeof val === 'object') {
+                    Object.keys(val).forEach((k) => {
+                        const item = val[k];
+                        if (item && typeof item === 'object') {
+                            list.push({ ...item, fbKey: k, id: item.id || k });
+                        }
+                    });
+                    list.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+                }
+                if (allClassesStore[classId]) {
+                    allClassesStore[classId].chatMessages = list;
+                    saveAllClassesStore();
+                }
+                if (currentClassId === classId) {
+                    renderChatMessages();
+                }
+            });
+        }
+
+        function attachTeacherChatListener() {
+            if (!fbDb || teacherChatRef) return;
+            teacherChatRef = fbDb.ref('chats/teachers');
+            teacherChatRef.limitToLast(200).on('value', (snap) => {
+                const val = snap.val();
+                const list = [];
+                if (val && typeof val === 'object') {
+                    Object.keys(val).forEach((k) => {
+                        const item = val[k];
+                        if (item && typeof item === 'object') {
+                            list.push({ ...item, fbKey: k, id: item.id || k });
+                        }
+                    });
+                    list.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+                }
+                teacherChatMessages = list;
+                localStorage.setItem('maktab5_teacher_chat_v1', JSON.stringify(teacherChatMessages));
+                renderTeacherChatMessages();
+            });
+        }
+
         // ==========================================
         // 1. HAR BIR SINF UCHUN ALOHIDA PAROL VA BAZA
         // ==========================================
@@ -1927,6 +2009,7 @@
 
             renderAboutView();
             renderChatMessages();
+            attachClassChatListener(classId);
             renderMediaGallery();
             renderSchedule();
             renderStudents();
@@ -1937,6 +2020,7 @@
         }
 
         function goHome() {
+            if (activeClassChatRef) { activeClassChatRef.off(); activeClassChatRef = null; }
             currentClassId = null;
             teachersUnlocked = false;
             document.getElementById('mainHeaderTitle').innerText = 'Bekobod shahar 5-maktab (9, 10, 11-SINF)';
@@ -2215,10 +2299,15 @@
             if (targetIdx < 0 || targetIdx >= cData.chatMessages.length) return;
             const targetMsg = cData.chatMessages[targetIdx];
             if (!myNameNorm || (targetMsg.sender || '').trim().toLowerCase() !== myNameNorm) return;
+            const fbKey = targetMsg.fbKey || (String(targetMsg.id || '').startsWith('-') ? targetMsg.id : null);
             cData.chatMessages.splice(targetIdx, 1);
             saveAllClassesStore();
             renderChatMessages();
-            pushAllToGitHub();
+            if (fbDb && fbKey) {
+                fbDb.ref('chats/classes/' + currentClassId + '/' + fbKey).remove().catch(() => {});
+            } else {
+                pushAllToGitHub();
+            }
             showSyncToast("🗑️ Xabar o‘chirildi", "ok");
         }
 
@@ -2230,10 +2319,15 @@
             if (targetIdx < 0 || targetIdx >= teacherChatMessages.length) return;
             const targetMsg = teacherChatMessages[targetIdx];
             if (!myNameNorm || (targetMsg.sender || '').trim().toLowerCase() !== myNameNorm) return;
+            const fbKey = targetMsg.fbKey || (String(targetMsg.id || '').startsWith('-') ? targetMsg.id : null);
             teacherChatMessages.splice(targetIdx, 1);
             localStorage.setItem('maktab5_teacher_chat_v1', JSON.stringify(teacherChatMessages));
             renderTeacherChatMessages();
-            pushAllToGitHub();
+            if (fbDb && fbKey) {
+                fbDb.ref('chats/teachers/' + fbKey).remove().catch(() => {});
+            } else {
+                pushAllToGitHub();
+            }
             showSyncToast("🗑️ Xabar o‘chirildi", "ok");
         }
 
@@ -2251,23 +2345,33 @@ function sendChatMessage() {
             const now = new Date();
             const timeStr = now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
 
-            const cData = getCurrentClassData();
-            if (!Array.isArray(cData.chatMessages)) cData.chatMessages = [];
-            cData.chatMessages.push({
+            const msgObj = {
                 id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 sender,
                 text,
-                time: timeStr
-            });
+                time: timeStr,
+                ts: Date.now()
+            };
 
-            if (cData.chatMessages.length > 200) {
-                cData.chatMessages = cData.chatMessages.slice(-200);
+            if (fbDb) {
+                const newRef = fbDb.ref('chats/classes/' + currentClassId).push();
+                msgObj.fbKey = newRef.key;
+                newRef.set(msgObj).catch(() => {
+                    showSyncToast("⚠️ Internet aloqasini tekshiring", "err");
+                });
+                msgInput.value = '';
+            } else {
+                const cData = getCurrentClassData();
+                if (!Array.isArray(cData.chatMessages)) cData.chatMessages = [];
+                cData.chatMessages.push(msgObj);
+                if (cData.chatMessages.length > 200) {
+                    cData.chatMessages = cData.chatMessages.slice(-200);
+                }
+                saveAllClassesStore();
+                msgInput.value = '';
+                renderChatMessages();
+                pushAllToGitHub();
             }
-
-            saveAllClassesStore();
-            msgInput.value = '';
-            renderChatMessages();
-            pushAllToGitHub();
         }
 
         function exitChatBack() {
@@ -2275,9 +2379,13 @@ function sendChatMessage() {
         }
 
         async function refreshChatNow() {
-            await loadSharedDataFromGitHub();
+            if (fbDb && currentClassId) {
+                attachClassChatListener(currentClassId);
+            } else {
+                await loadSharedDataFromGitHub();
+            }
             renderChatMessages();
-            showSyncToast("🔄 Chat yangilandi", "ok");
+            showSyncToast("🔄 Jonli chat ulangan", "ok");
         }
 
         setInterval(async () => {
@@ -2802,6 +2910,7 @@ function renderNews() {
             renderTeachers();
             renderTeacherNews();
             renderTeacherChatMessages();
+            attachTeacherChatListener();
             document.getElementById('teachersView').scrollTop = 0;
         }
 
@@ -2968,23 +3077,38 @@ function renderNews() {
             }
             if (!text) return;
             const timeStr = new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
-            teacherChatMessages.push({
+            const msgObj = {
                 id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 sender,
                 text,
-                time: timeStr
-            });
-            if (teacherChatMessages.length > 200) teacherChatMessages = teacherChatMessages.slice(-200);
-            localStorage.setItem('maktab5_teacher_chat_v1', JSON.stringify(teacherChatMessages));
-            input.value = '';
-            renderTeacherChatMessages();
-            pushAllToGitHub();
+                time: timeStr,
+                ts: Date.now()
+            };
+            if (fbDb) {
+                const newRef = fbDb.ref('chats/teachers').push();
+                msgObj.fbKey = newRef.key;
+                newRef.set(msgObj).catch(() => {
+                    showSyncToast("⚠️ Internet aloqasini tekshiring", "err");
+                });
+                input.value = '';
+            } else {
+                teacherChatMessages.push(msgObj);
+                if (teacherChatMessages.length > 200) teacherChatMessages = teacherChatMessages.slice(-200);
+                localStorage.setItem('maktab5_teacher_chat_v1', JSON.stringify(teacherChatMessages));
+                input.value = '';
+                renderTeacherChatMessages();
+                pushAllToGitHub();
+            }
         }
 
         async function refreshTeacherChatNow() {
-            await loadSharedDataFromGitHub();
+            if (fbDb) {
+                attachTeacherChatListener();
+            } else {
+                await loadSharedDataFromGitHub();
+            }
             renderTeacherChatMessages();
-            showSyncToast("🔄 Ustozlar chati yangilandi", "ok");
+            showSyncToast("🔄 Ustozlar jonli chati ulangan", "ok");
         }
 
         function renderTeachers() {
