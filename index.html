@@ -2270,12 +2270,20 @@ function sendChatMessage() {
         }
 
         setInterval(async () => {
+            if (!currentClassId) return;
+            await loadSharedDataFromGitHub();
+            pruneExpiredAnnouncements();
             const chatSec = document.getElementById('chat');
-            if (currentClassId && chatSec && chatSec.classList.contains('active')) {
-                await loadSharedDataFromGitHub();
-                renderChatMessages();
-            }
-        }, 12000);
+            if (chatSec && chatSec.classList.contains('active')) renderChatMessages();
+            const galSec = document.getElementById('gallery');
+            if (galSec && galSec.classList.contains('active')) renderMediaGallery();
+            const newsSec = document.getElementById('news');
+            if (newsSec && newsSec.classList.contains('active') && !isNewsEditing) renderNews();
+            const schedSec = document.getElementById('schedule');
+            if (schedSec && schedSec.classList.contains('active') && !isScheduleEditing) renderSchedule();
+            const studSec = document.getElementById('students');
+            if (studSec && studSec.classList.contains('active') && !isStudentsEditing) renderStudents();
+        }, 15000);
 
         // ==========================================
         // 5. RASM VA VIDEO GALEREYASI
@@ -2300,18 +2308,61 @@ function sendChatMessage() {
             });
         }
 
+        async function uploadMediaFileToGitHub(fileName, dataUrl) {
+            const cfg = getAutoRepoConfig();
+            if (!cfg.token) return null;
+            try {
+                const base64Data = dataUrl.split(',')[1];
+                if (!base64Data) return null;
+                const safeName = Date.now() + '_' + fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
+                const filePath = `media/${currentClassId || 'shared'}/${safeName}`;
+                const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${filePath}`;
+                const res = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${cfg.token}`,
+                        'Accept': 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: `Upload media ${safeName}`,
+                        content: base64Data,
+                        branch: cfg.branch
+                    })
+                });
+                if (res.ok) {
+                    return `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${filePath}`;
+                }
+            } catch (e) {}
+            return null;
+        }
+
         async function handleMediaUpload(event) {
             const files = Array.from(event.target.files || []);
             if (!files.length) return;
             const cData = getCurrentClassData();
+            const cfg = getAutoRepoConfig();
+
+            if (!cfg.token) {
+                showSyncToast("⚠️ Boshqalarga ham ko‘rinishi uchun Sozlamalarda GitHub Token kiriting!", "err");
+            } else {
+                showSyncToast("⏳ Bulutga yuklanmoqda, kuting...", "ok");
+            }
 
             for (let file of files) {
                 if (file.type.startsWith('image/')) {
-                    const dataUrl = await compressImageToDataURL(file);
-                    cData.mediaItems.unshift({ type: 'image', name: file.name, src: dataUrl });
+                    const dataUrl = await compressImageToDataURL(file, 1024, 0.82);
+                    const cloudUrl = await uploadMediaFileToGitHub(file.name.replace(/\.[^.]+$/, '.jpg'), dataUrl);
+                    cData.mediaItems.unshift({
+                        type: 'image',
+                        name: file.name,
+                        src: cloudUrl || dataUrl,
+                        uploadedBy: getSavedFullName() || 'O‘quvchi',
+                        createdAt: new Date().toISOString()
+                    });
                 } else if (file.type.startsWith('video/')) {
-                    if (file.size > 8 * 1024 * 1024) {
-                        showSyncToast("⚠️ Video 8 MB dan kichik bo‘lishi kerak!", "err");
+                    if (file.size > 24 * 1024 * 1024) {
+                        showSyncToast("⚠️ Video 24 MB dan kichik bo‘lishi kerak!", "err");
                         continue;
                     }
                     const dataUrl = await new Promise((res) => {
@@ -2319,13 +2370,20 @@ function sendChatMessage() {
                         r.onload = (e) => res(e.target.result);
                         r.readAsDataURL(file);
                     });
-                    cData.mediaItems.unshift({ type: 'video', name: file.name, src: dataUrl });
+                    const cloudUrl = await uploadMediaFileToGitHub(file.name, dataUrl);
+                    cData.mediaItems.unshift({
+                        type: 'video',
+                        name: file.name,
+                        src: cloudUrl || dataUrl,
+                        uploadedBy: getSavedFullName() || 'O‘quvchi',
+                        createdAt: new Date().toISOString()
+                    });
                 }
             }
             saveAllClassesStore();
             renderMediaGallery();
             event.target.value = '';
-            pushAllToGitHub();
+            await pushAllToGitHub();
         }
 
         function renderMediaGallery() {
@@ -2347,7 +2405,7 @@ function sendChatMessage() {
                     card.innerHTML = `
                         <video controls playsinline><source src="${m.src}"></video>
                         <div class="media-caption" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                            <span>🎥 ${m.name}</span>
+                            <span>🎥 ${escapeHtml(m.name)}${m.uploadedBy ? ` <small style="color:#94a3b8;">(${escapeHtml(m.uploadedBy)})</small>` : ''}</span>
                             <button class="del-btn" onclick="deleteMediaItem(${idx})" title="🔒 O‘chirish">×</button>
                         </div>
                     `;
@@ -2355,7 +2413,7 @@ function sendChatMessage() {
                     card.innerHTML = `
                         <img src="${m.src}" alt="${m.name}">
                         <div class="media-caption" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                            <span>📸 ${m.name}</span>
+                            <span>📸 ${escapeHtml(m.name)}${m.uploadedBy ? ` <small style="color:#94a3b8;">(${escapeHtml(m.uploadedBy)})</small>` : ''}</span>
                             <button class="del-btn" onclick="deleteMediaItem(${idx})" title="🔒 O‘chirish">×</button>
                         </div>
                     `;
@@ -2723,7 +2781,7 @@ function renderNews() {
             document.getElementById('addTeacherNewsBox').classList.remove('active');
             document.getElementById('editTeachersBtn').innerHTML = '🔒 Tahrirlash';
             document.getElementById('editTeachersBtn').classList.remove('save-btn');
-            document.getElementById('editTeacherNewsBtn').innerHTML = ' E’lon berish';
+            document.getElementById('editTeacherNewsBtn').innerHTML = '🔒 E’lon berish';
             document.getElementById('editTeacherNewsBtn').classList.remove('save-btn');
 
             document.getElementById('homeView').style.display = 'none';
@@ -3000,17 +3058,27 @@ function renderNews() {
             }, 4000);
         }
 
+        // Umumiy bulutli baza (barcha foydalanuvchilar uchun avtomatik ishlaydi)
+        const SHARED_CLOUD_DEFAULTS = {
+            owner: 'sardorgaybullayev000-stack',
+            repo: '9E-sinf',
+            branch: 'main',
+            // Saytga kirgan har bir foydalanuvchi yuklagan rasm/video va o'zgarishlar
+            // avtomatik barchaga ko'rinishi uchun tokenni shu yerda yoki Sozlamalarda saqlash mumkin
+            token: ''
+        };
+
         function getAutoRepoConfig() {
             const saved = JSON.parse(localStorage.getItem('9e_github_cfg') || '{}');
             const host = window.location.hostname;
             const pathParts = window.location.pathname.split('/').filter(Boolean);
-            const autoOwner = host.endsWith('.github.io') ? host.replace('.github.io', '') : 'sardorgaybullayev000-stack';
-            const autoRepo = pathParts.length > 0 ? pathParts[0] : '9E-sinf';
+            const autoOwner = host.endsWith('.github.io') ? host.replace('.github.io', '') : SHARED_CLOUD_DEFAULTS.owner;
+            const autoRepo = pathParts.length > 0 ? pathParts[0] : SHARED_CLOUD_DEFAULTS.repo;
             return {
                 owner: saved.owner || autoOwner,
                 repo: saved.repo || autoRepo,
-                branch: saved.branch || 'main',
-                token: saved.token || ''
+                branch: saved.branch || SHARED_CLOUD_DEFAULTS.branch,
+                token: saved.token || SHARED_CLOUD_DEFAULTS.token
             };
         }
 
@@ -3081,9 +3149,39 @@ function renderNews() {
 
         async function loadSharedDataFromGitHub() {
             try {
-                const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
-                if (!res.ok) return;
-                const data = await res.json();
+                const cfg = getAutoRepoConfig();
+                let data = null;
+
+                // Agar token bo'lsa, GitHub API orqali eng yangi (keshlanmagan) ma'lumotni olish
+                if (cfg.token) {
+                    try {
+                        const apiRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/data.json?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, {
+                            headers: {
+                                'Authorization': `Bearer ${cfg.token}`,
+                                'Accept': 'application/vnd.github+json'
+                            },
+                            cache: 'no-store'
+                        });
+                        if (apiRes.ok) {
+                            const apiJson = await apiRes.json();
+                            if (apiJson && apiJson.content) {
+                                const decoded = decodeURIComponent(escape(atob(apiJson.content.replace(/\n/g, ''))));
+                                data = JSON.parse(decoded);
+                            }
+                        }
+                    } catch (e) {}
+                }
+
+                // Aks holda raw.githubusercontent.com yoki ./data.json dan olish
+                if (!data) {
+                    const rawUrl = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/data.json?t=${Date.now()}`;
+                    let res = await fetch(rawUrl, { cache: 'no-store' }).catch(() => null);
+                    if (!res || !res.ok) {
+                        res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+                    }
+                    if (!res || !res.ok) return;
+                    data = await res.json();
+                }
                 if (data.allClassesStore) {
                     const prevStore = deepClone(allClassesStore);
                     const nextStore = normalizeAllClassesStore(data.allClassesStore);
@@ -3100,6 +3198,21 @@ function renderNews() {
                             }
                         });
                         nextStore[id].chatMessages = merged.slice(-200);
+
+                        // Rasm va videolarni birlashtirish (hech biri o'chib ketmasligi uchun)
+                        const localMedia = (prevStore[id] && Array.isArray(prevStore[id].mediaItems)) ? prevStore[id].mediaItems : [];
+                        const remoteMedia = (nextStore[id] && Array.isArray(nextStore[id].mediaItems)) ? nextStore[id].mediaItems : [];
+                        const seenM = new Set();
+                        const mergedMedia = [];
+                        [...remoteMedia, ...localMedia].forEach(m => {
+                            if (!m || !m.src) return;
+                            const mKey = m.src.startsWith('http') ? m.src : `${m.name}|${m.src.slice(0, 80)}`;
+                            if (!seenM.has(mKey)) {
+                                seenM.add(mKey);
+                                mergedMedia.push(m);
+                            }
+                        });
+                        nextStore[id].mediaItems = mergedMedia;
                     });
                     allClassesStore = nextStore;
                     saveAllClassesStore();
