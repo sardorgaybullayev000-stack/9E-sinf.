@@ -4,16 +4,17 @@
     <link rel="manifest" href="manifest.json">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Toshkent viloyati, Bekobod shahar, 5-sonli umumta'lim maktabi | 9-"E" Sinf</title>
+    <title>Toshkent viloyati, Bekobod shahar 5-maktab (9, 10, 11-SINF)</title>
+    <link rel="manifest" href="manifest.json">
     <style>
         :root {
-            --primary: #2563eb;
-            --secondary: #1e40af;
+            --primary: #3b82f6;
+            --secondary: #60a5fa;
             --accent: #38bdf8;
-            --bg: #f1f5f9;
-            --card: rgba(255, 255, 255, 0.96);
-            --text: #1e293b;
-            --muted: #64748b;
+            --bg: #05070d;
+            --card: rgba(15, 23, 42, 0.88);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
         }
 
         * {
@@ -25,15 +26,36 @@
         }
 
         body {
-            background-color: var(--bg);
+            background-color: #05070d;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.22), transparent 42%),
+                radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.16), transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.14), transparent 50%);
             color: var(--text);
-            line-height: 1.6;
+            line-height: 1.55;
             overflow-x: hidden;
             position: relative;
-            padding-bottom: 30px;
+            padding-bottom: 36px;
         }
 
-        /* Floating Particles Canvas */
+        #ambient-glow {
+            position: fixed;
+            inset: -20%;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 55% 40% at 20% 25%, rgba(37, 99, 235, 0.18), transparent 70%),
+                radial-gradient(ellipse 50% 45% at 80% 65%, rgba(14, 165, 233, 0.14), transparent 70%);
+            filter: blur(45px);
+            animation: ambientShift 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes ambientShift {
+            0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+            50% { transform: translate3d(2%, 1.5%, 0) scale(1.05); }
+            100% { transform: translate3d(-1%, 3%, 0) scale(1.02); }
+        }
+
         #particles-canvas {
             position: fixed;
             top: 0;
@@ -44,21 +66,21 @@
             z-index: 0;
         }
 
-        header, nav, .container, footer {
+        header, nav, .container, footer, .home-wrapper {
             position: relative;
             z-index: 1;
         }
 
-        /* Animated Gradient Header */
+        /* HEADER */
         header {
             background: linear-gradient(-45deg, #1e3a8a, #2563eb, #0284c7, #1d4ed8);
             background-size: 400% 400%;
             animation: gradientBG 12s ease infinite;
             color: white;
             text-align: center;
-            padding: 36px 16px 54px;
-            border-bottom-left-radius: 28px;
-            border-bottom-right-radius: 28px;
+            padding: 16px 14px 36px;
+            border-bottom-left-radius: 26px;
+            border-bottom-right-radius: 26px;
             box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
         }
 
@@ -68,33 +90,36 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Sayt admini tugmasi (o'ng tepada) */
-        .admin-link {
-            position: absolute;
-            top: 14px;
-            right: 16px;
+        .header-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            max-width: 960px;
+            margin: 0 auto 12px;
+        }
+
+        .top-pill-btn {
             background: rgba(255, 255, 255, 0.2);
             backdrop-filter: blur(8px);
             color: #ffffff;
             text-decoration: none;
-            padding: 7px 14px;
+            padding: 8px 13px;
             border-radius: 20px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 600;
             border: 1px solid rgba(255, 255, 255, 0.35);
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            transition: all 0.25s ease;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-            z-index: 10;
         }
 
-        .admin-link:hover {
+        .top-pill-btn:active, .top-pill-btn:hover {
             background: #ffffff;
             color: var(--primary);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
         }
 
         .school-badge {
@@ -103,29 +128,203 @@
             backdrop-filter: blur(6px);
             padding: 6px 14px;
             border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            margin-bottom: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
         }
 
         header h1 {
-            font-size: 2.2rem;
+            font-size: 1.55rem;
+            line-height: 1.3;
             margin-bottom: 6px;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.18);
         }
 
-        header p {
-            font-size: 1rem;
-            opacity: 0.92;
+        .code-warning-banner {
+            display: inline-block;
+            margin-top: 6px;
+            background: rgba(220, 38, 38, 0.28);
+            border: 1.5px solid rgba(248, 113, 113, 0.85);
+            color: #fecaca;
+            padding: 7px 14px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
         }
 
-        /* Mobile-friendly Navigation */
+        .creator-banner {
+            display: inline-block;
+            margin-top: 6px;
+            background: rgba(250, 204, 21, 0.22);
+            border: 1px solid rgba(253, 224, 71, 0.65);
+            color: #fef9c3;
+            padding: 6px 14px;
+            border-radius: 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        /* HOME SCREEN (SINFLAR TANLASH) */
+        .home-wrapper {
+            max-width: 680px;
+            margin: -18px auto 0;
+            padding: 0 14px;
+        }
+
+        .home-card {
+            background: var(--card);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 18px 16px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(255,255,255,0.9);
+            margin-bottom: 16px;
+        }
+
+        .home-title {
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 14px;
+        }
+
+        /* Ikki chekkada turadigan sinflar ro'yxati */
+        .classes-two-sides {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .side-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .class-tile {
+            background: linear-gradient(145deg, #ffffff, #eff6ff);
+            border: 2px solid #bfdbfe;
+            border-radius: 16px;
+            padding: 16px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 82px;
+        }
+
+        .class-tile:active, .class-tile:hover {
+            background: linear-gradient(145deg, #2563eb, #1d4ed8);
+            border-color: #1d4ed8;
+            color: #ffffff;
+            transform: scale(0.98);
+        }
+
+        .class-tile .c-name {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .class-tile:active .c-name, .class-tile:hover .c-name {
+            color: #ffffff;
+        }
+
+        .class-tile .c-sub {
+            font-size: 0.76rem;
+            color: var(--muted);
+            margin-top: 3px;
+            font-weight: 600;
+        }
+
+        .class-tile:active .c-sub, .class-tile:hover .c-sub {
+            color: #dbeafe;
+        }
+
+        /* Eng pastda Ustozlar tugmasi */
+        .teachers-bottom-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            padding: 16px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+            transition: transform 0.2s ease;
+        }
+
+        .teachers-bottom-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* CLASS / TEACHERS VIEW */
+        #classView, #teachersView {
+            display: none;
+        }
+
+        #classView.active, #teachersView.active {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        .back-bar {
+            max-width: 960px;
+            margin: -18px auto 12px;
+            padding: 0 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn {
+            background: #ffffff;
+            color: var(--primary);
+            border: 1.5px solid #bfdbfe;
+            padding: 9px 14px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .active-class-pill {
+            background: #1e3a8a;
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 14px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+        }
+
         nav {
             display: flex;
             justify-content: center;
-            gap: 8px;
-            margin-top: -22px;
+            gap: 6px;
+            margin-top: 6px;
             padding: 0 10px;
             flex-wrap: wrap;
         }
@@ -134,32 +333,32 @@
             background: #ffffff;
             color: var(--primary);
             border: none;
-            padding: 10px 14px;
-            border-radius: 22px;
+            padding: 9px 12px;
+            border-radius: 20px;
             font-weight: 600;
-            font-size: 0.88rem;
+            font-size: 0.82rem;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            transition: all 0.25s ease;
-            min-height: 42px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+            transition: all 0.2s ease;
+            flex: 1 1 auto;
+            min-height: 40px;
         }
 
-        nav button:hover, nav button.active {
+        nav button.active {
             background: var(--primary);
             color: white;
-            transform: translateY(-2px);
             box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
         }
 
         .container {
             max-width: 960px;
-            margin: 24px auto;
+            margin: 16px auto;
             padding: 0 12px;
         }
 
         .section {
             display: none;
-            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: slideUp 0.3s ease;
         }
 
         .section.active {
@@ -167,17 +366,17 @@
         }
 
         @keyframes slideUp {
-            from { opacity: 0; transform: translateY(15px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .card {
             background: var(--card);
             backdrop-filter: blur(10px);
-            padding: 18px;
-            border-radius: 18px;
+            padding: 16px;
+            border-radius: 16px;
             box-shadow: 0 6px 20px rgba(0,0,0,0.05);
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             border: 1px solid rgba(255,255,255,0.85);
         }
 
@@ -186,15 +385,15 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
             border-bottom: 2px solid #e2e8f0;
             padding-bottom: 10px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .section-header h2 {
             color: var(--primary);
-            font-size: 1.3rem;
+            font-size: 1.15rem;
             margin: 0;
         }
 
@@ -202,135 +401,113 @@
             background: var(--primary);
             color: white;
             border: none;
-            padding: 9px 14px;
+            padding: 8px 13px;
             border-radius: 10px;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            transition: all 0.2s ease;
-            min-height: 38px;
-        }
-
-        .action-btn:hover {
-            background: var(--secondary);
+            gap: 5px;
+            min-height: 36px;
         }
 
         .action-btn.save-btn {
             background: #16a34a;
         }
 
-        .action-btn.save-btn:hover {
-            background: #15803d;
-        }
-
-        /* Manual Edit Panel (Qo'lda tahrirlash oynasi) */
         .manual-edit-panel {
             display: none;
             background: #eff6ff;
             border: 1.5px solid #93c5fd;
             border-radius: 14px;
-            padding: 16px;
-            margin-bottom: 18px;
+            padding: 14px;
+            margin-bottom: 14px;
         }
 
         .manual-edit-panel.active {
             display: block;
-            animation: slideUp 0.3s ease;
         }
 
         .manual-edit-panel h3 {
             color: var(--secondary);
-            font-size: 1.05rem;
-            margin-bottom: 12px;
+            font-size: 0.98rem;
+            margin-bottom: 10px;
         }
 
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
+            grid-template-columns: 1fr;
+            gap: 10px;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 5px;
-        }
-
-        .form-group.full-width {
-            grid-column: 1 / -1;
+            gap: 4px;
         }
 
         .form-group label {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: #334155;
         }
 
-        .form-group input, .form-group textarea {
+        .form-group input, .form-group textarea, .form-group select {
             width: 100%;
             padding: 10px 12px;
             border: 1.5px solid #cbd5e1;
             border-radius: 10px;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             background: #ffffff;
             color: var(--text);
             outline: none;
-            transition: border-color 0.2s;
         }
 
-        .form-group input:focus, .form-group textarea:focus {
-            border-color: var(--primary);
-        }
-
-        /* Stats */
         .stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 12px;
-            margin-top: 16px;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 14px;
         }
 
         .stat-box {
             background: linear-gradient(145deg, #eff6ff, #dbeafe);
-            padding: 16px;
+            padding: 14px;
             border-radius: 14px;
             text-align: center;
             border: 1px solid #bfdbfe;
         }
 
         .stat-box h3 {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             color: var(--secondary);
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
 
         .stat-box p {
             color: var(--muted);
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             font-weight: 500;
         }
 
-        /* Schedule */
-        .schedule-grid {
+        .schedule-grid, .student-list, .media-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 12px;
+            grid-template-columns: 1fr;
+            gap: 10px;
         }
 
         .day-card {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 14px;
-            padding: 14px;
+            padding: 13px;
         }
 
         .day-card h3 {
             color: var(--secondary);
             margin-bottom: 8px;
-            font-size: 1.05rem;
+            font-size: 1rem;
             border-bottom: 1px solid #e2e8f0;
             padding-bottom: 5px;
         }
@@ -340,8 +517,8 @@
         }
 
         .day-card li {
-            margin-bottom: 7px;
-            font-size: 0.9rem;
+            margin-bottom: 6px;
+            font-size: 0.88rem;
         }
 
         .lesson-title {
@@ -351,12 +528,11 @@
         }
 
         .lesson-info {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--muted);
             display: block;
         }
 
-        /* Schedule Manual Edit Inputs */
         .lesson-edit-row {
             display: flex;
             flex-direction: column;
@@ -369,18 +545,11 @@
         }
 
         .lesson-edit-row input {
-            padding: 6px 8px;
+            padding: 7px 9px;
             border: 1px solid #cbd5e1;
             border-radius: 6px;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             width: 100%;
-        }
-
-        /* Students */
-        .student-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 10px;
         }
 
         .student-item {
@@ -404,13 +573,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: bold;
         }
 
         .student-name {
             flex: 1;
             word-break: break-word;
+            font-size: 0.92rem;
         }
 
         .student-edit-input {
@@ -418,7 +588,7 @@
             padding: 7px 10px;
             border: 1.5px solid #93c5fd;
             border-radius: 8px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             background: #ffffff;
             width: 100%;
         }
@@ -441,11 +611,11 @@
 
         .add-box {
             display: none;
-            margin-top: 15px;
+            margin-bottom: 14px;
             gap: 8px;
             flex-direction: column;
             background: #eff6ff;
-            padding: 14px;
+            padding: 12px;
             border-radius: 12px;
             border: 1.5px solid #93c5fd;
         }
@@ -462,29 +632,21 @@
 
         .add-box input, .add-box textarea {
             flex: 1;
-            min-width: 180px;
+            min-width: 160px;
             padding: 10px 12px;
             border: 1.5px solid #cbd5e1;
             border-radius: 10px;
-            font-size: 0.95rem;
-            font-family: inherit;
+            font-size: 0.92rem;
             background: #ffffff;
         }
 
-        /* Gallery */
         .empty-gallery {
             text-align: center;
-            padding: 35px 15px;
+            padding: 28px 14px;
             background: #f8fafc;
             border: 2px dashed #cbd5e1;
             border-radius: 14px;
             color: var(--muted);
-        }
-
-        .media-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 14px;
         }
 
         .media-card {
@@ -505,16 +667,15 @@
 
         .media-caption {
             padding: 10px 12px;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             color: var(--text);
             font-weight: 500;
         }
 
-        /* News / Announcements */
         .news-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
         }
 
         .news-item {
@@ -533,7 +694,7 @@
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
 
         .news-content input, .news-content textarea {
@@ -541,44 +702,66 @@
             padding: 8px 10px;
             border: 1.5px solid #93c5fd;
             border-radius: 8px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             background: #ffffff;
         }
 
         .news-date {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--muted);
-            display: block;
         }
 
         .news-item h3 {
-            font-size: 1.05rem;
+            font-size: 1rem;
             color: var(--text);
         }
 
         .news-item p {
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             color: #334155;
+        }
+
+        /* Teacher card */
+        .teacher-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #0f172a;
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .teacher-info h4 {
+            font-size: 0.98rem;
+            color: var(--text);
+        }
+
+        .teacher-info p {
+            font-size: 0.82rem;
+            color: var(--muted);
         }
 
         footer {
             text-align: center;
-            padding: 20px 15px;
+            padding: 18px 14px;
             color: var(--muted);
-            font-size: 0.82rem;
+            font-size: 0.8rem;
         }
 
-        /* Custom Password Modal */
+        /* MODALS */
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.6);
+            background: rgba(15, 23, 42, 0.65);
             backdrop-filter: blur(4px);
             display: none;
             align-items: center;
             justify-content: center;
             z-index: 1000;
-            padding: 16px;
+            padding: 14px;
         }
 
         .modal-overlay.active {
@@ -587,46 +770,48 @@
 
         .modal-box {
             background: white;
-            padding: 22px;
+            padding: 20px;
             border-radius: 18px;
             width: 100%;
-            max-width: 340px;
+            max-width: 360px;
             text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.22);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
         }
 
         .modal-box h3 {
             color: var(--text);
             margin-bottom: 6px;
+            font-size: 1.1rem;
         }
 
         .modal-box p {
             color: var(--muted);
-            font-size: 0.88rem;
-            margin-bottom: 14px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
         }
 
-        .modal-box input {
+        .modal-box input, .modal-box select {
             width: 100%;
-            padding: 12px;
+            padding: 11px;
             border: 2px solid #cbd5e1;
             border-radius: 10px;
-            font-size: 1.15rem;
+            font-size: 1.05rem;
             text-align: center;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
             margin-bottom: 10px;
             outline: none;
         }
 
-        .modal-box input:focus {
+        .modal-box input:focus, .modal-box select:focus {
             border-color: var(--primary);
         }
 
         .modal-error {
             color: #dc2626;
-            font-size: 0.85rem;
+            font-size: 0.83rem;
             margin-bottom: 10px;
             display: none;
+            font-weight: 600;
         }
 
         .modal-actions {
@@ -641,7 +826,7 @@
             border-radius: 10px;
             font-weight: 600;
             cursor: pointer;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
         }
 
         .btn-cancel {
@@ -654,43 +839,39 @@
             color: white;
         }
 
+        .db-modal-box {
+            max-width: 420px;
+            max-height: 88vh;
+            overflow-y: auto;
+            text-align: left;
+        }
 
-        /* Baza sozlamasi tugmasi va xabarnoma */
-        .db-settings-btn {
-            position: absolute;
-            top: 14px;
-            left: 16px;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(8px);
-            color: #ffffff;
-            padding: 7px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
+        .db-modal-box label {
+            display: block;
+            font-size: 0.8rem;
             font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-            z-index: 10;
+            color: #334155;
+            margin-bottom: 4px;
         }
-        .db-settings-btn:hover {
-            background: #ffffff;
-            color: var(--primary);
-            transform: translateY(-2px);
+
+        .db-modal-box input, .db-modal-box select {
+            text-align: left;
+            letter-spacing: normal;
+            font-size: 0.92rem;
+            padding: 10px 12px;
+            margin-bottom: 10px;
         }
+
         .sync-toast {
             position: fixed;
-            bottom: 20px;
+            bottom: 18px;
             left: 50%;
             transform: translateX(-50%);
             background: #0f172a;
             color: #ffffff;
-            padding: 12px 18px;
+            padding: 11px 16px;
             border-radius: 14px;
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             font-weight: 600;
             box-shadow: 0 10px 25px rgba(0,0,0,0.25);
             z-index: 2000;
@@ -701,273 +882,599 @@
         .sync-toast.show { display: block; animation: slideUp 0.25s ease; }
         .sync-toast.ok { background: #15803d; }
         .sync-toast.err { background: #b91c1c; }
-        .db-modal-box {
-            max-width: 400px;
-            text-align: left;
+
+
+        .home-card, .card {
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
         }
-        .db-modal-box label {
-            display: block;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: #334155;
-            margin-bottom: 4px;
+        .home-title, .section-header h2, .day-card h3, .stat-box h3 {
+            color: #93c5fd;
         }
-        .db-modal-box input {
-            text-align: left;
-            letter-spacing: normal;
-            font-size: 0.95rem;
-            padding: 10px 12px;
-            margin-bottom: 10px;
+        .class-tile {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9));
+            border: 1.5px solid rgba(59, 130, 246, 0.35);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+        .class-tile .c-name {
+            color: #60a5fa;
+        }
+        .class-tile:active, .class-tile:hover {
+            background: linear-gradient(145deg, #2563eb, #1d4ed8);
+            border-color: #60a5fa;
+        }
+        .back-btn, nav button {
+            background: rgba(15, 23, 42, 0.92);
+            color: #93c5fd;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
+        nav button.active {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #60a5fa;
+        }
+        .day-card, .student-item, .news-item, .teacher-item, .media-card, .empty-gallery {
+            background: rgba(15, 23, 42, 0.78);
+            border-color: rgba(148, 163, 184, 0.18);
+            color: #f1f5f9;
+        }
+        .lesson-edit-row {
+            background: rgba(30, 41, 59, 0.85);
+            border-color: rgba(148, 163, 184, 0.25);
+        }
+        .lesson-edit-row input, .student-edit-input, .news-content input, .news-content textarea,
+        .form-group input, .form-group textarea, .form-group select, .add-box input, .add-box textarea,
+        .modal-box input, .modal-box select {
+            background: #0b1120;
+            color: #f8fafc;
+            border-color: rgba(148, 163, 184, 0.3);
+        }
+        .form-group label, .news-item p, .media-caption {
+            color: #cbd5e1;
+        }
+        .stat-box {
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.85));
+            border-color: rgba(96, 165, 250, 0.3);
+        }
+        .manual-edit-panel, .add-box {
+            background: rgba(30, 58, 138, 0.28);
+            border-color: rgba(96, 165, 250, 0.4);
+        }
+        .modal-box {
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
+        .btn-cancel {
+            background: #1e293b;
+            color: #cbd5e1;
         }
 
-        /* Responsive adjustments for phones */
-        @media (max-width: 600px) {
-            header {
-                padding: 14px 12px 46px;
-                border-bottom-left-radius: 22px;
-                border-bottom-right-radius: 22px;
-            }
-            .header-top-bar {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 8px;
-                width: 100%;
-                margin-bottom: 10px;
-            }
-            .admin-link, .db-settings-btn {
-                position: static;
-                font-size: 0.78rem;
-                padding: 6px 11px;
-            }
-            header h1 {
-                font-size: 1.75rem;
-            }
-            .school-badge {
-                font-size: 0.78rem;
-                padding: 5px 12px;
-            }
-            nav {
-                gap: 6px;
-                margin-top: -20px;
-            }
-            nav button {
-                padding: 8px 12px;
-                font-size: 0.82rem;
-                flex: 1 1 auto;
-                text-align: center;
-            }
-            .card {
-                padding: 15px;
-                border-radius: 14px;
-            }
-            .section-header h2 {
-                font-size: 1.15rem;
-            }
-            .schedule-grid, .student-list, .media-grid, .form-grid {
-                grid-template-columns: 1fr;
-            }
+
+        /* SINF CHAT */
+        .chat-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1.5px solid rgba(148, 163, 184, 0.25);
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+        .chat-header-bar h2 {
+            color: #93c5fd;
+            font-size: 1.12rem;
+            margin: 0;
+        }
+        .chat-back-btn {
+            background: rgba(30, 41, 59, 0.95);
+            color: #93c5fd;
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .chat-back-btn:active {
+            background: #2563eb;
+            color: #ffffff;
+        }
+        .chat-name-bar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
+            background: rgba(30, 58, 138, 0.25);
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+        .chat-name-bar input {
+            flex: 1;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: #0b1120;
+            color: #f8fafc;
+            font-size: 0.88rem;
+            outline: none;
+        }
+        .chat-messages-box {
+            height: 330px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px;
+            background: rgba(7, 11, 22, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 14px;
+            margin-bottom: 10px;
+            scroll-behavior: smooth;
+        }
+        .chat-empty {
+            margin: auto;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.88rem;
+        }
+        .chat-msg {
+            max-width: 82%;
+            padding: 9px 12px;
+            border-radius: 14px;
+            background: rgba(30, 41, 59, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            align-self: flex-start;
+            word-break: break-word;
+        }
+        .chat-msg.mine {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border-color: rgba(96, 165, 250, 0.6);
+            align-self: flex-end;
+            color: #ffffff;
+        }
+        .chat-msg-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.74rem;
+            margin-bottom: 3px;
+            color: #93c5fd;
+            font-weight: 700;
+        }
+        .chat-msg.mine .chat-msg-meta {
+            color: #dbeafe;
+        }
+        .chat-msg-time {
+            font-weight: 400;
+            opacity: 0.8;
+            font-size: 0.7rem;
+        }
+        .chat-msg-text {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .chat-input-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .chat-input-row input {
+            flex: 1;
+            padding: 11px 13px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(96, 165, 250, 0.45);
+            background: #0b1120;
+            color: #f8fafc;
+            font-size: 0.93rem;
+            outline: none;
+        }
+        .chat-send-btn {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .chat-send-btn:active {
+            transform: scale(0.97);
+        }
+
+        @media (min-width: 680px) {
+            .stats { grid-template-columns: repeat(3, 1fr); }
+            .schedule-grid, .student-list, .media-grid, .form-grid { grid-template-columns: repeat(2, 1fr); }
+            header h1 { font-size: 1.9rem; }
         }
     </style>
 </head>
 <body>
 
+    <div id="ambient-glow"></div>
     <canvas id="particles-canvas"></canvas>
 
+    <!-- ENG TEPADA SOZLAMALAR VA ADMIN -->
     <header>
         <div class="header-top-bar">
-            <button type="button" class="db-settings-btn" onclick="requestPassword('db')">⚙️ Baza sozlamasi</button>
-            <a href="https://t.me/Sariwinn" target="_blank" rel="noopener noreferrer" class="admin-link">✈️ Sayt admini</a>
+            <button type="button" class="top-pill-btn" onclick="openSettingsModal()">⚙️ Sozlamalar</button>
+            <a href="https://t.me/Sariwinn" target="_blank" rel="noopener noreferrer" class="top-pill-btn">✈️ Sayt admini</a>
         </div>
-        <div class="school-badge" id="headerSchoolBadge">🏫 Toshkent viloyati, Bekobod shahar, 5-sonli umumta'lim maktabi</div>
-        <h1>🎓 <span id="headerClassName">9-"E" SINF</span></h1>
-        <p id="headerSlogan">Ahil, bilimli va kelajak sari intiluvchi jamoa!</p>
+        <div class="school-badge">🏫 Toshkent viloyati</div>
+        <h1 id="mainHeaderTitle">Bekobod shahar 5-maktab (9, 10, 11-SINF)</h1>
+        <div><div class="code-warning-banner">⚠️ Diqqat: Hamma o‘ziga berilgan kodni ishlatishini so‘raymiz!</div></div>
+        <div><div class="creator-banner">⚠️ Diqqat: bu ilova Gaybullayev Sardor tomonidan yaratilgan</div></div>
     </header>
 
-    <nav>
-        <button class="active" onclick="showTab('about', this)">Sinf haqida</button>
-        <button onclick="showTab('gallery', this)">📸 Rasm/Video</button>
-        <button onclick="showTab('schedule', this)">Dars jadvali</button>
-        <button onclick="showTab('students', this)">O‘quvchilar</button>
-        <button onclick="showTab('news', this)">E’lonlar</button>
-    </nav>
-
-    <div class="container">
-        <!-- 1. SINF HAQIDA -->
-        <div id="about" class="section active">
-            <div class="card">
-                <div class="section-header">
-                    <h2>Bizning sinf haqida</h2>
-                    <button class="action-btn" id="editAboutBtn" onclick="toggleAboutEdit()">
-                        🔒 Ma’lumotlarni tahrirlash
-                    </button>
-                </div>
-
-                <!-- QO'LDA TAHRIRLASH MAYDONLARI -->
-                <div class="manual-edit-panel" id="aboutEditPanel">
-                    <h3>✏️ Ma’lumotlarni qo‘lda o‘zgartiring:</h3>
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>Sinf nomi (Bosh sahifada ham o‘zgaradi):</label>
-                            <input type="text" id="inputClassName" oninput="livePreviewClassName(this.value)">
-                        </div>
-                        <div class="form-group">
-                            <label>O‘quv yili:</label>
-                            <input type="text" id="inputClassYear">
-                        </div>
-                        <div class="form-group">
-                            <label>Maktab nomi:</label>
-                            <input type="text" id="inputSchoolTitle">
-                        </div>
-                        <div class="form-group">
-                            <label>Shahar / Manzil:</label>
-                            <input type="text" id="inputSchoolSub">
-                        </div>
-                        <div class="form-group">
-                            <label>Sinf rahbari:</label>
-                            <input type="text" id="inputTeacherName">
-                        </div>
-                        <div class="form-group">
-                            <label>Lavozimi:</label>
-                            <input type="text" id="inputTeacherRole">
-                        </div>
-                        <div class="form-group full-width">
-                            <label>Sinf haqida tavsif matni:</label>
-                            <textarea id="inputAboutDesc" rows="3"></textarea>
-                        </div>
+    <!-- 1. ASOSIY EKRAN (IKKI CHEKKADA SINFLAR + ENG PASTDA USTOZLAR) -->
+    <div id="homeView" class="home-wrapper">
+        <div class="home-card">
+            <div class="home-title">📚 Sinfingizni tanlang</div>
+            <div class="classes-two-sides">
+                <!-- Chap chekka -->
+                <div class="side-column">
+                    <div class="class-tile" onclick="selectClass('9A')">
+                        <span class="c-name">9-A</span>
+                        <span class="c-sub">🔒 Kod bilan kirish</span>
+                    </div>
+                    <div class="class-tile" onclick="selectClass('9B')">
+                        <span class="c-name">9-B</span>
+                        <span class="c-sub">🔒 Kod bilan kirish</span>
+                    </div>
+                    <div class="class-tile" onclick="selectClass('9E')">
+                        <span class="c-name">9-E</span>
+                        <span class="c-sub">🔒 Kod bilan kirish</span>
                     </div>
                 </div>
-
-                <p id="aboutDescription">Xush kelibsiz! Bu yerda Toshkent viloyati, Bekobod shahar 5-sonli umumta'lim maktabining 9-"E" sinfi kundalik hayoti, esdalik rasm va videolari, dars jadvali hamda muhim e'lonlar jamlangan.</p>
-                
-                <div class="stats">
-                    <div class="stat-box">
-                        <h3 id="statSchoolTitle">5-maktab</h3>
-                        <p id="statSchoolSub">Bekobod shahri</p>
+                <!-- O'ng chekka -->
+                <div class="side-column">
+                    <div class="class-tile" onclick="selectClass('9H')">
+                        <span class="c-name">9-H</span>
+                        <span class="c-sub">🔒 Kod bilan kirish</span>
                     </div>
-                    <div class="stat-box">
-                        <h3 id="aboutClassName">9-"E" sinf</h3>
-                        <p id="statClassYear">2026/2027 o‘quv yili</p>
+                    <div class="class-tile" onclick="selectClass('9G')">
+                        <span class="c-name">9-G</span>
+                        <span class="c-sub">🔒 Kod bilan kirish</span>
                     </div>
-                    <div class="stat-box">
-                        <h3 id="statTeacherName">Sultonova Ma'mura</h3>
-                        <p id="statTeacherRole">Sinf rahbari</p>
+                    <div class="class-tile" onclick="selectClass('9F')">
+                        <span class="c-name">9-F</span>
+                        <span class="c-sub">🔒 Kod bilan kirish</span>
                     </div>
                 </div>
             </div>
+
+            <!-- ENG PASTDA USTOZLAR -->
+            <button type="button" class="teachers-bottom-btn" onclick="openTeachersSection()">
+                👩‍🏫 Ustozlar bo‘limi
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. TANLANGAN SINF BO'LIMI (9E DA NIMA BO'LSA HAMMASIDA SHU, HAR BIRI O'ZINIKI) -->
+    <div id="classView">
+        <div class="back-bar">
+            <button type="button" class="back-btn" onclick="goHome()">⬅️ Sinflarga qaytish</button>
+            <div class="active-class-pill" id="activeClassBadge">🎓 9-"E" SINF</div>
         </div>
 
-        <!-- 2. RASM VA VIDEO GALEREYASI -->
-        <div id="gallery" class="section">
-            <div class="card">
-                <div class="section-header">
-                    <h2>📸 Sinf esdaliklari</h2>
-                    <button class="action-btn" onclick="requestPassword('media')">
-                        🔒 Rasm / Video qo‘shish
-                    </button>
-                    <input type="file" id="mediaInput" accept="image/*,video/*" multiple hidden onchange="handleMediaUpload(event)">
-                </div>
+        <nav>
+            <button class="active" id="nav-about" onclick="showTab('about', this)">Sinf haqida</button>
+            <button id="nav-chat" onclick="showTab('chat', this)">💬 Sinf chat</button>
+            <button id="nav-gallery" onclick="showTab('gallery', this)">📸 Rasm/Video</button>
+            <button id="nav-schedule" onclick="showTab('schedule', this)">Dars jadvali</button>
+            <button id="nav-students" onclick="showTab('students', this)">O‘quvchilar</button>
+            <button id="nav-news" onclick="showTab('news', this)">E’lonlar</button>
+        </nav>
 
-                <div id="emptyGallery" class="empty-gallery">
-                    <p style="font-size: 1.05rem; font-weight: 600; margin-bottom: 5px;">Hozircha rasm va videolar yuklanmagan</p>
-                    <p style="font-size: 0.88rem;">Yuqoridagi <b>"Rasm / Video qo‘shish"</b> tugmasini bosib, parol orqali telefoningizdan yuklashingiz mumkin.</p>
-                </div>
+        <div class="container">
+            <!-- SINF HAQIDA -->
+            <div id="about" class="section active">
+                <div class="card">
+                    <div class="section-header">
+                        <h2>Bizning sinf haqida</h2>
+                        <button class="action-btn" id="editAboutBtn" onclick="toggleAboutEdit()">
+                            🔒 Ma’lumotlarni tahrirlash
+                        </button>
+                    </div>
 
-                <div class="media-grid" id="mediaGrid"></div>
-            </div>
-        </div>
+                    <div class="manual-edit-panel" id="aboutEditPanel">
+                        <h3>✏️ Sinf ma’lumotlarini o‘zgartiring:</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Sinf nomi:</label>
+                                <input type="text" id="inputClassName">
+                            </div>
+                            <div class="form-group">
+                                <label>O‘quv yili:</label>
+                                <input type="text" id="inputClassYear">
+                            </div>
+                            <div class="form-group">
+                                <label>Maktab nomi:</label>
+                                <input type="text" id="inputSchoolTitle">
+                            </div>
+                            <div class="form-group">
+                                <label>Shahar / Manzil:</label>
+                                <input type="text" id="inputSchoolSub">
+                            </div>
+                            <div class="form-group">
+                                <label>Sinf rahbari:</label>
+                                <input type="text" id="inputTeacherName">
+                            </div>
+                            <div class="form-group">
+                                <label>Lavozimi:</label>
+                                <input type="text" id="inputTeacherRole">
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label>Sinf haqida tavsif matni:</label>
+                                <textarea id="inputAboutDesc" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
 
-        <!-- 3. DARS JADVALI -->
-        <div id="schedule" class="section">
-            <div class="card">
-                <div class="section-header">
-                    <h2>Haftalik dars jadvali</h2>
-                    <button class="action-btn" id="editScheduleBtn" onclick="toggleScheduleEdit()">
-                        🔒 Jadvalni tahrirlash
-                    </button>
-                </div>
-                <div class="schedule-grid" id="scheduleGrid"></div>
-            </div>
-        </div>
+                    <p id="aboutDescription"></p>
 
-        <!-- 4. O'QUVCHILAR -->
-        <div id="students" class="section">
-            <div class="card">
-                <div class="section-header">
-                    <h2><span id="studentsTabClassName">9-"E" sinf</span> o‘quvchilari</h2>
-                    <button class="action-btn" id="editStudentsBtn" onclick="toggleStudentsEdit()">
-                        🔒 Ismlarni tahrirlash
-                    </button>
-                </div>
-
-                <div class="add-box" id="addStudentBox" style="margin-top: 0; margin-bottom: 14px;">
-                    <label style="font-size: 0.85rem; font-weight: 600; color: var(--secondary);">➕ Yangi o‘quvchi qo‘shish:</label>
-                    <div class="add-row">
-                        <input type="text" id="newStudentInput" placeholder="O‘quvchi ismi va familiyasini yozing...">
-                        <button class="action-btn save-btn" onclick="addStudent()">Qo‘shish</button>
+                    <div class="stats">
+                        <div class="stat-box">
+                            <h3 id="statSchoolTitle">5-maktab</h3>
+                            <p id="statSchoolSub">Bekobod shahri</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3 id="aboutClassName">9-"E" sinf</h3>
+                            <p id="statClassYear">2026/2027 o‘quv yili</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3 id="statTeacherName">Sinf rahbari</h3>
+                            <p id="statTeacherRole">Sinf rahbari</p>
+                        </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="student-list" id="studentList"></div>
+            <!-- SINF CHAT -->
+            <div id="chat" class="section">
+                <div class="card">
+                    <div class="chat-header-bar">
+                        <button type="button" class="chat-back-btn" onclick="exitChatBack()">⬅️ Orqaga qaytish</button>
+                        <h2>💬 <span id="chatClassNameTitle">Sinf</span> chati</h2>
+                        <button type="button" class="chat-back-btn" onclick="refreshChatNow()" title="Yangilash">🔄</button>
+                    </div>
+
+                    <div class="chat-messages-box" id="chatMessagesBox">
+                        <div class="chat-empty">💬 Hozircha xabarlar yo‘q. Birinchi bo‘lib yozing!</div>
+                    </div>
+
+                    <div class="chat-input-row">
+                        <input type="text" id="chatMessageInput" placeholder="Xabar yozing..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+                        <button type="button" class="chat-send-btn" onclick="sendChatMessage()">Yuborish ➤</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RASM VA VIDEO GALEREYASI -->
+            <div id="gallery" class="section">
+                <div class="card">
+                    <div class="section-header">
+                        <h2>📸 Sinf esdaliklari</h2>
+                        <button class="action-btn" onclick="requestEditAuth('media')">
+                            🔒 Rasm / Video qo‘shish
+                        </button>
+                        <input type="file" id="mediaInput" accept="image/*,video/*" multiple hidden onchange="handleMediaUpload(event)">
+                    </div>
+
+                    <div id="emptyGallery" class="empty-gallery">
+                        <p style="font-size: 1rem; font-weight: 600; margin-bottom: 4px;">Hozircha rasm va videolar yuklanmagan</p>
+                        <p style="font-size: 0.85rem;">Yuqoridagi <b>"Rasm / Video qo‘shish"</b> tugmasini bosib, telefoningizdan yuklashingiz mumkin.</p>
+                    </div>
+
+                    <div class="media-grid" id="mediaGrid"></div>
+                </div>
+            </div>
+
+            <!-- DARS JADVALI -->
+            <div id="schedule" class="section">
+                <div class="card">
+                    <div class="section-header">
+                        <h2>Haftalik dars jadvali</h2>
+                        <button class="action-btn" id="editScheduleBtn" onclick="toggleScheduleEdit()">
+                            🔒 Jadvalni tahrirlash
+                        </button>
+                    </div>
+                    <div class="schedule-grid" id="scheduleGrid"></div>
+                </div>
+            </div>
+
+            <!-- O'QUVCHILAR -->
+            <div id="students" class="section">
+                <div class="card">
+                    <div class="section-header">
+                        <h2><span id="studentsTabClassName">9-"E" sinf</span> o‘quvchilari</h2>
+                        <button class="action-btn" id="editStudentsBtn" onclick="toggleStudentsEdit()">
+                            🔒 Ismlarni tahrirlash
+                        </button>
+                    </div>
+
+                    <div class="add-box" id="addStudentBox">
+                        <label style="font-size: 0.84rem; font-weight: 600; color: var(--secondary);">➕ Yangi o‘quvchi qo‘shish:</label>
+                        <div class="add-row">
+                            <input type="text" id="newStudentInput" placeholder="O‘quvchi ismi va familiyasini yozing...">
+                            <button class="action-btn save-btn" onclick="addStudent()">Qo‘shish</button>
+                        </div>
+                    </div>
+
+                    <div class="student-list" id="studentList"></div>
+                </div>
+            </div>
+
+            <!-- E'LONLAR -->
+            <div id="news" class="section">
+                <div class="card">
+                    <div class="section-header">
+                        <h2>So‘nggi e’lonlar</h2>
+                        <button class="action-btn" id="editNewsBtn" onclick="toggleNewsEdit()">
+                            🔒 E’lonlarni tahrirlash
+                        </button>
+                    </div>
+
+                    <div class="add-box" id="addNewsBox">
+                        <label style="font-size: 0.84rem; font-weight: 600; color: var(--secondary);">➕ Yangi e’lon qo‘shish:</label>
+                        <input type="text" id="newNewsDate" placeholder="Sana (masalan: 2026-yil, Dekabr)">
+                        <input type="text" id="newNewsTitle" placeholder="E’lon sarlavhasi...">
+                        <textarea id="newNewsText" rows="2" placeholder="E’lon matni..."></textarea>
+                        <button class="action-btn save-btn" onclick="addNews()">E’lonni joylash</button>
+                    </div>
+
+                    <div class="news-list" id="newsList"></div>
+                </div>
             </div>
         </div>
+    </div>
 
-        <!-- 5. E'LONLAR -->
-        <div id="news" class="section">
+    <!-- 3. USTOZLAR BO'LIMI -->
+    <div id="teachersView">
+        <div class="back-bar">
+            <button type="button" class="back-btn" onclick="goHome()">⬅️ Bosh sahifaga qaytish</button>
+            <div class="active-class-pill">👩‍🏫 5-MAKTAB USTOZLARI</div>
+        </div>
+
+        <div class="container">
             <div class="card">
                 <div class="section-header">
-                    <h2>So‘nggi e’lonlar</h2>
-                    <button class="action-btn" id="editNewsBtn" onclick="toggleNewsEdit()">
-                        🔒 E’lonlarni tahrirlash
+                    <h2>👩‍🏫 Maktab ustozlari ro‘yxati</h2>
+                    <button class="action-btn" id="editTeachersBtn" onclick="toggleTeachersEdit()">
+                        🔒 Tahrirlash
                     </button>
                 </div>
 
-                <div class="add-box" id="addNewsBox" style="margin-top: 0; margin-bottom: 14px;">
-                    <label style="font-size: 0.85rem; font-weight: 600; color: var(--secondary);">➕ Yangi e’lon qo‘shish:</label>
-                    <input type="text" id="newNewsDate" placeholder="Sana (masalan: 2026-yil, Dekabr)">
-                    <input type="text" id="newNewsTitle" placeholder="E’lon sarlavhasi...">
-                    <textarea id="newNewsText" rows="2" placeholder="E’lon matni..."></textarea>
-                    <button class="action-btn save-btn" onclick="addNews()">E’lonni joylash</button>
+                <div class="add-box" id="addTeacherBox">
+                    <label style="font-size: 0.84rem; font-weight: 600; color: var(--secondary);">➕ Yangi ustoz qo‘shish:</label>
+                    <input type="text" id="newTeacherNameInput" placeholder="Ustoz F.I.Sh (masalan: Sultonova Ma'mura)">
+                    <input type="text" id="newTeacherSubjInput" placeholder="Fani / Lavozimi (masalan: Fizika fani o‘qituvchisi)">
+                    <button class="action-btn save-btn" onclick="addTeacher()">Qo‘shish</button>
                 </div>
 
-                <div class="news-list" id="newsList"></div>
+                <div class="student-list" id="teachersList"></div>
             </div>
         </div>
     </div>
 
     <footer>
-        © 2026 | Toshkent viloyati, Bekobod shahar, 5-sonli umumta'lim maktabi — <span id="footerClassName">9-"E" sinfi</span>
+        © 2026 | Toshkent viloyati, Bekobod shahar 5-maktab (9, 10, 11-SINF) — Yaratuvchi: Gaybullayev Sardor
     </footer>
 
-    <!-- PAROL OYNASI (MODAL) -->
-    <div class="modal-overlay" id="passwordModal">
-        <div class="modal-box">
-            <h3>🔐 Parolni kiriting</h3>
-            <p>Ushbu bo‘limni boshqarish uchun maxsus kodni kiriting:</p>
-            <input type="password" inputmode="numeric" id="passwordInput" placeholder="••••••••" onkeydown="if(event.key==='Enter') checkPassword()">
-            <div class="modal-error" id="passwordError">❌ Kod noto‘g‘ri! Qaytadan urinib ko‘ring.</div>
+    <!-- ISM VA FAMILIYA SO'RASH MODALI (MAJBURIY) -->
+    <div class="modal-overlay" id="fullNameModal" style="z-index:3000; background:rgba(5, 7, 13, 0.92); backdrop-filter:blur(12px);">
+        <div class="modal-box" style="max-width:380px; text-align:left;">
+            <h3 style="text-align:center;">👤 Ism va familiyangizni kiriting</h3>
+            <p style="text-align:center;">Saytga kirish majburiy: ismingiz va familiyangizni kiriting. Har bir ism-familiya faqat <b>bir marotaba</b> kiritiladi!</p>
+            <label style="display:block; font-size:0.82rem; font-weight:600; color:#cbd5e1; margin-bottom:4px;">Ism:</label>
+            <input type="text" id="userFirstNameInput" placeholder="Ism" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:10px;" onkeydown="if(event.key==='Enter') document.getElementById('userLastNameInput').focus()">
+            <label style="display:block; font-size:0.82rem; font-weight:600; color:#cbd5e1; margin-bottom:4px;">Familiya:</label>
+            <input type="text" id="userLastNameInput" placeholder="Familiya" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:10px;" onkeydown="if(event.key==='Enter') saveUserFullName()">
+            <div class="modal-error" id="fullNameError" style="text-align:center;">❌ Iltimos, ism va familiyangizni to‘liq kiriting!</div>
             <div class="modal-actions">
-                <button class="btn-cancel" onclick="closeModal()">Bekor qilish</button>
-                <button class="btn-confirm" onclick="checkPassword()">Tasdiqlash</button>
+                <button type="button" class="btn-confirm" style="width:100%;" onclick="saveUserFullName()">Saqlash va davom etish</button>
             </div>
         </div>
     </div>
 
-    <!-- BAZA SOZLAMASI OYNASI -->
-    <div class="modal-overlay" id="dbModal">
+    <!-- SINF PAROLI MODALI -->
+    <div class="modal-overlay" id="classPassModal">
+        <div class="modal-box">
+            <h3 id="classModalTitle">🔐 Sinf kodini kiriting</h3>
+            <p id="classModalDesc">Ushbu sinf sahifasiga kirish uchun maxsus parolni kiriting:</p>
+            <input type="text" id="classPassInput" placeholder="Parolni yozing..." autocapitalize="characters" onkeydown="if(event.key==='Enter') verifyClassPassword()">
+            <div class="modal-error" id="classPassError">❌ Parol noto‘g‘ri! Qaytadan urinib ko‘ring.</div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeClassPassModal()">Bekor qilish</button>
+                <button class="btn-confirm" onclick="verifyClassPassword()">Kirish</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- TAHRIRLASH UCHUN PAROL MODALI -->
+    <div class="modal-overlay" id="editAuthModal">
+        <div class="modal-box">
+            <h3 id="editAuthTitle">🔐 Tahrirlash parolini kiriting</h3>
+            <p id="editAuthDesc">O‘zgartirish kiritish uchun sinf parolini (yoki ustozlar kodini) kiriting:</p>
+            <input type="password" id="editAuthInput" placeholder="Parolni yozing..." autocapitalize="characters" onkeydown="if(event.key==='Enter') verifyEditAuth()">
+            <div class="modal-error" id="editAuthError">❌ Parol noto‘g‘ri! O‘zgartirishga ruxsat berilmadi.</div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeEditAuthModal()">Bekor qilish</button>
+                <button class="btn-confirm" onclick="verifyEditAuth()">Tasdiqlash</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOZLAMALAR UCHUN PAROL MODALI -->
+    <div class="modal-overlay" id="settingsAuthModal">
+        <div class="modal-box">
+            <h3>🔐 Sozlamalar paroli</h3>
+            <p>Sozlamalarga kirish uchun maxsus parolni kiriting:</p>
+            <input type="password" id="settingsAuthInput" placeholder="Parolni yozing..." onkeydown="if(event.key==='Enter') verifySettingsAuth()">
+            <div class="modal-error" id="settingsAuthError">❌ Parol noto‘g‘ri! Qaytadan urinib ko‘ring.</div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeSettingsAuthModal()">Bekor qilish</button>
+                <button class="btn-confirm" onclick="verifySettingsAuth()">Kirish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ENG TEPADAGI SOZLAMALAR MODALI (SINFLAR PAROLINI ALMASHTIRISH + BAZA) -->
+    <div class="modal-overlay" id="settingsModal">
         <div class="modal-box db-modal-box">
-            <h3 style="text-align:center;">⚙️ GitHub Baza Sozlamasi</h3>
-            <p style="text-align:center;">O‘zgarishlar saytga kirgan barchaga ko‘rinishi uchun ma’lumotlarni kiriting:</p>
+            <h3 style="text-align:center;">⚙️ Sozlamalar</h3>
+            <p style="text-align:center;">Sinflar parolini almashtirish va umumiy baza sozlamalari</p>
+
+            <div style="background:#eff6ff; padding:12px; border-radius:12px; border:1px solid #bfdbfe; margin-bottom:14px;">
+                <h4 style="font-size:0.95rem; color:var(--secondary); margin-bottom:8px;">🔑 Sinflar parolini almashtirish</h4>
+                <label>Qaysi sinf parolini almashtirasiz?</label>
+                <select id="settingsClassSelect">
+                    <option value="9A">9-A sinf</option>
+                    <option value="9B">9-B sinf</option>
+                    <option value="9E">9-E sinf</option>
+                    <option value="9H">9-H sinf</option>
+                    <option value="9G">9-G sinf</option>
+                    <option value="9F">9-F sinf</option>
+                </select>
+
+                <label>Sinfning hozirgi (eski) paroli:</label>
+                <input type="text" id="settingsOldClassPass" placeholder="Hozirgi parolni kiriting" autocapitalize="characters">
+
+                <label>Yangi parol:</label>
+                <input type="text" id="settingsNewClassPass" placeholder="Yangi parolni yozing" autocapitalize="characters">
+
+                <div id="settingsPassMsg" style="font-size:0.82rem; font-weight:600; margin-bottom:8px; display:none;"></div>
+
+                <button type="button" class="action-btn save-btn" style="width:100%; justify-content:center;" onclick="updateClassPassword()">
+                    🔄 Sinf parolini almashtirish
+                </button>
+            </div>
+
+            <hr style="border:none; border-top:1px solid #e2e8f0; margin: 12px 0;">
+            <h4 style="font-size:0.92rem; color:#334155; margin-bottom:6px;">☁️ GitHub Baza Sozlamasi (ixtiyoriy)</h4>
             <label>GitHub Username:</label>
             <input type="text" id="dbOwner" placeholder="sardorgaybullayev000-stack">
             <label>Repository nomi:</label>
-            <input type="text" id="dbRepo" placeholder="sinf-9E">
+            <input type="text" id="dbRepo" placeholder="9E-sinf">
             <label>Branch:</label>
             <input type="text" id="dbBranch" placeholder="main">
             <label>GitHub Token (ghp_...):</label>
             <input type="password" id="dbToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
-            <div class="modal-actions" style="margin-top: 6px;">
-                <button class="btn-cancel" onclick="closeDbModal()">Bekor qilish</button>
+
+            <div class="modal-actions" style="margin-top: 8px;">
+                <button class="btn-cancel" onclick="closeSettingsModal()">Yopish</button>
                 <button class="btn-confirm" onclick="saveDbConfig()">Saqlash</button>
             </div>
         </div>
@@ -975,110 +1482,547 @@
 
     <div class="sync-toast" id="syncToast"></div>
 
-
     <script>
-        const SECRET_CODE = "20112011";
-        let currentAction = null;
+        // ==========================================
+        // 1. HAR BIR SINF UCHUN ALOHIDA PAROL VA BAZA
+        // ==========================================
+        const CLASS_IDS = ['9A', '9B', '9E', '9H', '9G', '9F'];
+
+        const DEFAULT_CLASS_PASSWORDS = {
+            '9A': 'A2011',
+            '9B': 'B2011',
+            '9E': 'E2011',
+            '9H': 'H2011',
+            '9G': 'G2011',
+            '9F': 'F2011'
+        };
+
+        const CLASS_DISPLAY_NAMES = {
+            '9A': '9-"A" sinf',
+            '9B': '9-"B" sinf',
+            '9E': '9-"E" sinf',
+            '9H': '9-"H" sinf',
+            '9G': '9-"G" sinf',
+            '9F': '9-"F" sinf'
+        };
+
+        let classPasswords = JSON.parse(localStorage.getItem('maktab5_class_passwords_v1')) || { ...DEFAULT_CLASS_PASSWORDS };
+        CLASS_IDS.forEach(id => {
+            if (!classPasswords[id]) classPasswords[id] = DEFAULT_CLASS_PASSWORDS[id];
+        });
+
+        function saveClassPasswords() {
+            localStorage.setItem('maktab5_class_passwords_v1', JSON.stringify(classPasswords));
+        }
+
+        function deepClone(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        function createDefaultClassData(classId) {
+            const cName = CLASS_DISPLAY_NAMES[classId];
+            const is9E = classId === '9E';
+            return {
+                aboutData: {
+                    className: cName,
+                    classYear: '2026/2027 o‘quv yili',
+                    schoolTitle: '5-maktab',
+                    schoolSub: 'Bekobod shahri',
+                    teacherName: is9E ? "Sultonova Ma'mura" : `${cName} rahbari`,
+                    teacherRole: 'Sinf rahbari',
+                    description: `Xush kelibsiz! Bu yerda Toshkent viloyati, Bekobod shahar 5-sonli umumta'lim maktabining ${cName}i kundalik hayoti, esdalik rasm va videolari, dars jadvali hamda muhim e'lonlar jamlangan.`
+                },
+                scheduleData: is9E ? [
+                    {
+                        day: "Dushanba",
+                        lessons: [
+                            { subject: "Kelajak soati", teacher: "Sultonova M.D." },
+                            { subject: "Jismoniy tarbiya", teacher: "Xodjanazarov A. / Sadullayev S.S." },
+                            { subject: "Ona tili", teacher: "Fayziyeva Z.T." },
+                            { subject: "Informatika", teacher: "Abdukasimov A.M. / Karimova I.Y." },
+                            { subject: "Algebra", teacher: "Omanov Z.Y." },
+                            { subject: "Ingliz tili", teacher: "Azamjonov B.U. / Umarova G.X." }
+                        ]
+                    },
+                    {
+                        day: "Seshanba",
+                        lessons: [
+                            { subject: "O‘zbekiston tarixi", teacher: "" },
+                            { subject: "Texnologiya", teacher: "Xudaykulova M.R. / O‘rozmatov M.E." },
+                            { subject: "Kimyo", teacher: "Turonova M.I." },
+                            { subject: "Jismoniy tarbiya", teacher: "Xodjanazarov A. / Sadullayev S.S." },
+                            { subject: "Biologiya", teacher: "Urisheva M.G." },
+                            { subject: "Algebra", teacher: "Omanov Z.Y." }
+                        ]
+                    },
+                    {
+                        day: "Chorshanba",
+                        lessons: [
+                            { subject: "Ingliz tili", teacher: "Umarova G.X. / Azamjonov B.U." },
+                            { subject: "Algebra", teacher: "Omanov Z.Y." },
+                            { subject: "Ona tili", teacher: "Fayziyeva Z.T." },
+                            { subject: "Rus tili (n)", teacher: "Eshankulov N.X. / Karimbayev U.O." },
+                            { subject: "Adabiyot", teacher: "Fayziyeva Z.T." }
+                        ]
+                    },
+                    {
+                        day: "Payshanba",
+                        lessons: [
+                            { subject: "Ona tili", teacher: "Fayziyeva Z.T." },
+                            { subject: "Davlat va huquq asoslari", teacher: "Salimbayev U.B." },
+                            { subject: "Rus tili (n)", teacher: "Eshankulov N.X. / Karimbayev U.O." },
+                            { subject: "Tarbiya", teacher: "Mirzayeva B.X." },
+                            { subject: "Geografiya", teacher: "Goyipov T.S." },
+                            { subject: "Fizika", teacher: "Sultonova M.D." }
+                        ]
+                    },
+                    {
+                        day: "Juma",
+                        lessons: [
+                            { subject: "Ona tili", teacher: "Fayziyeva Z.T." },
+                            { subject: "Geometriya", teacher: "Omanov Z.Y." },
+                            { subject: "Chizmachilik", teacher: "Kasimova D.F." },
+                            { subject: "Fizika", teacher: "Sultonova M.D." },
+                            { subject: "Informatika", teacher: "Karimova I.Y. / Abdukasimov A.M." },
+                            { subject: "Kimyo", teacher: "Turonova M.I." }
+                        ]
+                    },
+                    {
+                        day: "Shanba",
+                        lessons: [
+                            { subject: "Geografiya", teacher: "Goyipov T.S." },
+                            { subject: "Geometriya", teacher: "Omanov Z.Y." },
+                            { subject: "O‘zbekiston tarixi", teacher: "" },
+                            { subject: "Jahon tarixi", teacher: "Matoboyeva D.A." },
+                            { subject: "Biologiya", teacher: "Urisheva M.G." },
+                            { subject: "Ingliz tili", teacher: "Umarova G.X. / Azamjonov B.U." }
+                        ]
+                    }
+                ] : [
+                    { day: "Dushanba", lessons: [{ subject: "Kelajak soati", teacher: "" }, { subject: "Ona tili", teacher: "" }, { subject: "Algebra", teacher: "" }] },
+                    { day: "Seshanba", lessons: [{ subject: "Tarix", teacher: "" }, { subject: "Kimyo", teacher: "" }, { subject: "Biologiya", teacher: "" }] },
+                    { day: "Chorshanba", lessons: [{ subject: "Ingliz tili", teacher: "" }, { subject: "Algebra", teacher: "" }, { subject: "Adabiyot", teacher: "" }] },
+                    { day: "Payshanba", lessons: [{ subject: "Fizika", teacher: "" }, { subject: "Geografiya", teacher: "" }, { subject: "Rus tili", teacher: "" }] },
+                    { day: "Juma", lessons: [{ subject: "Geometriya", teacher: "" }, { subject: "Informatika", teacher: "" }, { subject: "Jismoniy tarbiya", teacher: "" }] },
+                    { day: "Shanba", lessons: [{ subject: "Jahon tarixi", teacher: "" }, { subject: "Tarbiya", teacher: "" }] }
+                ],
+                students: [
+                    `1-o‘quvchi (${cName})`,
+                    `2-o‘quvchi (${cName})`,
+                    `3-o‘quvchi (${cName})`,
+                    `4-o‘quvchi (${cName})`
+                ],
+                newsItems: [
+                    {
+                        date: "2026-yil, Dekabr",
+                        title: `${cName} e’lonlari`,
+                        text: `Barcha ${cName} o‘quvchilarini darslarga faol qatnashishga chorlaymiz.`
+                    }
+                ],
+                mediaItems: [],
+                chatMessages: []
+            };
+        }
+
+        function normalizeAllClassesStore(rawStore) {
+            const cleanStore = {};
+            CLASS_IDS.forEach(id => {
+                const def = createDefaultClassData(id);
+                const src = (rawStore && rawStore[id] && typeof rawStore[id] === 'object') ? deepClone(rawStore[id]) : {};
+                cleanStore[id] = {
+                    aboutData: { ...def.aboutData, ...(src.aboutData || {}) },
+                    scheduleData: Array.isArray(src.scheduleData) ? deepClone(src.scheduleData) : deepClone(def.scheduleData),
+                    students: Array.isArray(src.students) ? deepClone(src.students) : deepClone(def.students),
+                    newsItems: Array.isArray(src.newsItems) ? deepClone(src.newsItems) : deepClone(def.newsItems),
+                    mediaItems: Array.isArray(src.mediaItems) ? deepClone(src.mediaItems) : [],
+                    chatMessages: Array.isArray(src.chatMessages) ? deepClone(src.chatMessages) : []
+                };
+            });
+            return cleanStore;
+        }
+
+        const _loadedPerClass = {};
+        CLASS_IDS.forEach(id => {
+            const perItem = localStorage.getItem(`maktab5_class_${id}_v1`);
+            if (perItem) {
+                try { _loadedPerClass[id] = JSON.parse(perItem); } catch (e) {}
+            }
+        });
+        const _fallbackAll = JSON.parse(localStorage.getItem('maktab5_all_classes_v1') || '{}');
+        let allClassesStore = normalizeAllClassesStore(Object.keys(_loadedPerClass).length ? _loadedPerClass : _fallbackAll);
+        saveAllClassesStore();
+
+        function saveAllClassesStore() {
+            try {
+                CLASS_IDS.forEach(id => {
+                    if (allClassesStore[id]) {
+                        localStorage.setItem(`maktab5_class_${id}_v1`, JSON.stringify(allClassesStore[id]));
+                    }
+                });
+                localStorage.setItem('maktab5_all_classes_v1', JSON.stringify(allClassesStore));
+            } catch (e) {}
+        }
+
+        let currentClassId = null;
+        let pendingClassId = null;
         let isAboutEditing = false;
         let isScheduleEditing = false;
         let isStudentsEditing = false;
         let isNewsEditing = false;
+        let isTeachersEditing = false;
 
-        // Tablarni almashtirish
-        function showTab(tabId, btn) {
-            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            btn.classList.add('active');
+        function getCurrentClassData() {
+            return allClassesStore[currentClassId];
         }
 
-        // Parol modalini ochish
-        function requestPassword(action) {
-            currentAction = action;
-            document.getElementById('passwordInput').value = '';
-            document.getElementById('passwordError').style.display = 'none';
-            document.getElementById('passwordModal').classList.add('active');
-            setTimeout(() => document.getElementById('passwordInput').focus(), 100);
+        // ==========================================
+        // 2. NAVIGATION VA PAROL TEKSHIRISH
+        // ==========================================
+        const USER_FULLNAME_KEY = 'maktab5_user_fullname_v1';
+        const REGISTERED_NAMES_KEY = 'maktab5_registered_names_v1';
+        let registeredFullNames = JSON.parse(localStorage.getItem(REGISTERED_NAMES_KEY) || '[]');
+
+        function normalizeFullName(str) {
+            return (str || '').trim().replace(/\s+/g, ' ').toLowerCase();
         }
 
-        function closeModal() {
-            document.getElementById('passwordModal').classList.remove('active');
-            currentAction = null;
+        function getSavedFullName() {
+            return (localStorage.getItem(USER_FULLNAME_KEY) || '').trim();
         }
 
-        function checkPassword() {
-            const val = document.getElementById('passwordInput').value.trim();
-            if (val === SECRET_CODE) {
-                const action = currentAction;
-                closeModal();
-                if (action === 'about') {
-                    enableAboutEdit();
-                } else if (action === 'media') {
-                    document.getElementById('mediaInput').click();
-                } else if (action === 'schedule') {
-                    enableScheduleEdit();
-                } else if (action === 'students') {
-                    enableStudentsEdit();
-                } else if (action === 'news') {
-                    enableNewsEdit();
-                } else if (action === 'db') {
-                    openDbModal();
-                } else if (action && action.startsWith('del_media_')) {
-                    const idx = parseInt(action.replace('del_media_', ''), 10);
-                    mediaItems.splice(idx, 1);
-                    try { localStorage.setItem('9e_media_v2', JSON.stringify(mediaItems)); } catch (e) {}
-                    renderMediaGallery();
-                    pushAllToGitHub();
-                }
-            } else {
-                document.getElementById('passwordError').style.display = 'block';
+        function isFullNameAlreadyTaken(fullName) {
+            const target = normalizeFullName(fullName);
+            if (!target) return false;
+            const parts = target.split(' ');
+            const reversed = parts.length === 2 ? `${parts[1]} ${parts[0]}` : target;
+            const matches = (candidate) => {
+                const norm = normalizeFullName(candidate);
+                return norm === target || norm === reversed;
+            };
+            if (registeredFullNames.some(matches)) return true;
+            for (const cid of CLASS_IDS) {
+                const msgs = (allClassesStore[cid] && Array.isArray(allClassesStore[cid].chatMessages)) ? allClassesStore[cid].chatMessages : [];
+                if (msgs.some(m => matches(m.sender))) return true;
+            }
+            return false;
+        }
+
+        function openFullNameModal(afterClassId = null) {
+            if (getSavedFullName()) return;
+            if (afterClassId) pendingClassId = afterClassId;
+            document.getElementById('userFirstNameInput').value = '';
+            document.getElementById('userLastNameInput').value = '';
+            const errEl = document.getElementById('fullNameError');
+            errEl.innerText = '❌ Iltimos, ism va familiyangizni to‘liq kiriting!';
+            errEl.style.display = 'none';
+            document.getElementById('fullNameModal').classList.add('active');
+            setTimeout(() => document.getElementById('userFirstNameInput').focus(), 100);
+        }
+
+        async function saveUserFullName() {
+            if (getSavedFullName()) {
+                document.getElementById('fullNameModal').classList.remove('active');
+                return;
+            }
+            const first = (document.getElementById('userFirstNameInput').value || '').trim().replace(/\s+/g, ' ');
+            const last = (document.getElementById('userLastNameInput').value || '').trim().replace(/\s+/g, ' ');
+            const errEl = document.getElementById('fullNameError');
+
+            if (!first || !last) {
+                errEl.innerText = '❌ Iltimos, ism va familiyangizni to‘liq kiriting!';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            await loadSharedDataFromGitHub();
+
+            const fullName = `${first} ${last}`;
+            if (isFullNameAlreadyTaken(fullName)) {
+                errEl.innerText = '❌ Bu ism va familiya avval kiritilgan! Boshqa qayta qabul qilinmaydi.';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            registeredFullNames.push(fullName);
+            localStorage.setItem(REGISTERED_NAMES_KEY, JSON.stringify(registeredFullNames));
+            localStorage.setItem(USER_FULLNAME_KEY, fullName);
+            document.getElementById('fullNameModal').classList.remove('active');
+            showSyncToast(`✅ Xush kelibsiz, ${fullName}!`, "ok");
+            pushAllToGitHub();
+
+            if (pendingClassId) {
+                const targetId = pendingClassId;
+                pendingClassId = null;
+                showClassPasswordModal(targetId);
             }
         }
 
-        // ==========================================
-        // 0. SINF HAQIDA BO'LIMI (QO'LDA INPUTLAR BILAN)
-        // ==========================================
-        const defaultAboutData = {
-            className: '9-"E" sinf',
-            classYear: '2026/2027 o‘quv yili',
-            schoolTitle: '5-maktab',
-            schoolSub: 'Bekobod shahri',
-            teacherName: "Sultonova Ma'mura",
-            teacherRole: 'Sinf rahbari',
-            description: 'Xush kelibsiz! Bu yerda Toshkent viloyati, Bekobod shahar 5-sonli umumta\'lim maktabining 9-"E" sinfi kundalik hayoti, esdalik rasm va videolari, dars jadvali hamda muhim e\'lonlar jamlangan.'
-        };
-
-        let aboutData = JSON.parse(localStorage.getItem('9e_about_v2')) || defaultAboutData;
-
-        function applyClassNameToPage(className) {
-            const cleanName = (className || '9-"E" sinf').trim();
-            document.getElementById('headerClassName').innerText = cleanName.toUpperCase();
-            document.getElementById('aboutClassName').innerText = cleanName;
-            document.getElementById('studentsTabClassName').innerText = cleanName;
-            document.getElementById('footerClassName').innerText = cleanName;
-            document.title = `Toshkent viloyati, Bekobod shahar, 5-sonli umumta'lim maktabi | ${cleanName}`;
+        function showClassPasswordModal(classId) {
+            pendingClassId = classId;
+            document.getElementById('classModalTitle').innerText = `🔐 ${CLASS_DISPLAY_NAMES[classId]} kodini kiriting`;
+            document.getElementById('classModalDesc').innerText = `${CLASS_DISPLAY_NAMES[classId]} sahifasiga kirish uchun maxsus parolni yozing:`;
+            document.getElementById('classPassInput').value = '';
+            document.getElementById('classPassError').style.display = 'none';
+            document.getElementById('classPassModal').classList.add('active');
+            setTimeout(() => document.getElementById('classPassInput').focus(), 100);
         }
 
+        function selectClass(classId) {
+            if (!getSavedFullName()) {
+                openFullNameModal(classId);
+                return;
+            }
+            showClassPasswordModal(classId);
+        }
+
+        function closeClassPassModal() {
+            document.getElementById('classPassModal').classList.remove('active');
+            pendingClassId = null;
+        }
+
+        function normalizeCode(str) {
+            return (str || '').replace(/\s+/g, '').toUpperCase();
+        }
+
+        function verifyClassPassword() {
+            const entered = normalizeCode(document.getElementById('classPassInput').value);
+            const expected = normalizeCode(classPasswords[pendingClassId]);
+            if (entered && entered === expected) {
+                const chosenId = pendingClassId;
+                closeClassPassModal();
+                openClassWorkspace(chosenId);
+            } else {
+                document.getElementById('classPassError').style.display = 'block';
+            }
+        }
+
+        function openClassWorkspace(classId) {
+            if (!CLASS_IDS.includes(classId)) return;
+            currentClassId = classId;
+            allClassesStore = normalizeAllClassesStore(allClassesStore);
+            isAboutEditing = false;
+            isScheduleEditing = false;
+            isStudentsEditing = false;
+            isNewsEditing = false;
+
+            document.getElementById('aboutEditPanel').classList.remove('active');
+            document.getElementById('addStudentBox').classList.remove('active');
+            document.getElementById('addNewsBox').classList.remove('active');
+            document.getElementById('editAboutBtn').innerHTML = '🔒 Ma’lumotlarni tahrirlash';
+            document.getElementById('editAboutBtn').classList.remove('save-btn');
+            document.getElementById('editScheduleBtn').innerHTML = '🔒 Jadvalni tahrirlash';
+            document.getElementById('editScheduleBtn').classList.remove('save-btn');
+            document.getElementById('editStudentsBtn').innerHTML = '🔒 Ismlarni tahrirlash';
+            document.getElementById('editStudentsBtn').classList.remove('save-btn');
+            document.getElementById('editNewsBtn').innerHTML = '🔒 E’lonlarni tahrirlash';
+            document.getElementById('editNewsBtn').classList.remove('save-btn');
+
+            document.getElementById('homeView').style.display = 'none';
+            document.getElementById('teachersView').classList.remove('active');
+            document.getElementById('classView').classList.add('active');
+
+            renderAboutView();
+            renderChatMessages();
+            renderMediaGallery();
+            renderSchedule();
+            renderStudents();
+            renderNews();
+
+            showTab('about', document.getElementById('nav-about'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            currentClassId = null;
+            document.getElementById('mainHeaderTitle').innerText = 'Bekobod shahar 5-maktab (9, 10, 11-SINF)';
+            document.getElementById('classView').classList.remove('active');
+            document.getElementById('teachersView').classList.remove('active');
+            document.getElementById('homeView').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showTab(tabId, btn) {
+            document.querySelectorAll('#classView .section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('#classView nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        // ==========================================
+        // 3. ENG TEPADAGI SOZLAMALAR (PAROLNI ALMASHTIRISH)
+        // ==========================================
+        const SETTINGS_PASS = "sardor20112010";
+
+        function openSettingsModal() {
+            document.getElementById('settingsAuthInput').value = '';
+            document.getElementById('settingsAuthError').style.display = 'none';
+            document.getElementById('settingsAuthModal').classList.add('active');
+            setTimeout(() => document.getElementById('settingsAuthInput').focus(), 100);
+        }
+
+        function closeSettingsAuthModal() {
+            document.getElementById('settingsAuthModal').classList.remove('active');
+        }
+
+        function verifySettingsAuth() {
+            const entered = (document.getElementById('settingsAuthInput').value || '').trim();
+            if (entered === SETTINGS_PASS) {
+                closeSettingsAuthModal();
+                showSettingsPanelModal();
+            } else {
+                document.getElementById('settingsAuthError').style.display = 'block';
+            }
+        }
+
+        function showSettingsPanelModal() {
+            const cfg = getAutoRepoConfig();
+            document.getElementById('dbOwner').value = cfg.owner;
+            document.getElementById('dbRepo').value = cfg.repo;
+            document.getElementById('dbBranch').value = cfg.branch;
+            document.getElementById('dbToken').value = cfg.token;
+
+            if (currentClassId) {
+                document.getElementById('settingsClassSelect').value = currentClassId;
+            }
+            document.getElementById('settingsOldClassPass').value = '';
+            document.getElementById('settingsNewClassPass').value = '';
+            const msgEl = document.getElementById('settingsPassMsg');
+            msgEl.style.display = 'none';
+            document.getElementById('settingsModal').classList.add('active');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.remove('active');
+        }
+
+        function showSettingsMsg(text, isOk) {
+            const msgEl = document.getElementById('settingsPassMsg');
+            msgEl.innerText = text;
+            msgEl.style.color = isOk ? '#15803d' : '#dc2626';
+            msgEl.style.display = 'block';
+        }
+
+        function updateClassPassword() {
+            const targetClass = document.getElementById('settingsClassSelect').value;
+            const oldPass = normalizeCode(document.getElementById('settingsOldClassPass').value);
+            const newPassRaw = document.getElementById('settingsNewClassPass').value.trim();
+            const newPassNorm = normalizeCode(newPassRaw);
+            const currentPass = normalizeCode(classPasswords[targetClass]);
+
+            if (!oldPass) {
+                showSettingsMsg("❌ Avval sinfning eski parolini kiriting!", false);
+                return;
+            }
+            if (oldPass !== currentPass) {
+                showSettingsMsg("❌ Eski parol noto‘g‘ri! Parol almashtirilmadi.", false);
+                return;
+            }
+            if (!newPassNorm || newPassNorm.length < 3) {
+                showSettingsMsg("❌ Yangi parol kamida 3 ta belgidan iborat bo‘lsin!", false);
+                return;
+            }
+            if (newPassNorm === currentPass) {
+                showSettingsMsg("⚠️ Yangi parol eski paroldan farq qilishi kerak!", false);
+                return;
+            }
+
+            classPasswords[targetClass] = newPassRaw;
+            saveClassPasswords();
+            document.getElementById('settingsOldClassPass').value = '';
+            document.getElementById('settingsNewClassPass').value = '';
+            showSettingsMsg(`✅ ${CLASS_DISPLAY_NAMES[targetClass]} paroli muvaffaqiyatli almashtirildi!`, true);
+            showSyncToast(`✅ ${CLASS_DISPLAY_NAMES[targetClass]} paroli yangilandi!`, "ok");
+            pushAllToGitHub();
+        }
+
+        // ==========================================
+        // 4. SINF HAQIDA BO'LIMI
+        // ==========================================
         function renderAboutView() {
-            document.getElementById('aboutDescription').innerText = aboutData.description;
-            document.getElementById('statSchoolTitle').innerText = aboutData.schoolTitle;
-            document.getElementById('statSchoolSub').innerText = aboutData.schoolSub;
-            document.getElementById('statClassYear').innerText = aboutData.classYear;
-            document.getElementById('statTeacherName').innerText = aboutData.teacherName;
-            document.getElementById('statTeacherRole').innerText = aboutData.teacherRole;
-            applyClassNameToPage(aboutData.className);
+            const data = getCurrentClassData().aboutData;
+            const cleanName = (data.className || CLASS_DISPLAY_NAMES[currentClassId]).trim();
+            document.getElementById('mainHeaderTitle').innerText = `5-maktab ${cleanName}`;
+            document.getElementById('activeClassBadge').innerText = `🎓 5-maktab • ${cleanName.toUpperCase()}`;
+            document.getElementById('aboutDescription').innerText = data.description;
+            document.getElementById('statSchoolTitle').innerText = data.schoolTitle;
+            document.getElementById('statSchoolSub').innerText = data.schoolSub;
+            document.getElementById('aboutClassName').innerText = cleanName;
+            document.getElementById('statClassYear').innerText = data.classYear;
+            document.getElementById('statTeacherName').innerText = data.teacherName;
+            document.getElementById('statTeacherRole').innerText = data.teacherRole;
+            document.getElementById('studentsTabClassName').innerText = cleanName;
         }
 
-        function livePreviewClassName(val) {
-            applyClassNameToPage(val);
+        let pendingEditAction = null;
+        let pendingMediaDeleteIdx = null;
+        const MASTER_EDIT_PASS = "20112010";
+
+        function requestEditAuth(action, extraIdx = null) {
+            pendingEditAction = action;
+            pendingMediaDeleteIdx = extraIdx;
+            if (action === 'teachers') {
+                document.getElementById('editAuthTitle').innerText = "🔐 Ustozlar bo‘limini tahrirlash";
+                document.getElementById('editAuthDesc').innerText = "Ustozlar ro‘yxatini o‘zgartirish uchun maxsus tahrirlash parolini kiriting:";
+            } else {
+                document.getElementById('editAuthTitle').innerText = `🔐 ${CLASS_DISPLAY_NAMES[currentClassId]} — Tahrirlash kodi`;
+                document.getElementById('editAuthDesc').innerText = "Ma’lumot qo‘shish, o‘zgartirish yoki o‘chirish uchun maxsus tahrirlash parolini kiriting:";
+            }
+            document.getElementById('editAuthInput').value = '';
+            document.getElementById('editAuthError').style.display = 'none';
+            document.getElementById('editAuthModal').classList.add('active');
+            setTimeout(() => document.getElementById('editAuthInput').focus(), 100);
+        }
+
+        function closeEditAuthModal() {
+            document.getElementById('editAuthModal').classList.remove('active');
+            pendingEditAction = null;
+            pendingMediaDeleteIdx = null;
+        }
+
+        function verifyEditAuth() {
+            const entered = normalizeCode(document.getElementById('editAuthInput').value);
+            const expected = normalizeCode(MASTER_EDIT_PASS);
+
+            if (entered && entered === expected) {
+                const act = pendingEditAction;
+                const idx = pendingMediaDeleteIdx;
+                closeEditAuthModal();
+                if (act === 'about') enableAboutEdit();
+                else if (act === 'media') document.getElementById('mediaInput').click();
+                else if (act === 'del_media') executeDeleteMediaItem(idx);
+                else if (act === 'schedule') enableScheduleEdit();
+                else if (act === 'students') enableStudentsEdit();
+                else if (act === 'news') enableNewsEdit();
+                else if (act === 'teachers') enableTeachersEdit();
+            } else {
+                document.getElementById('editAuthError').style.display = 'block';
+            }
+        }
+
+        function enableAboutEdit() {
+            const cData = getCurrentClassData();
+            isAboutEditing = true;
+            document.getElementById('inputClassName').value = cData.aboutData.className;
+            document.getElementById('inputClassYear').value = cData.aboutData.classYear;
+            document.getElementById('inputSchoolTitle').value = cData.aboutData.schoolTitle;
+            document.getElementById('inputSchoolSub').value = cData.aboutData.schoolSub;
+            document.getElementById('inputTeacherName').value = cData.aboutData.teacherName;
+            document.getElementById('inputTeacherRole').value = cData.aboutData.teacherRole;
+            document.getElementById('inputAboutDesc').value = cData.aboutData.description;
+
+            document.getElementById('aboutEditPanel').classList.add('active');
+            const btn = document.getElementById('editAboutBtn');
+            btn.innerHTML = '✅ Saqlash';
+            btn.classList.add('save-btn');
         }
 
         function toggleAboutEdit() {
+            const cData = getCurrentClassData();
             if (!isAboutEditing) {
-                requestPassword('about');
+                requestEditAuth('about');
             } else {
-                aboutData = {
-                    className: document.getElementById('inputClassName').value.trim() || '9-"E" sinf',
+                cData.aboutData = {
+                    className: document.getElementById('inputClassName').value.trim() || CLASS_DISPLAY_NAMES[currentClassId],
                     classYear: document.getElementById('inputClassYear').value.trim(),
                     schoolTitle: document.getElementById('inputSchoolTitle').value.trim(),
                     schoolSub: document.getElementById('inputSchoolSub').value.trim(),
@@ -1086,7 +2030,7 @@
                     teacherRole: document.getElementById('inputTeacherRole').value.trim(),
                     description: document.getElementById('inputAboutDesc').value.trim()
                 };
-                localStorage.setItem('9e_about_v2', JSON.stringify(aboutData));
+                saveAllClassesStore();
                 renderAboutView();
                 pushAllToGitHub();
 
@@ -1098,27 +2042,112 @@
             }
         }
 
-        function enableAboutEdit() {
-            isAboutEditing = true;
-            document.getElementById('inputClassName').value = aboutData.className;
-            document.getElementById('inputClassYear').value = aboutData.classYear;
-            document.getElementById('inputSchoolTitle').value = aboutData.schoolTitle;
-            document.getElementById('inputSchoolSub').value = aboutData.schoolSub;
-            document.getElementById('inputTeacherName').value = aboutData.teacherName;
-            document.getElementById('inputTeacherRole').value = aboutData.teacherRole;
-            document.getElementById('inputAboutDesc').value = aboutData.description;
-
-            document.getElementById('aboutEditPanel').classList.add('active');
-            const btn = document.getElementById('editAboutBtn');
-            btn.innerHTML = '✅ Saqlash';
-            btn.classList.add('save-btn');
-            document.getElementById('inputClassName').focus();
-        }
-
-        renderAboutView();
 
         // ==========================================
-        // 1. RASM VA VIDEO YUKLASH (BARCHAGA KO'RINADIGAN)
+        // 4B. SINF CHAT (HAR BIR SINF UCHUN ALOHIDA)
+        // ==========================================
+        function getChatSenderName() {
+            return getSavedFullName();
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderChatMessages() {
+            if (!currentClassId) return;
+            const cData = getCurrentClassData();
+            if (!Array.isArray(cData.chatMessages)) cData.chatMessages = [];
+
+            const cleanName = (cData.aboutData.className || CLASS_DISPLAY_NAMES[currentClassId]).trim();
+            const titleEl = document.getElementById('chatClassNameTitle');
+            if (titleEl) titleEl.innerText = cleanName;
+
+            const savedSender = getChatSenderName();
+
+            const box = document.getElementById('chatMessagesBox');
+            if (!box) return;
+            box.innerHTML = '';
+
+            if (cData.chatMessages.length === 0) {
+                box.innerHTML = `<div class="chat-empty">💬 ${escapeHtml(cleanName)} chatida hozircha xabarlar yo‘q. Birinchi bo‘lib yozing!</div>`;
+                return;
+            }
+
+            const myNameNorm = savedSender.trim().toLowerCase();
+            cData.chatMessages.forEach(msg => {
+                const isMine = myNameNorm && (msg.sender || '').trim().toLowerCase() === myNameNorm;
+                const div = document.createElement('div');
+                div.className = 'chat-msg' + (isMine ? ' mine' : '');
+                div.innerHTML = `
+                    <div class="chat-msg-meta">
+                        <span>${escapeHtml(msg.sender || 'O‘quvchi')}</span>
+                        <span class="chat-msg-time">${escapeHtml(msg.time || '')}</span>
+                    </div>
+                    <div class="chat-msg-text">${escapeHtml(msg.text || '')}</div>
+                `;
+                box.appendChild(div);
+            });
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendChatMessage() {
+            if (!currentClassId) return;
+            const msgInput = document.getElementById('chatMessageInput');
+            let sender = getChatSenderName();
+            const text = (msgInput.value || '').trim();
+
+            if (!sender) {
+                openFullNameModal(currentClassId);
+                return;
+            }
+            if (!text) return;
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
+
+            const cData = getCurrentClassData();
+            if (!Array.isArray(cData.chatMessages)) cData.chatMessages = [];
+            cData.chatMessages.push({
+                id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                sender,
+                text,
+                time: timeStr
+            });
+
+            if (cData.chatMessages.length > 200) {
+                cData.chatMessages = cData.chatMessages.slice(-200);
+            }
+
+            saveAllClassesStore();
+            msgInput.value = '';
+            renderChatMessages();
+            pushAllToGitHub();
+        }
+
+        function exitChatBack() {
+            showTab('about', document.getElementById('nav-about'));
+        }
+
+        async function refreshChatNow() {
+            await loadSharedDataFromGitHub();
+            renderChatMessages();
+            showSyncToast("🔄 Chat yangilandi", "ok");
+        }
+
+        setInterval(async () => {
+            const chatSec = document.getElementById('chat');
+            if (currentClassId && chatSec && chatSec.classList.contains('active')) {
+                await loadSharedDataFromGitHub();
+                renderChatMessages();
+            }
+        }, 12000);
+
+        // ==========================================
+        // 5. RASM VA VIDEO GALEREYASI
         // ==========================================
         function compressImageToDataURL(file, maxW = 900, quality = 0.78) {
             return new Promise((resolve) => {
@@ -1143,11 +2172,12 @@
         async function handleMediaUpload(event) {
             const files = Array.from(event.target.files || []);
             if (!files.length) return;
+            const cData = getCurrentClassData();
 
             for (let file of files) {
                 if (file.type.startsWith('image/')) {
                     const dataUrl = await compressImageToDataURL(file);
-                    mediaItems.unshift({ type: 'image', name: file.name, src: dataUrl });
+                    cData.mediaItems.unshift({ type: 'image', name: file.name, src: dataUrl });
                 } else if (file.type.startsWith('video/')) {
                     if (file.size > 8 * 1024 * 1024) {
                         showSyncToast("⚠️ Video 8 MB dan kichik bo‘lishi kerak!", "err");
@@ -1158,90 +2188,69 @@
                         r.onload = (e) => res(e.target.result);
                         r.readAsDataURL(file);
                     });
-                    mediaItems.unshift({ type: 'video', name: file.name, src: dataUrl });
+                    cData.mediaItems.unshift({ type: 'video', name: file.name, src: dataUrl });
                 }
             }
-            try { localStorage.setItem('9e_media_v2', JSON.stringify(mediaItems)); } catch (e) {}
+            saveAllClassesStore();
             renderMediaGallery();
             event.target.value = '';
             pushAllToGitHub();
         }
 
-        // ==========================================
-        // 2. DARS JADVALI (QO'LDA INPUTLAR BILAN)
-        // ==========================================
-        const defaultScheduleData = [
-            {
-                day: "Dushanba",
-                lessons: [
-                    { subject: "Kelajak soati", teacher: "Sultonova M.D." },
-                    { subject: "Jismoniy tarbiya", teacher: "Xodjanazarov A. / Sadullayev S.S." },
-                    { subject: "Ona tili", teacher: "Fayziyeva Z.T." },
-                    { subject: "Informatika", teacher: "Abdukasimov A.M. / Karimova I.Y." },
-                    { subject: "Algebra", teacher: "Omanov Z.Y." },
-                    { subject: "Ingliz tili", teacher: "Azamjonov B.U. / Umarova G.X." }
-                ]
-            },
-            {
-                day: "Seshanba",
-                lessons: [
-                    { subject: "O‘zbekiston tarixi", teacher: "" },
-                    { subject: "Texnologiya", teacher: "Xudaykulova M.R. / O‘rozmatov M.E." },
-                    { subject: "Kimyo", teacher: "Turonova M.I." },
-                    { subject: "Jismoniy tarbiya", teacher: "Xodjanazarov A. / Sadullayev S.S." },
-                    { subject: "Biologiya", teacher: "Urisheva M.G." },
-                    { subject: "Algebra", teacher: "Omanov Z.Y." }
-                ]
-            },
-            {
-                day: "Chorshanba",
-                lessons: [
-                    { subject: "Ingliz tili", teacher: "Umarova G.X. / Azamjonov B.U." },
-                    { subject: "Algebra", teacher: "Omanov Z.Y." },
-                    { subject: "Ona tili", teacher: "Fayziyeva Z.T." },
-                    { subject: "Rus tili (n)", teacher: "Eshankulov N.X. / Karimbayev U.O." },
-                    { subject: "Adabiyot", teacher: "Fayziyeva Z.T." }
-                ]
-            },
-            {
-                day: "Payshanba",
-                lessons: [
-                    { subject: "Ona tili", teacher: "Fayziyeva Z.T." },
-                    { subject: "Davlat va huquq asoslari", teacher: "Salimbayev U.B." },
-                    { subject: "Rus tili (n)", teacher: "Eshankulov N.X. / Karimbayev U.O." },
-                    { subject: "Tarbiya", teacher: "Mirzayeva B.X." },
-                    { subject: "Geografiya", teacher: "Goyipov T.S." },
-                    { subject: "Fizika", teacher: "Sultonova M.D." }
-                ]
-            },
-            {
-                day: "Juma",
-                lessons: [
-                    { subject: "Ona tili", teacher: "Fayziyeva Z.T." },
-                    { subject: "Geometriya", teacher: "Omanov Z.Y." },
-                    { subject: "Chizmachilik", teacher: "Kasimova D.F." },
-                    { subject: "Fizika", teacher: "Sultonova M.D." },
-                    { subject: "Informatika", teacher: "Karimova I.Y. / Abdukasimov A.M." },
-                    { subject: "Kimyo", teacher: "Turonova M.I." }
-                ]
-            },
-            {
-                day: "Shanba",
-                lessons: [
-                    { subject: "Geografiya", teacher: "Goyipov T.S." },
-                    { subject: "Geometriya", teacher: "Omanov Z.Y." },
-                    { subject: "O‘zbekiston tarixi", teacher: "" },
-                    { subject: "Jahon tarixi", teacher: "Matoboyeva D.A." },
-                    { subject: "Biologiya", teacher: "Urisheva M.G." },
-                    { subject: "Ingliz tili", teacher: "Umarova G.X. / Azamjonov B.U." }
-                ]
+        function renderMediaGallery() {
+            const grid = document.getElementById('mediaGrid');
+            const emptyBox = document.getElementById('emptyGallery');
+            const mediaItems = getCurrentClassData().mediaItems || [];
+            grid.innerHTML = '';
+
+            if (mediaItems.length === 0) {
+                emptyBox.style.display = 'block';
+                return;
             }
-        ];
+            emptyBox.style.display = 'none';
 
-        let scheduleData = JSON.parse(localStorage.getItem('9e_schedule_v2')) || defaultScheduleData;
+            mediaItems.forEach((m, idx) => {
+                const card = document.createElement('div');
+                card.className = 'media-card';
+                if (m.type === 'video') {
+                    card.innerHTML = `
+                        <video controls playsinline><source src="${m.src}"></video>
+                        <div class="media-caption" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                            <span>🎥 ${m.name}</span>
+                            <button class="del-btn" onclick="deleteMediaItem(${idx})" title="🔒 O‘chirish">×</button>
+                        </div>
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <img src="${m.src}" alt="${m.name}">
+                        <div class="media-caption" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                            <span>📸 ${m.name}</span>
+                            <button class="del-btn" onclick="deleteMediaItem(${idx})" title="🔒 O‘chirish">×</button>
+                        </div>
+                    `;
+                }
+                grid.appendChild(card);
+            });
+        }
 
+        function deleteMediaItem(idx) {
+            requestEditAuth('del_media', idx);
+        }
+
+        function executeDeleteMediaItem(idx) {
+            const cData = getCurrentClassData();
+            cData.mediaItems.splice(idx, 1);
+            saveAllClassesStore();
+            renderMediaGallery();
+            pushAllToGitHub();
+        }
+
+        // ==========================================
+        // 6. DARS JADVALI
+        // ==========================================
         function renderSchedule() {
             const grid = document.getElementById('scheduleGrid');
+            const scheduleData = getCurrentClassData().scheduleData;
             grid.innerHTML = '';
 
             scheduleData.forEach((dayObj, dIdx) => {
@@ -1262,8 +2271,11 @@
                     dayObj.lessons.forEach((les, lIdx) => {
                         inputsHtml += `
                             <div class="lesson-edit-row">
-                                <input type="text" value="${les.subject.replace(/"/g, '&quot;')}" placeholder="${lIdx + 1}-dars fani" oninput="scheduleData[${dIdx}].lessons[${lIdx}].subject = this.value">
-                                <input type="text" value="${les.teacher.replace(/"/g, '&quot;')}" placeholder="O‘qituvchi (ixtiyoriy)" oninput="scheduleData[${dIdx}].lessons[${lIdx}].teacher = this.value">
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    <input type="text" value="${les.subject.replace(/"/g, '&quot;')}" placeholder="${lIdx + 1}-dars fani" oninput="getCurrentClassData().scheduleData[${dIdx}].lessons[${lIdx}].subject = this.value">
+                                    <button type="button" class="del-btn" onclick="deleteLessonRow(${dIdx}, ${lIdx})" title="Darsni o‘chirish">×</button>
+                                </div>
+                                <input type="text" value="${les.teacher.replace(/"/g, '&quot;')}" placeholder="O‘qituvchi (ixtiyoriy)" oninput="getCurrentClassData().scheduleData[${dIdx}].lessons[${lIdx}].teacher = this.value">
                             </div>
                         `;
                     });
@@ -1275,25 +2287,13 @@
         }
 
         function addLessonRow(dayIdx) {
-            scheduleData[dayIdx].lessons.push({ subject: "", teacher: "" });
+            getCurrentClassData().scheduleData[dayIdx].lessons.push({ subject: "", teacher: "" });
             renderSchedule();
         }
 
-        function toggleScheduleEdit() {
-            if (!isScheduleEditing) {
-                requestPassword('schedule');
-            } else {
-                scheduleData.forEach(d => {
-                    d.lessons = d.lessons.filter(l => l.subject.trim() !== '');
-                });
-                localStorage.setItem('9e_schedule_v2', JSON.stringify(scheduleData));
-                pushAllToGitHub();
-                isScheduleEditing = false;
-                const btn = document.getElementById('editScheduleBtn');
-                btn.innerHTML = '🔒 Jadvalni tahrirlash';
-                btn.classList.remove('save-btn');
-                renderSchedule();
-            }
+        function deleteLessonRow(dayIdx, lessonIdx) {
+            getCurrentClassData().scheduleData[dayIdx].lessons.splice(lessonIdx, 1);
+            renderSchedule();
         }
 
         function enableScheduleEdit() {
@@ -1304,23 +2304,32 @@
             renderSchedule();
         }
 
-        renderSchedule();
+        function toggleScheduleEdit() {
+            const cData = getCurrentClassData();
+            if (!isScheduleEditing) {
+                requestEditAuth('schedule');
+            } else {
+                cData.scheduleData.forEach(d => {
+                    d.lessons = d.lessons.filter(l => l.subject.trim() !== '');
+                });
+                saveAllClassesStore();
+                pushAllToGitHub();
+                isScheduleEditing = false;
+                const btn = document.getElementById('editScheduleBtn');
+                btn.innerHTML = '🔒 Jadvalni tahrirlash';
+                btn.classList.remove('save-btn');
+                renderSchedule();
+            }
+        }
 
         // ==========================================
-        // 3. O'QUVCHILAR RO'YXATI (QO'LDA INPUTLAR BILAN)
+        // 7. O'QUVCHILAR RO'YXATI
         // ==========================================
-        const defaultStudents = [
-            "1-o‘quvchi (Ism Familiya)",
-            "2-o‘quvchi (Ism Familiya)",
-            "3-o‘quvchi (Ism Familiya)",
-            "4-o‘quvchi (Ism Familiya)"
-        ];
-
-        let students = JSON.parse(localStorage.getItem('9e_students')) || defaultStudents;
-
         function renderStudents() {
             const list = document.getElementById('studentList');
+            const students = getCurrentClassData().students;
             list.innerHTML = '';
+
             students.forEach((name, index) => {
                 const item = document.createElement('div');
                 item.className = 'student-item';
@@ -1332,28 +2341,12 @@
                 } else {
                     item.innerHTML = `
                         <div class="avatar">${index + 1}</div>
-                        <input type="text" class="student-edit-input" value="${name.replace(/"/g, '&quot;')}" oninput="students[${index}] = this.value">
+                        <input type="text" class="student-edit-input" value="${name.replace(/"/g, '&quot;')}" oninput="getCurrentClassData().students[${index}] = this.value">
                         <button class="del-btn" onclick="deleteStudent(${index})" title="O‘chirish">×</button>
                     `;
                 }
                 list.appendChild(item);
             });
-        }
-
-        function toggleStudentsEdit() {
-            if (!isStudentsEditing) {
-                requestPassword('students');
-            } else {
-                students = students.map(s => s.trim()).filter(s => s !== '');
-                localStorage.setItem('9e_students', JSON.stringify(students));
-                pushAllToGitHub();
-                isStudentsEditing = false;
-                document.getElementById('addStudentBox').classList.remove('active');
-                const btn = document.getElementById('editStudentsBtn');
-                btn.innerHTML = '🔒 Ismlarni tahrirlash';
-                btn.classList.remove('save-btn');
-                renderStudents();
-            }
         }
 
         function enableStudentsEdit() {
@@ -1365,41 +2358,48 @@
             renderStudents();
         }
 
+        function toggleStudentsEdit() {
+            const cData = getCurrentClassData();
+            if (!isStudentsEditing) {
+                requestEditAuth('students');
+            } else {
+                cData.students = cData.students.map(s => s.trim()).filter(s => s !== '');
+                saveAllClassesStore();
+                pushAllToGitHub();
+                isStudentsEditing = false;
+                document.getElementById('addStudentBox').classList.remove('active');
+                const btn = document.getElementById('editStudentsBtn');
+                btn.innerHTML = '🔒 Ismlarni tahrirlash';
+                btn.classList.remove('save-btn');
+                renderStudents();
+            }
+        }
+
         function addStudent() {
             const input = document.getElementById('newStudentInput');
             const name = input.value.trim();
             if (name) {
-                students.push(name);
-                localStorage.setItem('9e_students', JSON.stringify(students));
+                getCurrentClassData().students.push(name);
+                saveAllClassesStore();
                 input.value = '';
                 renderStudents();
             }
         }
 
         function deleteStudent(index) {
-            students.splice(index, 1);
-            localStorage.setItem('9e_students', JSON.stringify(students));
+            getCurrentClassData().students.splice(index, 1);
+            saveAllClassesStore();
             renderStudents();
         }
 
-        renderStudents();
-
         // ==========================================
-        // 4. E'LONLAR BO'LIMI (QO'LDA INPUTLAR BILAN)
+        // 8. E'LONLAR BO'LIMI
         // ==========================================
-        const defaultNews = [
-            {
-                date: "2026-yil, Dekabr",
-                title: "Yangi yil tadbiriga tayyorgarlik!",
-                text: "Barcha sinfdoshlarimizni maktab tadbirida faol qatnashishga chorlaymiz."
-            }
-        ];
-
-        let newsItems = JSON.parse(localStorage.getItem('9e_news')) || defaultNews;
-
         function renderNews() {
             const list = document.getElementById('newsList');
+            const newsItems = getCurrentClassData().newsItems;
             list.innerHTML = '';
+
             newsItems.forEach((item, index) => {
                 const div = document.createElement('div');
                 div.className = 'news-item';
@@ -1414,31 +2414,15 @@
                 } else {
                     div.innerHTML = `
                         <div class="news-content">
-                            <input type="text" value="${item.date.replace(/"/g, '&quot;')}" placeholder="Sana" oninput="newsItems[${index}].date = this.value">
-                            <input type="text" value="${item.title.replace(/"/g, '&quot;')}" placeholder="Sarlavha" oninput="newsItems[${index}].title = this.value">
-                            <textarea rows="2" placeholder="Matn" oninput="newsItems[${index}].text = this.value">${item.text}</textarea>
+                            <input type="text" value="${item.date.replace(/"/g, '&quot;')}" placeholder="Sana" oninput="getCurrentClassData().newsItems[${index}].date = this.value">
+                            <input type="text" value="${item.title.replace(/"/g, '&quot;')}" placeholder="Sarlavha" oninput="getCurrentClassData().newsItems[${index}].title = this.value">
+                            <textarea rows="2" placeholder="Matn" oninput="getCurrentClassData().newsItems[${index}].text = this.value">${item.text}</textarea>
                         </div>
                         <button class="del-btn" onclick="deleteNews(${index})" title="O‘chirish">×</button>
                     `;
                 }
                 list.appendChild(div);
             });
-        }
-
-        function toggleNewsEdit() {
-            if (!isNewsEditing) {
-                requestPassword('news');
-            } else {
-                newsItems = newsItems.filter(n => n.title.trim() !== '' || n.text.trim() !== '');
-                localStorage.setItem('9e_news', JSON.stringify(newsItems));
-                pushAllToGitHub();
-                isNewsEditing = false;
-                document.getElementById('addNewsBox').classList.remove('active');
-                const btn = document.getElementById('editNewsBtn');
-                btn.innerHTML = '🔒 E’lonlarni tahrirlash';
-                btn.classList.remove('save-btn');
-                renderNews();
-            }
         }
 
         function enableNewsEdit() {
@@ -1448,6 +2432,23 @@
             btn.innerHTML = '✅ Saqlash';
             btn.classList.add('save-btn');
             renderNews();
+        }
+
+        function toggleNewsEdit() {
+            const cData = getCurrentClassData();
+            if (!isNewsEditing) {
+                requestEditAuth('news');
+            } else {
+                cData.newsItems = cData.newsItems.filter(n => n.title.trim() !== '' || n.text.trim() !== '');
+                saveAllClassesStore();
+                pushAllToGitHub();
+                isNewsEditing = false;
+                document.getElementById('addNewsBox').classList.remove('active');
+                const btn = document.getElementById('editNewsBtn');
+                btn.innerHTML = '🔒 E’lonlarni tahrirlash';
+                btn.classList.remove('save-btn');
+                renderNews();
+            }
         }
 
         function addNews() {
@@ -1460,8 +2461,8 @@
             const text = textInput.value.trim();
 
             if (title && text) {
-                newsItems.unshift({ date, title, text });
-                localStorage.setItem('9e_news', JSON.stringify(newsItems));
+                getCurrentClassData().newsItems.unshift({ date, title, text });
+                saveAllClassesStore();
                 dateInput.value = '';
                 titleInput.value = '';
                 textInput.value = '';
@@ -1470,74 +2471,114 @@
         }
 
         function deleteNews(index) {
-            newsItems.splice(index, 1);
-            localStorage.setItem('9e_news', JSON.stringify(newsItems));
+            getCurrentClassData().newsItems.splice(index, 1);
+            saveAllClassesStore();
             renderNews();
         }
 
-        renderNews();
-
         // ==========================================
-        // 5. ORQA FON EFFEKTI
+        // 9. USTOZLAR BO'LIMI (ENG PASTDA)
         // ==========================================
-        const canvas = document.getElementById('particles-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
+        const defaultTeachers = [
+            { name: "Sultonova Ma'mura", subject: "Fizika fani o‘qituvchisi / 9-E sinf rahbari" },
+            { name: "Fayziyeva Z.T.", subject: "Ona tili va adabiyot fani o‘qituvchisi" },
+            { name: "Omanov Z.Y.", subject: "Matematika (Algebra va Geometriya) fani o‘qituvchisi" },
+            { name: "Abdukasimov A.M.", subject: "Informatika fani o‘qituvchisi" },
+            { name: "Karimova I.Y.", subject: "Informatika fani o‘qituvchisi" },
+            { name: "Azamjonov B.U.", subject: "Ingliz tili fani o‘qituvchisi" },
+            { name: "Umarova G.X.", subject: "Ingliz tili fani o‘qituvchisi" },
+            { name: "Turonova M.I.", subject: "Kimyo fani o‘qituvchisi" },
+            { name: "Urisheva M.G.", subject: "Biologiya fani o‘qituvchisi" },
+            { name: "Goyipov T.S.", subject: "Geografiya fani o‘qituvchisi" }
+        ];
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+        let teachersListData = JSON.parse(localStorage.getItem('maktab5_teachers_v1')) || defaultTeachers;
+
+        function openTeachersSection() {
+            if (!getSavedFullName()) {
+                openFullNameModal(null);
+                return;
+            }
+            document.getElementById('mainHeaderTitle').innerText = '5-maktab Ustozlar';
+            document.getElementById('homeView').style.display = 'none';
+            document.getElementById('classView').classList.remove('active');
+            document.getElementById('teachersView').classList.add('active');
+            renderTeachers();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
 
-        const particleCount = window.innerWidth < 600 ? 25 : 45;
-        for (let i = 0; i < particleCount; i++) {
-            particles.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                r: Math.random() * 2.5 + 1,
-                dx: (Math.random() - 0.5) * 0.6,
-                dy: (Math.random() - 0.5) * 0.6
+        function renderTeachers() {
+            const list = document.getElementById('teachersList');
+            list.innerHTML = '';
+            teachersListData.forEach((t, idx) => {
+                const div = document.createElement('div');
+                div.className = 'teacher-item';
+                if (!isTeachersEditing) {
+                    div.innerHTML = `
+                        <div class="teacher-info">
+                            <h4>👩‍🏫 ${t.name}</h4>
+                            <p>${t.subject}</p>
+                        </div>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
+                            <input type="text" class="student-edit-input" value="${t.name.replace(/"/g, '&quot;')}" oninput="teachersListData[${idx}].name = this.value">
+                            <input type="text" class="student-edit-input" value="${t.subject.replace(/"/g, '&quot;')}" oninput="teachersListData[${idx}].subject = this.value">
+                        </div>
+                        <button class="del-btn" onclick="deleteTeacher(${idx})">×</button>
+                    `;
+                }
+                list.appendChild(div);
             });
         }
 
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < particles.length; i++) {
-                let p = particles[i];
-                p.x += p.dx;
-                p.y += p.dy;
+        function enableTeachersEdit() {
+            isTeachersEditing = true;
+            document.getElementById('addTeacherBox').classList.add('active');
+            const btn = document.getElementById('editTeachersBtn');
+            btn.innerHTML = '✅ Saqlash';
+            btn.classList.add('save-btn');
+            renderTeachers();
+        }
 
-                if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
-                if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
-
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(37, 99, 235, 0.25)';
-                ctx.fill();
-
-                for (let j = i + 1; j < particles.length; j++) {
-                    let p2 = particles[j];
-                    let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                    if (dist < 110) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = `rgba(37, 99, 235, ${0.12 * (1 - dist / 110)})`;
-                        ctx.lineWidth = 1;
-                        ctx.stroke();
-                    }
-                }
+        function toggleTeachersEdit() {
+            if (!isTeachersEditing) {
+                requestEditAuth('teachers');
+            } else {
+                teachersListData = teachersListData.filter(t => t.name.trim() !== '');
+                localStorage.setItem('maktab5_teachers_v1', JSON.stringify(teachersListData));
+                pushAllToGitHub();
+                isTeachersEditing = false;
+                document.getElementById('addTeacherBox').classList.remove('active');
+                const btn = document.getElementById('editTeachersBtn');
+                btn.innerHTML = '🔒 Tahrirlash';
+                btn.classList.remove('save-btn');
+                renderTeachers();
             }
-            requestAnimationFrame(animateParticles);
+        }
+
+        function addTeacher() {
+            const nIn = document.getElementById('newTeacherNameInput');
+            const sIn = document.getElementById('newTeacherSubjInput');
+            if (nIn.value.trim()) {
+                teachersListData.push({ name: nIn.value.trim(), subject: sIn.value.trim() || "O‘qituvchi" });
+                localStorage.setItem('maktab5_teachers_v1', JSON.stringify(teachersListData));
+                nIn.value = '';
+                sIn.value = '';
+                renderTeachers();
+            }
+        }
+
+        function deleteTeacher(idx) {
+            teachersListData.splice(idx, 1);
+            localStorage.setItem('maktab5_teachers_v1', JSON.stringify(teachersListData));
+            renderTeachers();
         }
 
         // ==========================================
-        // GITHUB BAZA SINXRONIZATSIYASI (BARCHA UCHUN)
+        // 10. GITHUB SINXRONIZATSIYA VA TOAST
         // ==========================================
-        let mediaItems = JSON.parse(localStorage.getItem('9e_media_v2')) || [];
-
         function showSyncToast(msg, type = 'ok') {
             const toast = document.getElementById('syncToast');
             toast.innerText = msg;
@@ -1545,7 +2586,7 @@
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => {
                 toast.classList.remove('show');
-            }, 4500);
+            }, 4000);
         }
 
         function getAutoRepoConfig() {
@@ -1553,26 +2594,13 @@
             const host = window.location.hostname;
             const pathParts = window.location.pathname.split('/').filter(Boolean);
             const autoOwner = host.endsWith('.github.io') ? host.replace('.github.io', '') : 'sardorgaybullayev000-stack';
-            const autoRepo = pathParts.length > 0 ? pathParts[0] : 'sinf-9E';
+            const autoRepo = pathParts.length > 0 ? pathParts[0] : '9E-sinf';
             return {
                 owner: saved.owner || autoOwner,
                 repo: saved.repo || autoRepo,
                 branch: saved.branch || 'main',
                 token: saved.token || ''
             };
-        }
-
-        function openDbModal() {
-            const cfg = getAutoRepoConfig();
-            document.getElementById('dbOwner').value = cfg.owner;
-            document.getElementById('dbRepo').value = cfg.repo;
-            document.getElementById('dbBranch').value = cfg.branch;
-            document.getElementById('dbToken').value = cfg.token;
-            document.getElementById('dbModal').classList.add('active');
-        }
-
-        function closeDbModal() {
-            document.getElementById('dbModal').classList.remove('active');
         }
 
         function saveDbConfig() {
@@ -1583,67 +2611,24 @@
                 token: document.getElementById('dbToken').value.trim()
             };
             if (!cfg.owner || !cfg.repo || !cfg.token) {
-                showSyncToast("❌ Barcha maydonlarni (Token bilan) to‘ldiring!", "err");
+                showSyncToast("❌ Barcha GitHub maydonlarini to‘ldiring!", "err");
                 return;
             }
             localStorage.setItem('9e_github_cfg', JSON.stringify(cfg));
-            closeDbModal();
-            showSyncToast("✅ Baza sozlamasi saqlandi! Endi har bir «✅ Saqlash» barchaga ko‘rinadi.", "ok");
+            closeSettingsModal();
+            showSyncToast("✅ Baza sozlamasi saqlandi!", "ok");
             pushAllToGitHub();
-        }
-
-        function renderMediaGallery() {
-            const grid = document.getElementById('mediaGrid');
-            const emptyBox = document.getElementById('emptyGallery');
-            grid.innerHTML = '';
-            if (!mediaItems || mediaItems.length === 0) {
-                if (emptyBox) emptyBox.style.display = 'block';
-                return;
-            }
-            if (emptyBox) emptyBox.style.display = 'none';
-            mediaItems.forEach((m, idx) => {
-                const card = document.createElement('div');
-                card.className = 'media-card';
-                if (m.type === 'video') {
-                    card.innerHTML = `
-                        <video controls playsinline>
-                            <source src="${m.src}">
-                        </video>
-                        <div class="media-caption" style="display:flex;justify-content:space-between;align-items:center;">
-                            <span>🎥 ${m.name}</span>
-                            <button class="del-btn" onclick="deleteMediaItem(${idx})" title="O‘chirish">×</button>
-                        </div>
-                    `;
-                } else {
-                    card.innerHTML = `
-                        <img src="${m.src}" alt="${m.name}">
-                        <div class="media-caption" style="display:flex;justify-content:space-between;align-items:center;">
-                            <span>📸 ${m.name}</span>
-                            <button class="del-btn" onclick="deleteMediaItem(${idx})" title="O‘chirish">×</button>
-                        </div>
-                    `;
-                }
-                grid.appendChild(card);
-            });
-        }
-
-        function deleteMediaItem(idx) {
-            requestPassword('del_media_' + idx);
         }
 
         async function pushAllToGitHub() {
             const cfg = getAutoRepoConfig();
-            if (!cfg.token) {
-                showSyncToast("⚠️ Boshqalarga ham ko‘rinishi uchun tepada «⚙️ Baza sozlamasi»ni ulang!", "err");
-                return;
-            }
-            showSyncToast("⏳ Barcha foydalanuvchilar uchun saqlanmoqda...", "ok");
+            if (!cfg.token) return;
+
             const payload = {
-                aboutData,
-                scheduleData,
-                students,
-                newsItems,
-                mediaItems,
+                allClassesStore,
+                classPasswords,
+                teachersListData,
+                registeredFullNames,
                 updatedAt: new Date().toISOString()
             };
             const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/data.json`;
@@ -1669,21 +2654,16 @@
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
-                        message: "Update 9-E class site data",
+                        message: "Update 5-maktab classes data",
                         content: base64Content,
                         branch: cfg.branch,
                         ...(sha ? { sha } : {})
                     })
                 });
                 if (putRes.ok) {
-                    showSyncToast("✅ Butunlay saqlandi! Endi saytga kirgan har bir kishi o‘zgarishni ko‘radi.", "ok");
-                } else {
-                    const errData = await putRes.json().catch(() => ({}));
-                    showSyncToast("❌ GitHub xatosi: " + (errData.message || "Token yoki Repo nomini tekshiring"), "err");
+                    showSyncToast("✅ Barcha o‘zgarishlar bulutga saqlandi!", "ok");
                 }
-            } catch (e) {
-                showSyncToast("❌ Internet yoki GitHub ulanishida xatolik yuz berdi.", "err");
-            }
+            } catch (e) {}
         }
 
         async function loadSharedDataFromGitHub() {
@@ -1691,37 +2671,123 @@
                 const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
                 if (!res.ok) return;
                 const data = await res.json();
-                if (data.aboutData) {
-                    aboutData = data.aboutData;
-                    localStorage.setItem('9e_about_v2', JSON.stringify(aboutData));
-                    renderAboutView();
+                if (data.allClassesStore) {
+                    const prevStore = deepClone(allClassesStore);
+                    const nextStore = normalizeAllClassesStore(data.allClassesStore);
+                    CLASS_IDS.forEach(id => {
+                        const localMsgs = (prevStore[id] && Array.isArray(prevStore[id].chatMessages)) ? prevStore[id].chatMessages : [];
+                        const remoteMsgs = (nextStore[id] && Array.isArray(nextStore[id].chatMessages)) ? nextStore[id].chatMessages : [];
+                        const seen = new Set();
+                        const merged = [];
+                        [...remoteMsgs, ...localMsgs].forEach(m => {
+                            const key = m.id || `${m.sender}|${m.time}|${m.text}`;
+                            if (!seen.has(key)) {
+                                seen.add(key);
+                                merged.push(m);
+                            }
+                        });
+                        nextStore[id].chatMessages = merged.slice(-200);
+                    });
+                    allClassesStore = nextStore;
+                    saveAllClassesStore();
                 }
-                if (Array.isArray(data.scheduleData)) {
-                    scheduleData = data.scheduleData;
-                    localStorage.setItem('9e_schedule_v2', JSON.stringify(scheduleData));
-                    renderSchedule();
+                if (data.classPasswords) {
+                    classPasswords = { ...DEFAULT_CLASS_PASSWORDS, ...data.classPasswords };
+                    saveClassPasswords();
                 }
-                if (Array.isArray(data.students)) {
-                    students = data.students;
-                    localStorage.setItem('9e_students', JSON.stringify(students));
-                    renderStudents();
+                if (Array.isArray(data.teachersListData)) {
+                    teachersListData = data.teachersListData;
+                    localStorage.setItem('maktab5_teachers_v1', JSON.stringify(teachersListData));
                 }
-                if (Array.isArray(data.newsItems)) {
-                    newsItems = data.newsItems;
-                    localStorage.setItem('9e_news', JSON.stringify(newsItems));
-                    renderNews();
+                if (Array.isArray(data.registeredFullNames)) {
+                    const mergedNames = [...registeredFullNames];
+                    data.registeredFullNames.forEach(n => {
+                        if (n && !mergedNames.some(x => normalizeFullName(x) === normalizeFullName(n))) {
+                            mergedNames.push(n);
+                        }
+                    });
+                    registeredFullNames = mergedNames;
+                    localStorage.setItem(REGISTERED_NAMES_KEY, JSON.stringify(registeredFullNames));
                 }
-                if (Array.isArray(data.mediaItems)) {
-                    mediaItems = data.mediaItems;
-                    localStorage.setItem('9e_media_v2', JSON.stringify(mediaItems));
-                    renderMediaGallery();
-                }
-            } catch (e) {
-                // data.json hali yaratilmagan bo'lsa lokal ma'lumot qoladi
-            }
+            } catch (e) {}
         }
 
-        renderMediaGallery();
+        // ==========================================
+        // 11. ORQA FON PARTICLES EFFEKTI
+        // ==========================================
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const glowColors = ['56, 189, 248', '96, 165, 250', '129, 140, 248'];
+        const particleCount = window.innerWidth < 600 ? 34 : 58;
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2.6 + 1,
+                dx: (Math.random() - 0.5) * 0.55,
+                dy: (Math.random() - 0.5) * 0.55,
+                phase: Math.random() * Math.PI * 2,
+                color: glowColors[i % glowColors.length]
+            });
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                p.x += p.dx;
+                p.y += p.dy;
+                p.phase += 0.025;
+                if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+
+                const pulse = 0.45 + 0.45 * Math.sin(p.phase);
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${p.color}, ${pulse.toFixed(2)})`;
+                ctx.shadowColor = `rgba(${p.color}, 0.85)`;
+                ctx.shadowBlur = 10;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    let p2 = particles[j];
+                    let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 115) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(56, 189, 248, ${(0.16 * (1 - dist / 115)).toFixed(3)})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        const _existingUser = getSavedFullName();
+        if (!_existingUser) {
+            openFullNameModal(null);
+        } else if (!registeredFullNames.some(n => normalizeFullName(n) === normalizeFullName(_existingUser))) {
+            registeredFullNames.push(_existingUser);
+            localStorage.setItem(REGISTERED_NAMES_KEY, JSON.stringify(registeredFullNames));
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !getSavedFullName()) {
+                e.preventDefault();
+                openFullNameModal(null);
+            }
+        });
         loadSharedDataFromGitHub();
         animateParticles();
     </script>
