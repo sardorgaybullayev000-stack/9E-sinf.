@@ -879,8 +879,16 @@
       "subject": "Geografiya fani o‘qituvchisi"
     }
   ],
+  "teacherNewsData": [
+    {
+      "date": "2026-yil, Dekabr",
+      "title": "Ustozlar kengashi yig‘ilishi",
+      "text": "Barcha fan o‘qituvchilari va sinf rahbarlari uchun muhim ma’lumotlar shu bo‘limda joylashtiriladi."
+    }
+  ],
+  "teacherChatMessages": [],
   "registeredFullNames": [
     "Sardor Gaybullayev"
   ],
-  "updatedAt": "2026-12-04T14:03:44.499Z"
+  "updatedAt": "2026-12-04T14:46:13.903Z"
 }
