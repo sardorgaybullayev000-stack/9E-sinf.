@@ -2294,7 +2294,7 @@ function sendChatMessage() {
             if (schedSec && schedSec.classList.contains('active') && !isScheduleEditing) renderSchedule();
             const studSec = document.getElementById('students');
             if (studSec && studSec.classList.contains('active') && !isStudentsEditing) renderStudents();
-        }, 3500);
+        }, 9000);
 
         // ==========================================
         // 5. RASM VA VIDEO GALEREYASI
@@ -2414,7 +2414,7 @@ function sendChatMessage() {
                 card.className = 'media-card';
                 if (m.type === 'video') {
                     card.innerHTML = `
-                        <video controls playsinline><source src="${m.src}"></video>
+                        <video controls playsinline preload="metadata"><source src="${m.src}"></video>
                         <div class="media-caption" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                             <span>🎥 ${escapeHtml(m.name)}${m.uploadedBy ? ` <small style="color:#94a3b8;">(${escapeHtml(m.uploadedBy)})</small>` : ''}</span>
                             <button class="del-btn" onclick="deleteMediaItem(${idx})" title="🔒 O‘chirish">×</button>
@@ -2422,7 +2422,7 @@ function sendChatMessage() {
                     `;
                 } else {
                     card.innerHTML = `
-                        <img src="${m.src}" alt="${m.name}">
+                        <img src="${m.src}" alt="${escapeHtml(m.name)}" loading="lazy" decoding="async">
                         <div class="media-caption" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                             <span>📸 ${escapeHtml(m.name)}${m.uploadedBy ? ` <small style="color:#94a3b8;">(${escapeHtml(m.uploadedBy)})</small>` : ''}</span>
                             <button class="del-btn" onclick="deleteMediaItem(${idx})" title="🔒 O‘chirish">×</button>
@@ -3319,37 +3319,41 @@ function renderNews() {
         // 11. ORQA FON PARTICLES EFFEKTI
         // ==========================================
         const canvas = document.getElementById('particles-canvas');
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext('2d', { alpha: true });
         let particles = [];
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
         }
-        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('resize', resizeCanvas, { passive: true });
         resizeCanvas();
 
         const glowColors = ['56, 189, 248', '96, 165, 250', '129, 140, 248'];
-        const particleCount = window.innerWidth < 600 ? 34 : 58;
+        const particleCount = window.innerWidth < 600 ? 18 : 34;
         for (let i = 0; i < particleCount; i++) {
             particles.push({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
-                r: Math.random() * 2.6 + 1,
-                dx: (Math.random() - 0.5) * 0.55,
-                dy: (Math.random() - 0.5) * 0.55,
+                r: Math.random() * 2.2 + 1,
+                dx: (Math.random() - 0.5) * 0.45,
+                dy: (Math.random() - 0.5) * 0.45,
                 phase: Math.random() * Math.PI * 2,
                 color: glowColors[i % glowColors.length]
             });
         }
 
         function animateParticles() {
+            if (document.hidden) {
+                requestAnimationFrame(animateParticles);
+                return;
+            }
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             for (let i = 0; i < particles.length; i++) {
                 let p = particles[i];
                 p.x += p.dx;
                 p.y += p.dy;
-                p.phase += 0.025;
+                p.phase += 0.02;
                 if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
                 if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
 
@@ -3357,19 +3361,18 @@ function renderNews() {
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
                 ctx.fillStyle = `rgba(${p.color}, ${pulse.toFixed(2)})`;
-                ctx.shadowColor = `rgba(${p.color}, 0.85)`;
-                ctx.shadowBlur = 10;
                 ctx.fill();
-                ctx.shadowBlur = 0;
 
                 for (let j = i + 1; j < particles.length; j++) {
                     let p2 = particles[j];
-                    let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                    if (dist < 115) {
+                    let dx = p.x - p2.x;
+                    let dy = p.y - p2.y;
+                    let distSq = dx * dx + dy * dy;
+                    if (distSq < 11025) {
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
                         ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = `rgba(56, 189, 248, ${(0.16 * (1 - dist / 115)).toFixed(3)})`;
+                        ctx.strokeStyle = `rgba(56, 189, 248, ${(0.14 * (1 - Math.sqrt(distSq) / 105)).toFixed(3)})`;
                         ctx.lineWidth = 1;
                         ctx.stroke();
                     }
@@ -3401,6 +3404,11 @@ function renderNews() {
             }
         });
         loadSharedDataFromGitHub().then(() => pruneExpiredAnnouncements());
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
         animateParticles();
     </script>
 
