@@ -1,11 +1,20 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <link rel="manifest" href="manifest.json">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Toshkent viloyati, Bekobod shahar 5-maktab (9, 10, 11-SINF)</title>
+
+    <!-- Android va umumiy PWA -->
     <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- iOS (iPhone / iPad Safari) uchun -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="5-maktab">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <style>
         :root {
             --primary: #3b82f6;
@@ -35,7 +44,9 @@
             line-height: 1.55;
             overflow-x: hidden;
             position: relative;
-            padding-bottom: 36px;
+            padding-bottom: calc(36px + env(safe-area-inset-bottom));
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
         }
 
         #ambient-glow {
@@ -78,7 +89,7 @@
             animation: gradientBG 12s ease infinite;
             color: white;
             text-align: center;
-            padding: 8px 12px 16px;
+            padding: calc(8px + env(safe-area-inset-top)) 12px 16px;
             border-bottom-left-radius: 18px;
             border-bottom-right-radius: 18px;
             box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
@@ -1349,7 +1360,7 @@
 
     <!-- 3. USTOZLAR UCHUN ALOHIDA OYNA -->
     <div id="teachersView" style="position:fixed; inset:0; z-index:900; background:#05070d; overflow-y:auto; padding-bottom:40px;">
-        <div style="background:linear-gradient(135deg, #0f172a, #1e3a8a); padding:12px 14px; border-bottom:1px solid rgba(96,165,250,0.3); position:sticky; top:0; z-index:20;">
+        <div style="background:linear-gradient(135deg, #0f172a, #1e3a8a); padding:calc(12px + env(safe-area-inset-top)) 14px 12px; border-bottom:1px solid rgba(96,165,250,0.3); position:sticky; top:0; z-index:20;">
             <div style="max-width:960px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <button type="button" class="back-btn" onclick="goHome()">⬅️ Orqaga (Sinflarga)</button>
                 <div class="active-class-pill">👩‍🏫 USTOZLAR UCHUN</div>
@@ -2270,7 +2281,7 @@ function sendChatMessage() {
         }
 
         setInterval(async () => {
-            if (!currentClassId) return;
+            if (document.hidden || !currentClassId) return;
             await loadSharedDataFromGitHub();
             pruneExpiredAnnouncements();
             const chatSec = document.getElementById('chat');
@@ -2283,7 +2294,7 @@ function sendChatMessage() {
             if (schedSec && schedSec.classList.contains('active') && !isScheduleEditing) renderSchedule();
             const studSec = document.getElementById('students');
             if (studSec && studSec.classList.contains('active') && !isStudentsEditing) renderStudents();
-        }, 15000);
+        }, 3500);
 
         // ==========================================
         // 5. RASM VA VIDEO GALEREYASI
@@ -3099,52 +3110,101 @@ function renderNews() {
             pushAllToGitHub();
         }
 
-        async function pushAllToGitHub() {
-            const cfg = getAutoRepoConfig();
-            if (!cfg.token) return;
+        let _githubPushChain = Promise.resolve();
+        let _githubPushTimer = null;
+        let _cachedDataSha = null;
 
-            const payload = {
-                allClassesStore,
-                classPasswords,
-                teachersListData,
-                teacherNewsData,
-                teacherChatMessages,
-                registeredFullNames,
-                updatedAt: new Date().toISOString()
-            };
-            const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/data.json`;
-            try {
-                let sha = null;
-                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, {
-                    headers: {
-                        'Authorization': `Bearer ${cfg.token}`,
-                        'Accept': 'application/vnd.github+json'
-                    }
-                });
-                if (getRes.ok) {
-                    const existing = await getRes.json();
-                    sha = existing.sha;
-                }
-                const jsonStr = JSON.stringify(payload, null, 2);
+        async function fetchLatestDataSha(apiUrl, branch, token) {
+            const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, {
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Accept': 'application/vnd.github+json'
+                },
+                cache: 'no-store'
+            });
+            if (getRes.ok) {
+                const existing = await getRes.json();
+                _cachedDataSha = existing.sha || null;
+                return _cachedDataSha;
+            }
+            return _cachedDataSha;
+        }
+
+        function executePushNow() {
+            const cfg = getAutoRepoConfig();
+            if (!cfg.token) return Promise.resolve();
+
+            _githubPushChain = _githubPushChain.then(async () => {
+                const payload = {
+                    allClassesStore,
+                    classPasswords,
+                    teachersListData,
+                    teacherNewsData,
+                    teacherChatMessages,
+                    registeredFullNames,
+                    updatedAt: new Date().toISOString()
+                };
+                const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/data.json`;
+                const jsonStr = JSON.stringify(payload);
                 const base64Content = btoa(unescape(encodeURIComponent(jsonStr)));
-                const putRes = await fetch(apiUrl, {
-                    method: 'PUT',
-                    headers: {
-                        'Authorization': `Bearer ${cfg.token}`,
-                        'Accept': 'application/vnd.github+json',
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        message: "Update 5-maktab classes data",
-                        content: base64Content,
-                        branch: cfg.branch,
-                        ...(sha ? { sha } : {})
-                    })
-                });
-                if (putRes.ok) {
-                    showSyncToast("✅ Barcha o‘zgarishlar bulutga saqlandi!", "ok");
+
+                for (let attempt = 0; attempt < 2; attempt++) {
+                    try {
+                        const sha = (attempt === 0 && _cachedDataSha)
+                            ? _cachedDataSha
+                            : await fetchLatestDataSha(apiUrl, cfg.branch, cfg.token);
+
+                        const putRes = await fetch(apiUrl, {
+                            method: 'PUT',
+                            headers: {
+                                'Authorization': `Bearer ${cfg.token}`,
+                                'Accept': 'application/vnd.github+json',
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                message: "Update 5-maktab classes data",
+                                content: base64Content,
+                                branch: cfg.branch,
+                                ...(sha ? { sha } : {})
+                            })
+                        });
+                        if (putRes.ok) {
+                            const updated = await putRes.json().catch(() => null);
+                            if (updated && updated.content && updated.content.sha) {
+                                _cachedDataSha = updated.content.sha;
+                            }
+                            showSyncToast("✅ Bulutga saqlandi!", "ok");
+                            return;
+                        }
+                        if ((putRes.status === 409 || putRes.status === 422) && attempt === 0) {
+                            _cachedDataSha = null;
+                            await new Promise(r => setTimeout(r, 180));
+                            continue;
+                        }
+                        return;
+                    } catch (e) {
+                        _cachedDataSha = null;
+                        if (attempt === 0) {
+                            await new Promise(r => setTimeout(r, 180));
+                        }
+                    }
                 }
-            } catch (e) {}
+            }).catch(() => {});
+
+            return _githubPushChain;
+        }
+
+        function pushAllToGitHub(delayMs = 350) {
+            const cfg = getAutoRepoConfig();
+            if (!cfg.token) return Promise.resolve();
+            if (_githubPushTimer) clearTimeout(_githubPushTimer);
+            if (!delayMs) return executePushNow();
+            return new Promise((resolve) => {
+                _githubPushTimer = setTimeout(() => {
+                    _githubPushTimer = null;
+                    executePushNow().then(resolve);
+                }, delayMs);
+            });
         }
 
         async function loadSharedDataFromGitHub() {
@@ -3164,6 +3224,9 @@ function renderNews() {
                         });
                         if (apiRes.ok) {
                             const apiJson = await apiRes.json();
+                            if (apiJson && apiJson.sha) {
+                                _cachedDataSha = apiJson.sha;
+                            }
                             if (apiJson && apiJson.content) {
                                 const decoded = decodeURIComponent(escape(atob(apiJson.content.replace(/\n/g, ''))));
                                 data = JSON.parse(decoded);
@@ -3330,6 +3393,13 @@ function renderNews() {
         });
         pruneExpiredAnnouncements();
         setInterval(pruneExpiredAnnouncements, 30000);
+        document.addEventListener('visibilitychange', async () => {
+            if (!document.hidden && currentClassId) {
+                await loadSharedDataFromGitHub();
+                const chatSec = document.getElementById('chat');
+                if (chatSec && chatSec.classList.contains('active')) renderChatMessages();
+            }
+        });
         loadSharedDataFromGitHub().then(() => pruneExpiredAnnouncements());
         animateParticles();
     </script>
