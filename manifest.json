@@ -1,22 +1,25 @@
 {
-  "name": "5 MK",
-  "short_name": "5 MK",
-  "description": "Toshkent viloyati, Bekobod shahar, 5-sonli umumta'lim maktabi 9-\"E\" sinf veb-sayti",
-  "start_url": "./",
+  "name": "5-maktab (9, 10, 11-SINF)",
+  "short_name": "5-maktab",
+  "description": "Toshkent viloyati, Bekobod shahar 5-maktab sinf portali va chati",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#5172FF",
-  "theme_color": "#5172FF",
+  "orientation": "portrait",
+  "background_color": "#05070d",
+  "theme_color": "#1e3a8a",
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
