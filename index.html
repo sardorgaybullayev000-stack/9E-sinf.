@@ -78,10 +78,10 @@
             animation: gradientBG 12s ease infinite;
             color: white;
             text-align: center;
-            padding: 16px 14px 36px;
-            border-bottom-left-radius: 26px;
-            border-bottom-right-radius: 26px;
-            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+            padding: 8px 12px 16px;
+            border-bottom-left-radius: 18px;
+            border-bottom-right-radius: 18px;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
         }
 
         @keyframes gradientBG {
@@ -94,9 +94,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             max-width: 960px;
-            margin: 0 auto 12px;
+            margin: 0 auto 6px;
         }
 
         .top-pill-btn {
@@ -104,17 +104,17 @@
             backdrop-filter: blur(8px);
             color: #ffffff;
             text-decoration: none;
-            padding: 8px 13px;
-            border-radius: 20px;
-            font-size: 0.82rem;
+            padding: 5px 10px;
+            border-radius: 16px;
+            font-size: 0.75rem;
             font-weight: 600;
             border: 1px solid rgba(255, 255, 255, 0.35);
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             cursor: pointer;
             transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
         }
 
         .top-pill-btn:active, .top-pill-btn:hover {
@@ -126,52 +126,51 @@
             display: inline-block;
             background: rgba(255, 255, 255, 0.18);
             backdrop-filter: blur(6px);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.84rem;
+            padding: 3px 10px;
+            border-radius: 14px;
+            font-size: 0.74rem;
             font-weight: 600;
-            margin-bottom: 8px;
+            margin-bottom: 4px;
             border: 1px solid rgba(255, 255, 255, 0.28);
         }
 
         header h1 {
-            font-size: 1.55rem;
-            line-height: 1.3;
-            margin-bottom: 6px;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.18);
+            font-size: 1.15rem;
+            line-height: 1.25;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.18);
         }
 
         .code-warning-banner {
             display: inline-block;
-            margin-top: 6px;
+            margin-top: 3px;
             background: rgba(220, 38, 38, 0.28);
-            border: 1.5px solid rgba(248, 113, 113, 0.85);
+            border: 1px solid rgba(248, 113, 113, 0.85);
             color: #fecaca;
-            padding: 7px 14px;
-            border-radius: 14px;
-            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 0.74rem;
             font-weight: 700;
-            letter-spacing: 0.2px;
-            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+            letter-spacing: 0.15px;
         }
 
         .creator-banner {
             display: inline-block;
-            margin-top: 6px;
+            margin-top: 3px;
             background: rgba(250, 204, 21, 0.22);
             border: 1px solid rgba(253, 224, 71, 0.65);
             color: #fef9c3;
-            padding: 6px 14px;
-            border-radius: 14px;
-            font-size: 0.82rem;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.72rem;
             font-weight: 700;
-            letter-spacing: 0.2px;
+            letter-spacing: 0.15px;
         }
 
         /* HOME SCREEN (SINFLAR TANLASH) */
         .home-wrapper {
             max-width: 680px;
-            margin: -18px auto 0;
+            margin: 10px auto 0;
             padding: 0 14px;
         }
 
@@ -287,7 +286,7 @@
 
         .back-bar {
             max-width: 960px;
-            margin: -18px auto 12px;
+            margin: 10px auto 12px;
             padding: 0 12px;
             display: flex;
             justify-content: space-between;
@@ -1096,7 +1095,7 @@
         @media (min-width: 680px) {
             .stats { grid-template-columns: repeat(3, 1fr); }
             .schedule-grid, .student-list, .media-grid, .form-grid { grid-template-columns: repeat(2, 1fr); }
-            header h1 { font-size: 1.9rem; }
+            header h1 { font-size: 1.35rem; }
         }
     </style>
 </head>
@@ -1154,9 +1153,9 @@
                 </div>
             </div>
 
-            <!-- ENG PASTDA USTOZLAR -->
+            <!-- ENG PASTDA USTOZLAR UCHUN -->
             <button type="button" class="teachers-bottom-btn" onclick="openTeachersSection()">
-                👩‍🏫 Ustozlar bo‘limi
+                👩‍🏫 Ustozlar uchun
             </button>
         </div>
     </div>
@@ -1329,6 +1328,14 @@
                     <div class="add-box" id="addNewsBox">
                         <label style="font-size: 0.84rem; font-weight: 600; color: var(--secondary);">➕ Yangi e’lon qo‘shish:</label>
                         <input type="text" id="newNewsDate" placeholder="Sana (masalan: 2026-yil, Dekabr)">
+                        <label style="font-size: 0.8rem; font-weight: 600; color: #cbd5e1;">⏳ E’lon qancha vaqt tursin?</label>
+                        <select id="newNewsDuration">
+                            <option value="1">1 soat</option>
+                            <option value="2">2 soat</option>
+                            <option value="3" selected>3 soat</option>
+                            <option value="4">4 soat</option>
+                            <option value="5">5 soat</option>
+                        </select>
                         <input type="text" id="newNewsTitle" placeholder="E’lon sarlavhasi...">
                         <textarea id="newNewsText" rows="2" placeholder="E’lon matni..."></textarea>
                         <button class="action-btn save-btn" onclick="addNews()">E’lonni joylash</button>
@@ -1340,30 +1347,102 @@
         </div>
     </div>
 
-    <!-- 3. USTOZLAR BO'LIMI -->
-    <div id="teachersView">
-        <div class="back-bar">
-            <button type="button" class="back-btn" onclick="goHome()">⬅️ Bosh sahifaga qaytish</button>
-            <div class="active-class-pill">👩‍🏫 5-MAKTAB USTOZLARI</div>
+    <!-- 3. USTOZLAR UCHUN ALOHIDA OYNA -->
+    <div id="teachersView" style="position:fixed; inset:0; z-index:900; background:#05070d; overflow-y:auto; padding-bottom:40px;">
+        <div style="background:linear-gradient(135deg, #0f172a, #1e3a8a); padding:12px 14px; border-bottom:1px solid rgba(96,165,250,0.3); position:sticky; top:0; z-index:20;">
+            <div style="max-width:960px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <button type="button" class="back-btn" onclick="goHome()">⬅️ Orqaga (Sinflarga)</button>
+                <div class="active-class-pill">👩‍🏫 USTOZLAR UCHUN</div>
+            </div>
+            <nav style="margin-top:10px;">
+                <button class="active" id="t-nav-list" onclick="showTeacherTab('t-list-sec', this)">👩‍🏫 Ustozlar ro‘yxati</button>
+                <button id="t-nav-news" onclick="showTeacherTab('t-news-sec', this)">📢 Ustozlar e’lonlari</button>
+                <button id="t-nav-chat" onclick="showTeacherTab('t-chat-sec', this)">💬 Ustozlar chati</button>
+            </nav>
         </div>
 
-        <div class="container">
-            <div class="card">
-                <div class="section-header">
-                    <h2>👩‍🏫 Maktab ustozlari ro‘yxati</h2>
-                    <button class="action-btn" id="editTeachersBtn" onclick="toggleTeachersEdit()">
-                        🔒 Tahrirlash
-                    </button>
-                </div>
+        <div class="container" style="margin-top:14px;">
+            <!-- 1-TAB: USTOZLAR RO'YXATI -->
+            <div id="t-list-sec" class="section active">
+                <div class="card">
+                    <div class="section-header">
+                        <h2>👩‍🏫 Maktab ustozlari ro‘yxati</h2>
+                        <button class="action-btn" id="editTeachersBtn" onclick="toggleTeachersEdit()">
+                            🔒 Tahrirlash
+                        </button>
+                    </div>
 
-                <div class="add-box" id="addTeacherBox">
-                    <label style="font-size: 0.84rem; font-weight: 600; color: var(--secondary);">➕ Yangi ustoz qo‘shish:</label>
-                    <input type="text" id="newTeacherNameInput" placeholder="Ustoz F.I.Sh (masalan: Sultonova Ma'mura)">
-                    <input type="text" id="newTeacherSubjInput" placeholder="Fani / Lavozimi (masalan: Fizika fani o‘qituvchisi)">
-                    <button class="action-btn save-btn" onclick="addTeacher()">Qo‘shish</button>
-                </div>
+                    <div class="add-box" id="addTeacherBox">
+                        <label style="font-size: 0.84rem; font-weight: 600; color: var(--secondary);">➕ Yangi ustoz qo‘shish:</label>
+                        <input type="text" id="newTeacherNameInput" placeholder="Ustoz F.I.Sh (masalan: Sultonova Ma'mura)">
+                        <input type="text" id="newTeacherSubjInput" placeholder="Fani / Lavozimi (masalan: Fizika fani o‘qituvchisi)">
+                        <button class="action-btn save-btn" onclick="addTeacher()">Qo‘shish</button>
+                    </div>
 
-                <div class="student-list" id="teachersList"></div>
+                    <div class="student-list" id="teachersList"></div>
+                </div>
+            </div>
+
+            <!-- 2-TAB: USTOZLAR E'LONLARI -->
+            <div id="t-news-sec" class="section">
+                <div class="card">
+                    <div class="section-header">
+                        <h2>📢 Ustozlar uchun e’lonlar</h2>
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                            <select id="tNewsTargetSelect" style="padding:8px 10px; border-radius:10px; border:1.5px solid #60a5fa; background:#0b1120; color:#f8fafc; font-size:0.84rem; font-weight:600; min-height:36px;">
+                                <option value="TEACHERS_ONLY">👩‍🏫 Faqat ustozlarga</option>
+                                <option value="ALL_CLASSES">🏫 Butun sinfga (Barcha 9-sinflarga)</option>
+                                <option value="9A">9-A sinfga</option>
+                                <option value="9B">9-B sinfga</option>
+                                <option value="9E">9-E sinfga</option>
+                                <option value="9H">9-H sinfga</option>
+                                <option value="9G">9-G sinfga</option>
+                                <option value="9F">9-F sinfga</option>
+                            </select>
+                            <button type="button" class="action-btn save-btn" onclick="applyAllClassesAnnouncement()">
+                                🏫 Butun sinfga
+                            </button>
+                            <button class="action-btn" id="editTeacherNewsBtn" onclick="toggleTeacherNewsEdit()">
+                                ✏️ E’lon berish
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="add-box" id="addTeacherNewsBox">
+                        <label style="font-size: 0.84rem; font-weight: 600; color: var(--secondary);">➕ Yangi e’lon yozish:</label>
+                        <input type="text" id="newTNewsDate" placeholder="Sana (masalan: 2026-yil, Dekabr)">
+                        <label style="font-size: 0.8rem; font-weight: 600; color: #cbd5e1;">⏳ E’lon qancha vaqt tursin?</label>
+                        <select id="newTNewsDuration">
+                            <option value="1">1 soat</option>
+                            <option value="2">2 soat</option>
+                            <option value="3" selected>3 soat</option>
+                            <option value="4">4 soat</option>
+                            <option value="5">5 soat</option>
+                        </select>
+                        <input type="text" id="newTNewsTitle" placeholder="E’lon sarlavhasi...">
+                        <textarea id="newTNewsText" rows="2" placeholder="E’lon matni..."></textarea>
+                        <button class="action-btn save-btn" onclick="addTeacherNews()">E’lonni yuborish</button>
+                    </div>
+
+                    <div class="news-list" id="teacherNewsList"></div>
+                </div>
+            </div>
+
+            <!-- 3-TAB: USTOZLAR CHATI -->
+            <div id="t-chat-sec" class="section">
+                <div class="card">
+                    <div class="chat-header-bar">
+                        <h2>💬 Ustozlar chati</h2>
+                        <button type="button" class="chat-back-btn" onclick="refreshTeacherChatNow()" title="Yangilash">🔄 Yangilash</button>
+                    </div>
+                    <div class="chat-messages-box" id="teacherChatMessagesBox">
+                        <div class="chat-empty">💬 Ustozlar chatida hozircha xabarlar yo‘q.</div>
+                    </div>
+                    <div class="chat-input-row">
+                        <input type="text" id="teacherChatMessageInput" placeholder="Ustozlar chatiga xabar yozing..." onkeydown="if(event.key==='Enter') sendTeacherChatMessage()">
+                        <button type="button" class="chat-send-btn" onclick="sendTeacherChatMessage()">Yuborish ➤</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -1402,6 +1481,20 @@
         </div>
     </div>
 
+
+    <!-- USTOZLAR UCHUN PAROL MODALI (0101) -->
+    <div class="modal-overlay" id="teachersPassModal">
+        <div class="modal-box">
+            <h3>🔐 Ustozlar uchun parol</h3>
+            <p>Ustozlar bo‘limiga kirish uchun parolni kiriting:</p>
+            <input type="password" id="teachersPassInput" placeholder="Parolni yozing..." onkeydown="if(event.key==='Enter') verifyTeachersPassword()">
+            <div class="modal-error" id="teachersPassError">❌ Parol noto‘g‘ri! Qaytadan urinib ko‘ring.</div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeTeachersPassModal()">Bekor qilish</button>
+                <button class="btn-confirm" onclick="verifyTeachersPassword()">Kirish</button>
+            </div>
+        </div>
+    </div>
 
     <!-- TAHRIRLASH UCHUN PAROL MODALI -->
     <div class="modal-overlay" id="editAuthModal">
@@ -1834,6 +1927,7 @@
 
         function goHome() {
             currentClassId = null;
+            teachersUnlocked = false;
             document.getElementById('mainHeaderTitle').innerText = 'Bekobod shahar 5-maktab (9, 10, 11-SINF)';
             document.getElementById('classView').classList.remove('active');
             document.getElementById('teachersView').classList.remove('active');
@@ -1960,9 +2054,9 @@
         function requestEditAuth(action, extraIdx = null) {
             pendingEditAction = action;
             pendingMediaDeleteIdx = extraIdx;
-            if (action === 'teachers') {
+            if (action === 'teachers' || action === 'teacher_news') {
                 document.getElementById('editAuthTitle').innerText = "🔐 Ustozlar bo‘limini tahrirlash";
-                document.getElementById('editAuthDesc').innerText = "Ustozlar ro‘yxatini o‘zgartirish uchun maxsus tahrirlash parolini kiriting:";
+                document.getElementById('editAuthDesc').innerText = "Ustozlar bo‘limiga o‘zgartirish kiritish uchun maxsus parolni kiriting:";
             } else {
                 document.getElementById('editAuthTitle').innerText = `🔐 ${CLASS_DISPLAY_NAMES[currentClassId]} — Tahrirlash kodi`;
                 document.getElementById('editAuthDesc').innerText = "Ma’lumot qo‘shish, o‘zgartirish yoki o‘chirish uchun maxsus tahrirlash parolini kiriting:";
@@ -1994,6 +2088,7 @@
                 else if (act === 'students') enableStudentsEdit();
                 else if (act === 'news') enableNewsEdit();
                 else if (act === 'teachers') enableTeachersEdit();
+                else if (act === 'teacher_news') enableTeacherNewsEdit();
             } else {
                 document.getElementById('editAuthError').style.display = 'block';
             }
@@ -2079,14 +2174,17 @@
             }
 
             const myNameNorm = savedSender.trim().toLowerCase();
-            cData.chatMessages.forEach(msg => {
+            cData.chatMessages.forEach((msg, idx) => {
                 const isMine = myNameNorm && (msg.sender || '').trim().toLowerCase() === myNameNorm;
                 const div = document.createElement('div');
                 div.className = 'chat-msg' + (isMine ? ' mine' : '');
+                const delBtnHtml = isMine
+                    ? `<button type="button" onclick="deleteMyClassChatMessage('${escapeHtml(msg.id || '')}', ${idx})" title="O‘chirish" style="background:rgba(239,68,68,0.22);color:#fecaca;border:1px solid rgba(248,113,113,0.45);border-radius:6px;padding:1px 6px;font-size:0.72rem;cursor:pointer;margin-left:6px;">🗑️</button>`
+                    : '';
                 div.innerHTML = `
                     <div class="chat-msg-meta">
                         <span>${escapeHtml(msg.sender || 'O‘quvchi')}</span>
-                        <span class="chat-msg-time">${escapeHtml(msg.time || '')}</span>
+                        <span style="display:inline-flex;align-items:center;"><span class="chat-msg-time">${escapeHtml(msg.time || '')}</span>${delBtnHtml}</span>
                     </div>
                     <div class="chat-msg-text">${escapeHtml(msg.text || '')}</div>
                 `;
@@ -2095,7 +2193,40 @@
             box.scrollTop = box.scrollHeight;
         }
 
-        function sendChatMessage() {
+                function deleteMyClassChatMessage(msgId, idx) {
+            if (!currentClassId) return;
+            const cData = getCurrentClassData();
+            if (!Array.isArray(cData.chatMessages)) return;
+            const myNameNorm = getSavedFullName().trim().toLowerCase();
+            const targetIdx = msgId
+                ? cData.chatMessages.findIndex(m => String(m.id) === String(msgId))
+                : idx;
+            if (targetIdx < 0 || targetIdx >= cData.chatMessages.length) return;
+            const targetMsg = cData.chatMessages[targetIdx];
+            if (!myNameNorm || (targetMsg.sender || '').trim().toLowerCase() !== myNameNorm) return;
+            cData.chatMessages.splice(targetIdx, 1);
+            saveAllClassesStore();
+            renderChatMessages();
+            pushAllToGitHub();
+            showSyncToast("🗑️ Xabar o‘chirildi", "ok");
+        }
+
+        function deleteMyTeacherChatMessage(msgId, idx) {
+            const myNameNorm = getSavedFullName().trim().toLowerCase();
+            const targetIdx = msgId
+                ? teacherChatMessages.findIndex(m => String(m.id) === String(msgId))
+                : idx;
+            if (targetIdx < 0 || targetIdx >= teacherChatMessages.length) return;
+            const targetMsg = teacherChatMessages[targetIdx];
+            if (!myNameNorm || (targetMsg.sender || '').trim().toLowerCase() !== myNameNorm) return;
+            teacherChatMessages.splice(targetIdx, 1);
+            localStorage.setItem('maktab5_teacher_chat_v1', JSON.stringify(teacherChatMessages));
+            renderTeacherChatMessages();
+            pushAllToGitHub();
+            showSyncToast("🗑️ Xabar o‘chirildi", "ok");
+        }
+
+function sendChatMessage() {
             if (!currentClassId) return;
             const msgInput = document.getElementById('chatMessageInput');
             let sender = getChatSenderName();
@@ -2395,20 +2526,56 @@
         // ==========================================
         // 8. E'LONLAR BO'LIMI
         // ==========================================
-        function renderNews() {
+                function isNewsExpired(item) {
+            if (!item || typeof item !== 'object') return false;
+            if (item.expiresAt && Number(item.expiresAt) > 0) {
+                return Date.now() >= Number(item.expiresAt);
+            }
+            return false;
+        }
+
+        function pruneExpiredAnnouncements() {
+            let changed = false;
+            CLASS_IDS.forEach(cid => {
+                if (allClassesStore[cid] && Array.isArray(allClassesStore[cid].newsItems)) {
+                    const beforeLen = allClassesStore[cid].newsItems.length;
+                    allClassesStore[cid].newsItems = allClassesStore[cid].newsItems.filter(n => !isNewsExpired(n));
+                    if (allClassesStore[cid].newsItems.length !== beforeLen) changed = true;
+                }
+            });
+            if (Array.isArray(teacherNewsData)) {
+                const beforeTLen = teacherNewsData.length;
+                teacherNewsData = teacherNewsData.filter(n => !isNewsExpired(n));
+                if (teacherNewsData.length !== beforeTLen) {
+                    changed = true;
+                    localStorage.setItem('maktab5_teacher_news_v1', JSON.stringify(teacherNewsData));
+                }
+            }
+            if (changed) {
+                saveAllClassesStore();
+                if (currentClassId) renderNews();
+                renderTeacherNews();
+            }
+            return changed;
+        }
+
+function renderNews() {
             const list = document.getElementById('newsList');
-            const newsItems = getCurrentClassData().newsItems;
+            const cData = getCurrentClassData();
+            cData.newsItems = (cData.newsItems || []).filter(n => !isNewsExpired(n));
+            const newsItems = cData.newsItems;
             list.innerHTML = '';
 
             newsItems.forEach((item, index) => {
                 const div = document.createElement('div');
                 div.className = 'news-item';
                 if (!isNewsEditing) {
+                    const durBadge = item.durationHours ? ` • ⏳ ${escapeHtml(item.durationHours)} soat` : '';
                     div.innerHTML = `
                         <div class="news-content">
-                            <span class="news-date">${item.date}</span>
-                            <h3>${item.title}</h3>
-                            <p>${item.text}</p>
+                            <span class="news-date">${escapeHtml(item.date)}${durBadge}</span>
+                            <h3>${escapeHtml(item.title)}</h3>
+                            <p>${escapeHtml(item.text)}</p>
                         </div>
                     `;
                 } else {
@@ -2453,20 +2620,25 @@
 
         function addNews() {
             const dateInput = document.getElementById('newNewsDate');
+            const durSelect = document.getElementById('newNewsDuration');
             const titleInput = document.getElementById('newNewsTitle');
             const textInput = document.getElementById('newNewsText');
 
             const date = dateInput.value.trim() || "2026-yil";
+            const hours = Math.min(5, Math.max(1, parseInt(durSelect ? durSelect.value : '3', 10) || 3));
+            const expiresAt = Date.now() + hours * 60 * 60 * 1000;
             const title = titleInput.value.trim();
             const text = textInput.value.trim();
 
             if (title && text) {
-                getCurrentClassData().newsItems.unshift({ date, title, text });
+                getCurrentClassData().newsItems.unshift({ date, title, text, durationHours: hours, expiresAt });
                 saveAllClassesStore();
                 dateInput.value = '';
                 titleInput.value = '';
                 textInput.value = '';
                 renderNews();
+                pushAllToGitHub();
+                showSyncToast(`✅ E’lon ${hours} soatga joylandi!`, "ok");
             }
         }
 
@@ -2493,18 +2665,257 @@
         ];
 
         let teachersListData = JSON.parse(localStorage.getItem('maktab5_teachers_v1')) || defaultTeachers;
+        let teacherNewsData = JSON.parse(localStorage.getItem('maktab5_teacher_news_v1')) || [
+            {
+                date: "2026-yil, Dekabr",
+                title: "Ustozlar kengashi yig‘ilishi",
+                text: "Barcha fan o‘qituvchilari va sinf rahbarlari uchun muhim ma’lumotlar shu bo‘limda joylashtiriladi."
+            }
+        ];
+        let teacherChatMessages = JSON.parse(localStorage.getItem('maktab5_teacher_chat_v1')) || [];
+        let isTeacherNewsEditing = false;
+
+        function showTeacherTab(secId, btn) {
+            document.querySelectorAll('#teachersView .section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('#teachersView nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById(secId).classList.add('active');
+            if (btn) btn.classList.add('active');
+            if (secId === 't-chat-sec') renderTeacherChatMessages();
+        }
+
+        const TEACHERS_SECTION_PASS = "0101";
+        let teachersUnlocked = false;
 
         function openTeachersSection() {
             if (!getSavedFullName()) {
                 openFullNameModal(null);
                 return;
             }
-            document.getElementById('mainHeaderTitle').innerText = '5-maktab Ustozlar';
+            if (!teachersUnlocked) {
+                document.getElementById('teachersPassInput').value = '';
+                document.getElementById('teachersPassError').style.display = 'none';
+                document.getElementById('teachersPassModal').classList.add('active');
+                setTimeout(() => document.getElementById('teachersPassInput').focus(), 100);
+                return;
+            }
+            enterTeachersSectionView();
+        }
+
+        function closeTeachersPassModal() {
+            document.getElementById('teachersPassModal').classList.remove('active');
+        }
+
+        function verifyTeachersPassword() {
+            const entered = (document.getElementById('teachersPassInput').value || '').trim();
+            if (entered === TEACHERS_SECTION_PASS) {
+                teachersUnlocked = true;
+                closeTeachersPassModal();
+                enterTeachersSectionView();
+            } else {
+                document.getElementById('teachersPassError').style.display = 'block';
+            }
+        }
+
+        function enterTeachersSectionView() {
+            isTeachersEditing = false;
+            isTeacherNewsEditing = false;
+            document.getElementById('addTeacherBox').classList.remove('active');
+            document.getElementById('addTeacherNewsBox').classList.remove('active');
+            document.getElementById('editTeachersBtn').innerHTML = '🔒 Tahrirlash';
+            document.getElementById('editTeachersBtn').classList.remove('save-btn');
+            document.getElementById('editTeacherNewsBtn').innerHTML = ' E’lon berish';
+            document.getElementById('editTeacherNewsBtn').classList.remove('save-btn');
+
             document.getElementById('homeView').style.display = 'none';
             document.getElementById('classView').classList.remove('active');
             document.getElementById('teachersView').classList.add('active');
+            showTeacherTab('t-list-sec', document.getElementById('t-nav-list'));
             renderTeachers();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderTeacherNews();
+            renderTeacherChatMessages();
+            document.getElementById('teachersView').scrollTop = 0;
+        }
+
+        function renderTeacherNews() {
+            const list = document.getElementById('teacherNewsList');
+            if (!list) return;
+            teacherNewsData = (teacherNewsData || []).filter(n => !isNewsExpired(n));
+            list.innerHTML = '';
+            teacherNewsData.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'news-item';
+                if (!isTeacherNewsEditing) {
+                    const durBadge = item.durationHours ? ` • ⏳ ${escapeHtml(item.durationHours)} soat` : '';
+                    div.innerHTML = `
+                        <div class="news-content">
+                            <span class="news-date">${escapeHtml(item.date)}${durBadge}</span>
+                            <h3>${escapeHtml(item.title)}</h3>
+                            <p>${escapeHtml(item.text)}</p>
+                        </div>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <div class="news-content">
+                            <input type="text" value="${escapeHtml(item.date)}" placeholder="Sana" oninput="teacherNewsData[${index}].date = this.value">
+                            <input type="text" value="${escapeHtml(item.title)}" placeholder="Sarlavha" oninput="teacherNewsData[${index}].title = this.value">
+                            <textarea rows="2" placeholder="Matn" oninput="teacherNewsData[${index}].text = this.value">${escapeHtml(item.text)}</textarea>
+                        </div>
+                        <button class="del-btn" onclick="deleteTeacherNews(${index})" title="O‘chirish">×</button>
+                    `;
+                }
+                list.appendChild(div);
+            });
+        }
+
+        function openTeacherNewsComposer() {
+            isTeacherNewsEditing = true;
+            document.getElementById('addTeacherNewsBox').classList.add('active');
+            const btn = document.getElementById('editTeacherNewsBtn');
+            btn.innerHTML = '✅ Saqlash';
+            btn.classList.add('save-btn');
+            renderTeacherNews();
+            setTimeout(() => document.getElementById('newTNewsTitle').focus(), 80);
+        }
+
+        function applyAllClassesAnnouncement() {
+            const sel = document.getElementById('tNewsTargetSelect');
+            if (sel) sel.value = 'ALL_CLASSES';
+            openTeacherNewsComposer();
+            showSyncToast("🏫 'Butun sinfga' tanlandi — e’lon yozib yuboring!", "ok");
+        }
+
+        function toggleTeacherNewsEdit() {
+            if (!isTeacherNewsEditing) {
+                openTeacherNewsComposer();
+            } else {
+                teacherNewsData = teacherNewsData.filter(n => n.title.trim() !== '' || n.text.trim() !== '');
+                localStorage.setItem('maktab5_teacher_news_v1', JSON.stringify(teacherNewsData));
+                saveAllClassesStore();
+                pushAllToGitHub();
+                isTeacherNewsEditing = false;
+                document.getElementById('addTeacherNewsBox').classList.remove('active');
+                const btn = document.getElementById('editTeacherNewsBtn');
+                btn.innerHTML = '✏️ E’lon berish';
+                btn.classList.remove('save-btn');
+                renderTeacherNews();
+            }
+        }
+
+        function addTeacherNews() {
+            const dIn = document.getElementById('newTNewsDate');
+            const durSel = document.getElementById('newTNewsDuration');
+            const tIn = document.getElementById('newTNewsTitle');
+            const xIn = document.getElementById('newTNewsText');
+            const sel = document.getElementById('tNewsTargetSelect');
+            const target = sel ? sel.value : 'TEACHERS_ONLY';
+
+            const date = dIn.value.trim() || "2026-yil, Dekabr";
+            const hours = Math.min(5, Math.max(1, parseInt(durSel ? durSel.value : '3', 10) || 3));
+            const expiresAt = Date.now() + hours * 60 * 60 * 1000;
+            const title = tIn.value.trim();
+            const text = xIn.value.trim();
+
+            if (!title || !text) {
+                showSyncToast("❌ E’lon sarlavhasi va matnini kiriting!", "err");
+                return;
+            }
+
+            const payloadItem = { date, title, text, durationHours: hours, expiresAt };
+
+            if (target === 'ALL_CLASSES') {
+                CLASS_IDS.forEach(cid => {
+                    if (!allClassesStore[cid]) allClassesStore[cid] = createDefaultClassData(cid);
+                    if (!Array.isArray(allClassesStore[cid].newsItems)) allClassesStore[cid].newsItems = [];
+                    allClassesStore[cid].newsItems.unshift({
+                        ...payloadItem,
+                        title: `📢 ${title}`
+                    });
+                });
+                saveAllClassesStore();
+                showSyncToast(`✅ E’lon ${hours} soatga butun sinflarga yuborildi!`, "ok");
+            } else if (CLASS_IDS.includes(target)) {
+                if (!allClassesStore[target]) allClassesStore[target] = createDefaultClassData(target);
+                if (!Array.isArray(allClassesStore[target].newsItems)) allClassesStore[target].newsItems = [];
+                allClassesStore[target].newsItems.unshift({
+                    ...payloadItem,
+                    title: `📢 ${title}`
+                });
+                saveAllClassesStore();
+                showSyncToast(`✅ E’lon ${hours} soatga ${CLASS_DISPLAY_NAMES[target]}ga yuborildi!`, "ok");
+            } else {
+                teacherNewsData.unshift(payloadItem);
+                localStorage.setItem('maktab5_teacher_news_v1', JSON.stringify(teacherNewsData));
+                showSyncToast(`✅ Ustozlar e’loniga ${hours} soatga qo‘shildi!`, "ok");
+            }
+
+            dIn.value = '';
+            tIn.value = '';
+            xIn.value = '';
+            renderTeacherNews();
+            pushAllToGitHub();
+        }
+
+        function deleteTeacherNews(index) {
+            teacherNewsData.splice(index, 1);
+            localStorage.setItem('maktab5_teacher_news_v1', JSON.stringify(teacherNewsData));
+            renderTeacherNews();
+        }
+
+        function renderTeacherChatMessages() {
+            const box = document.getElementById('teacherChatMessagesBox');
+            if (!box) return;
+            box.innerHTML = '';
+            if (!teacherChatMessages.length) {
+                box.innerHTML = '<div class="chat-empty">💬 Ustozlar chatida hozircha xabarlar yo‘q.</div>';
+                return;
+            }
+            const myNameNorm = getSavedFullName().trim().toLowerCase();
+            teacherChatMessages.forEach((msg, idx) => {
+                const isMine = myNameNorm && (msg.sender || '').trim().toLowerCase() === myNameNorm;
+                const div = document.createElement('div');
+                div.className = 'chat-msg' + (isMine ? ' mine' : '');
+                const delBtnHtml = isMine
+                    ? `<button type="button" onclick="deleteMyTeacherChatMessage('${escapeHtml(msg.id || '')}', ${idx})" title="O‘chirish" style="background:rgba(239,68,68,0.22);color:#fecaca;border:1px solid rgba(248,113,113,0.45);border-radius:6px;padding:1px 6px;font-size:0.72rem;cursor:pointer;margin-left:6px;">🗑️</button>`
+                    : '';
+                div.innerHTML = `
+                    <div class="chat-msg-meta">
+                        <span>${escapeHtml(msg.sender || 'Ustoz')}</span>
+                        <span style="display:inline-flex;align-items:center;"><span class="chat-msg-time">${escapeHtml(msg.time || '')}</span>${delBtnHtml}</span>
+                    </div>
+                    <div class="chat-msg-text">${escapeHtml(msg.text || '')}</div>
+                `;
+                box.appendChild(div);
+            });
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendTeacherChatMessage() {
+            const input = document.getElementById('teacherChatMessageInput');
+            const sender = getSavedFullName();
+            const text = (input.value || '').trim();
+            if (!sender) {
+                openFullNameModal(null);
+                return;
+            }
+            if (!text) return;
+            const timeStr = new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
+            teacherChatMessages.push({
+                id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                sender,
+                text,
+                time: timeStr
+            });
+            if (teacherChatMessages.length > 200) teacherChatMessages = teacherChatMessages.slice(-200);
+            localStorage.setItem('maktab5_teacher_chat_v1', JSON.stringify(teacherChatMessages));
+            input.value = '';
+            renderTeacherChatMessages();
+            pushAllToGitHub();
+        }
+
+        async function refreshTeacherChatNow() {
+            await loadSharedDataFromGitHub();
+            renderTeacherChatMessages();
+            showSyncToast("🔄 Ustozlar chati yangilandi", "ok");
         }
 
         function renderTeachers() {
@@ -2628,6 +3039,8 @@
                 allClassesStore,
                 classPasswords,
                 teachersListData,
+                teacherNewsData,
+                teacherChatMessages,
                 registeredFullNames,
                 updatedAt: new Date().toISOString()
             };
@@ -2698,6 +3111,20 @@
                 if (Array.isArray(data.teachersListData)) {
                     teachersListData = data.teachersListData;
                     localStorage.setItem('maktab5_teachers_v1', JSON.stringify(teachersListData));
+                }
+                if (Array.isArray(data.teacherNewsData)) {
+                    teacherNewsData = data.teacherNewsData;
+                    localStorage.setItem('maktab5_teacher_news_v1', JSON.stringify(teacherNewsData));
+                }
+                if (Array.isArray(data.teacherChatMessages)) {
+                    const seenT = new Set();
+                    const mergedT = [];
+                    [...data.teacherChatMessages, ...teacherChatMessages].forEach(m => {
+                        const k = m.id || `${m.sender}|${m.time}|${m.text}`;
+                        if (!seenT.has(k)) { seenT.add(k); mergedT.push(m); }
+                    });
+                    teacherChatMessages = mergedT.slice(-200);
+                    localStorage.setItem('maktab5_teacher_chat_v1', JSON.stringify(teacherChatMessages));
                 }
                 if (Array.isArray(data.registeredFullNames)) {
                     const mergedNames = [...registeredFullNames];
@@ -2788,7 +3215,9 @@
                 openFullNameModal(null);
             }
         });
-        loadSharedDataFromGitHub();
+        pruneExpiredAnnouncements();
+        setInterval(pruneExpiredAnnouncements, 30000);
+        loadSharedDataFromGitHub().then(() => pruneExpiredAnnouncements());
         animateParticles();
     </script>
 
