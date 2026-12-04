@@ -447,8 +447,23 @@
           "text": "Barcha 9-\"E\" sinf o‘quvchilarini darslarga faol qatnashishga chorlaymiz."
         }
       ],
-      "mediaItems": [],
-      "chatMessages": []
+      "mediaItems": [
+        {
+          "type": "image",
+          "name": "1000003700.jpg",
+          "src": "https://raw.githubusercontent.com/sardorgaybullayev000-stack/9E-sinf./main/media/9E/1796396615751_1000003700.jpg",
+          "uploadedBy": "Sardor Gaybullayev",
+          "createdAt": "2026-12-04T15:03:37.827Z"
+        }
+      ],
+      "chatMessages": [
+        {
+          "id": "1796397250254_u9q4",
+          "sender": "Sardor Gaybullayev",
+          "text": "Hh",
+          "time": "20:14"
+        }
+      ]
     },
     "9H": {
       "aboutData": {
@@ -890,5 +905,5 @@
   "registeredFullNames": [
     "Sardor Gaybullayev"
   ],
-  "updatedAt": "2026-12-04T15:03:08.438Z"
+  "updatedAt": "2026-12-04T15:14:10.282Z"
 }
