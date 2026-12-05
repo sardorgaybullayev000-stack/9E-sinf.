@@ -3,8 +3,8 @@ const STATIC_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './Icon-192.png',
-  './Icon-512.png'
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
