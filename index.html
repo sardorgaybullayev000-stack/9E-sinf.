@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Toshkent viloyati, Bekobod shahar 5-maktab (9, 10, 11-SINF)</title>
+    <title>Toshkent viloyati, Bekobod shahar 1-19 maktablar</title>
 
     <!-- Android va umumiy PWA -->
     <link rel="manifest" href="manifest.json">
@@ -108,6 +109,8 @@
             gap: 6px;
             max-width: 960px;
             margin: 0 auto 6px;
+            padding-left: 132px;
+            padding-right: 112px;
         }
 
         .top-pill-btn {
@@ -1115,6 +1118,9 @@
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 </head>
 <body>
+    <button type="button" id="floatingLeftBackBtn" onclick="goBackUniversal()" style="display:none; position:fixed; top:calc(8px + env(safe-area-inset-top)); left:10px; z-index:3500; background:linear-gradient(135deg, rgba(15,23,42,0.94), rgba(30,58,138,0.94)); border:1.5px solid rgba(96,165,250,0.8); color:#e0f2fe; padding:5px 11px; border-radius:14px; font-size:0.78rem; font-weight:800; letter-spacing:0.2px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.45); backdrop-filter:blur(8px); align-items:center; gap:4px;">⬅️ Orqaga qaytish</button>
+    <div id="myUserIdBadge" onclick="copyMyUserId()" title="ID nusxalash uchun bosing" style="display:none; position:fixed; top:calc(8px + env(safe-area-inset-top)); right:10px; z-index:2500; background:linear-gradient(135deg, rgba(15,23,42,0.94), rgba(30,58,138,0.94)); border:1.5px solid rgba(253,224,71,0.8); color:#fde047; padding:5px 11px; border-radius:14px; font-size:0.78rem; font-weight:800; letter-spacing:0.4px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.45); backdrop-filter:blur(8px);">🆔 ID: ------</div>
+
 
     <div id="ambient-glow"></div>
     <canvas id="particles-canvas"></canvas>
@@ -1122,18 +1128,38 @@
     <!-- ENG TEPADA SOZLAMALAR VA ADMIN -->
     <header>
         <div class="header-top-bar">
-            <button type="button" class="top-pill-btn" onclick="openSettingsModal()">⚙️ Sozlamalar</button>
+            <button type="button" class="top-pill-btn" id="topSettingsBtn" onclick="handleTopSettingsClick()">⚙️ Bosh sozlamalar</button>
             <a href="https://t.me/Sariwinn" target="_blank" rel="noopener noreferrer" class="top-pill-btn">✈️ Sayt admini</a>
         </div>
         <div class="school-badge">🏫 Toshkent viloyati</div>
-        <h1 id="mainHeaderTitle">Bekobod shahar 5-maktab (9, 10, 11-SINF)</h1>
+        <h1 id="mainHeaderTitle">Toshkent viloyati, Bekobod shahar 1-19 maktablar</h1>
         <div><div class="code-warning-banner">⚠️ Diqqat: Hamma o‘ziga berilgan kodni ishlatishini so‘raymiz!</div></div>
         <div><div class="creator-banner">⚠️ Diqqat: bu ilova Gaybullayev Sardor tomonidan yaratilgan</div></div>
     </header>
 
-    <!-- 1. ASOSIY EKRAN (IKKI CHEKKADA SINFLAR + ENG PASTDA USTOZLAR) -->
-    <div id="homeView" class="home-wrapper">
+    <!-- 0. MAKTABLAR TANLASH EKRANI (1 DAN 19 GACHA) -->
+    <div id="schoolView" class="home-wrapper">
         <div class="home-card">
+            <div style="display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-bottom:10px;">
+                <span style="font-size:0.78rem; color:#94a3b8; font-weight:600;">1–19 maktablar</span>
+            </div>
+            <div class="home-title">🏫 Maktabingizni tanlang (1–19 maktablar)</div>
+            <div id="schoolsGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(125px, 1fr)); gap:10px;"></div>
+        </div>
+    </div>
+
+    <!-- 1. ASOSIY EKRAN (IKKI CHEKKADA SINFLAR + ENG PASTDA USTOZLAR) -->
+    <div id="homeView" class="home-wrapper" style="display:none;">
+        <div class="home-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
+                <button type="button" class="back-btn" onclick="goSchools()">⬅️ Orqaga qaytish</button>
+                <span style="font-size:0.78rem; color:#94a3b8; font-weight:600;">Bekobod shahar</span>
+            </div>
+            <div id="selectedSchoolHero" style="background:linear-gradient(135deg, rgba(37,99,235,0.28), rgba(14,165,233,0.16)); border:1.5px solid rgba(96,165,250,0.55); border-radius:18px; padding:18px 14px; text-align:center; margin-bottom:16px; box-shadow:0 8px 24px rgba(37,99,235,0.22);">
+                <div style="font-size:0.78rem; font-weight:700; color:#93c5fd; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:4px;">Tanlangan maktab</div>
+                <div id="selectedSchoolBigTitle" style="font-size:1.75rem; font-weight:900; color:#ffffff; line-height:1.2; text-shadow:0 2px 12px rgba(37,99,235,0.45);">🏫 5-MAKTAB</div>
+                <div id="selectedSchoolSubTitle" style="font-size:0.84rem; color:#cbd5e1; margin-top:4px; font-weight:600;">Toshkent viloyati, Bekobod shahar</div>
+            </div>
             <div class="home-title">📚 Sinfingizni tanlang</div>
             <div class="classes-two-sides">
                 <!-- Chap chekka -->
@@ -1177,8 +1203,8 @@
 
     <!-- 2. TANLANGAN SINF BO'LIMI (9E DA NIMA BO'LSA HAMMASIDA SHU, HAR BIRI O'ZINIKI) -->
     <div id="classView">
-        <div class="back-bar">
-            <button type="button" class="back-btn" onclick="goHome()">⬅️ Sinflarga qaytish</button>
+        <div class="back-bar" id="classMainBackBar">
+            <button type="button" class="back-btn" id="classMainBackBtn" onclick="goHome()">⬅️ Orqaga qaytish</button>
             <div class="active-class-pill" id="activeClassBadge">🎓 9-"E" SINF</div>
         </div>
 
@@ -1279,7 +1305,10 @@
             <div id="gallery" class="section">
                 <div class="card">
                     <div class="section-header">
-                        <h2>📸 Sinf esdaliklari</h2>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <button type="button" class="chat-back-btn" onclick="exitChatBack()">⬅️ Orqaga qaytish</button>
+                            <h2>📸 Sinf esdaliklari</h2>
+                        </div>
                         <button class="action-btn" onclick="requestEditAuth('media')">
                             🔒 Rasm / Video qo‘shish
                         </button>
@@ -1299,7 +1328,10 @@
             <div id="schedule" class="section">
                 <div class="card">
                     <div class="section-header">
-                        <h2>Haftalik dars jadvali</h2>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <button type="button" class="chat-back-btn" onclick="exitChatBack()">⬅️ Orqaga qaytish</button>
+                            <h2>Haftalik dars jadvali</h2>
+                        </div>
                         <button class="action-btn" id="editScheduleBtn" onclick="toggleScheduleEdit()">
                             🔒 Jadvalni tahrirlash
                         </button>
@@ -1312,7 +1344,10 @@
             <div id="students" class="section">
                 <div class="card">
                     <div class="section-header">
-                        <h2><span id="studentsTabClassName">9-"E" sinf</span> o‘quvchilari</h2>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <button type="button" class="chat-back-btn" onclick="exitChatBack()">⬅️ Orqaga qaytish</button>
+                            <h2><span id="studentsTabClassName">9-"E" sinf</span> o‘quvchilari</h2>
+                        </div>
                         <button class="action-btn" id="editStudentsBtn" onclick="toggleStudentsEdit()">
                             🔒 Ismlarni tahrirlash
                         </button>
@@ -1334,7 +1369,10 @@
             <div id="news" class="section">
                 <div class="card">
                     <div class="section-header">
-                        <h2>So‘nggi e’lonlar</h2>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <button type="button" class="chat-back-btn" onclick="exitChatBack()">⬅️ Orqaga qaytish</button>
+                            <h2>So‘nggi e’lonlar</h2>
+                        </div>
                         <button class="action-btn" id="editNewsBtn" onclick="toggleNewsEdit()">
                             🔒 E’lonlarni tahrirlash
                         </button>
@@ -1364,9 +1402,12 @@
 
     <!-- 3. USTOZLAR UCHUN ALOHIDA OYNA -->
     <div id="teachersView" style="position:fixed; inset:0; z-index:900; background:#05070d; overflow-y:auto; padding-bottom:40px;">
-        <div style="background:linear-gradient(135deg, #0f172a, #1e3a8a); padding:calc(12px + env(safe-area-inset-top)) 14px 12px; border-bottom:1px solid rgba(96,165,250,0.3); position:sticky; top:0; z-index:20;">
+        <div style="background:linear-gradient(135deg, #0f172a, #1e3a8a); padding:calc(12px + env(safe-area-inset-top)) 124px 12px 140px; border-bottom:1px solid rgba(96,165,250,0.3); position:sticky; top:0; z-index:20;">
             <div style="max-width:960px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <button type="button" class="back-btn" onclick="goHome()">⬅️ Orqaga (Sinflarga)</button>
+                <div style="display:flex; gap:6px; align-items:center;">
+                    <button type="button" class="back-btn" onclick="openClassSettingsModal()">⚙️ Sinflar sozlamalari</button>
+                    <button type="button" class="back-btn" onclick="goHome()">⬅️ Orqaga qaytish</button>
+                </div>
                 <div class="active-class-pill">👩‍🏫 USTOZLAR UCHUN</div>
             </div>
             <nav style="margin-top:10px;">
@@ -1463,21 +1504,59 @@
     </div>
 
     <footer>
-        © 2026 | Toshkent viloyati, Bekobod shahar 5-maktab (9, 10, 11-SINF) — Yaratuvchi: Gaybullayev Sardor
+        © 2026 | Toshkent viloyati, Bekobod shahar 1-19 maktablar — Yaratuvchi: Gaybullayev Sardor
     </footer>
 
-    <!-- ISM VA FAMILIYA SO'RASH MODALI (MAJBURIY) -->
+    <!-- ISM VA FAMILIYA + MAKTAB SO'RASH MODALI (MAJBURIY) -->
     <div class="modal-overlay" id="fullNameModal" style="z-index:3000; background:rgba(5, 7, 13, 0.92); backdrop-filter:blur(12px);">
         <div class="modal-box" style="max-width:380px; text-align:left;">
-            <h3 style="text-align:center;">👤 Ism va familiyangizni kiriting</h3>
-            <p style="text-align:center;">Saytga kirish majburiy: ismingiz va familiyangizni kiriting. Har bir ism-familiya faqat <b>bir marotaba</b> kiritiladi!</p>
+            <h3 style="text-align:center;">👤 Ma’lumotlaringizni kiriting</h3>
+            <p style="text-align:center;">Ism, familiya va qaysi maktabda o‘qishingizni tanlang. Tanlangan maktab biriktiriladi!</p>
             <label style="display:block; font-size:0.82rem; font-weight:600; color:#cbd5e1; margin-bottom:4px;">Ism:</label>
             <input type="text" id="userFirstNameInput" placeholder="Ism" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:10px;" onkeydown="if(event.key==='Enter') document.getElementById('userLastNameInput').focus()">
             <label style="display:block; font-size:0.82rem; font-weight:600; color:#cbd5e1; margin-bottom:4px;">Familiya:</label>
-            <input type="text" id="userLastNameInput" placeholder="Familiya" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:10px;" onkeydown="if(event.key==='Enter') saveUserFullName()">
-            <div class="modal-error" id="fullNameError" style="text-align:center;">❌ Iltimos, ism va familiyangizni to‘liq kiriting!</div>
+            <input type="text" id="userLastNameInput" placeholder="Familiya" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:10px;" onkeydown="if(event.key==='Enter') document.getElementById('userSchoolSelect').focus()">
+            <label style="display:block; font-size:0.82rem; font-weight:600; color:#cbd5e1; margin-bottom:4px;">Qaysi maktabda o‘qiysiz?</label>
+            <select id="userSchoolSelect" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:10px;">
+                <option value="">-- Maktabni tanlang (1–19) --</option>
+                <option value="1">1-maktab</option>
+                <option value="2">2-maktab</option>
+                <option value="3">3-maktab</option>
+                <option value="4">4-maktab</option>
+                <option value="5">5-maktab</option>
+                <option value="6">6-maktab</option>
+                <option value="7">7-maktab</option>
+                <option value="8">8-maktab</option>
+                <option value="9">9-maktab</option>
+                <option value="10">10-maktab</option>
+                <option value="11">11-maktab</option>
+                <option value="12">12-maktab</option>
+                <option value="13">13-maktab</option>
+                <option value="14">14-maktab</option>
+                <option value="15">15-maktab</option>
+                <option value="16">16-maktab</option>
+                <option value="17">17-maktab</option>
+                <option value="18">18-maktab</option>
+                <option value="19">19-maktab</option>
+            </select>
+            <label style="display:block; font-size:0.82rem; font-weight:600; color:#93c5fd; margin-bottom:4px;">MK (Maktab / Kundalik) ID yoki login:</label>
+            <input type="text" id="userMkIdInput" placeholder="Masalan: mk_5_sardor yoki 123456" style="text-align:left; letter-spacing:normal; font-size:0.92rem; margin-bottom:10px;">
+            <label style="display:block; font-size:0.82rem; font-weight:600; color:#fde047; margin-bottom:4px;">📱 Telefon raqami (Saytda onlayn bo‘lmaganda SMS kelishi uchun):</label>
+            <input type="tel" id="userPhoneInput" placeholder="+998 90 123 45 67" style="text-align:left; letter-spacing:normal; font-size:0.92rem; margin-bottom:10px;">
+
+            <div class="modal-error" id="fullNameError" style="text-align:center;">❌ Iltimos, ism, familiya va maktabni tanlang!</div>
             <div class="modal-actions">
                 <button type="button" class="btn-confirm" style="width:100%;" onclick="saveUserFullName()">Saqlash va davom etish</button>
+            </div>
+            <hr style="border:none; border-top:1px solid rgba(148,163,184,0.2); margin:14px 0 10px;">
+            <button type="button" onclick="toggleAdminLoginBox()" style="width:100%; background:rgba(250,204,21,0.14); color:#fde047; border:1px solid rgba(250,204,21,0.45); padding:9px; border-radius:10px; font-weight:700; font-size:0.86rem; cursor:pointer;">
+                👑 Admin
+            </button>
+            <div id="adminLoginBox" style="display:none; margin-top:10px; background:rgba(15,23,42,0.9); padding:10px; border-radius:10px; border:1px solid rgba(250,204,21,0.35);">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#fde047; margin-bottom:4px;">Admin paroli:</label>
+                <input type="password" id="adminLoginPassInput" placeholder="Admin parolini kiriting..." style="text-align:left; letter-spacing:normal; font-size:0.9rem; margin-bottom:8px;" onkeydown="if(event.key==='Enter') verifyAdminLogin()">
+                <div class="modal-error" id="adminLoginError" style="text-align:center;">❌ Admin paroli noto‘g‘ri!</div>
+                <button type="button" class="btn-confirm" style="width:100%; background:#ca8a04;" onclick="verifyAdminLogin()">👑 Admin sifatida kirish</button>
             </div>
         </div>
     </div>
@@ -1528,6 +1607,9 @@
     <!-- SOZLAMALAR UCHUN PAROL MODALI -->
     <div class="modal-overlay" id="settingsAuthModal">
         <div class="modal-box">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+                <button type="button" class="del-btn" onclick="closeSettingsAuthModal()" title="Yopish" style="width:32px; height:32px; min-width:32px; font-size:1.1rem; border-radius:10px;">✕</button>
+            </div>
             <h3>🔐 Sozlamalar paroli</h3>
             <p>Sozlamalarga kirish uchun maxsus parolni kiriting:</p>
             <input type="password" id="settingsAuthInput" placeholder="Parolni yozing..." onkeydown="if(event.key==='Enter') verifySettingsAuth()">
@@ -1539,15 +1621,130 @@
         </div>
     </div>
 
-    <!-- ENG TEPADAGI SOZLAMALAR MODALI (SINFLAR PAROLINI ALMASHTIRISH + BAZA) -->
-    <div class="modal-overlay" id="settingsModal">
+    <!-- 1-SAHIFA: BOSH SOZLAMALAR (MAKTABLAR, KOIN KODI, ADMINLAR) -->
+    <div class="modal-overlay" id="mainSettingsModal">
         <div class="modal-box db-modal-box">
-            <h3 style="text-align:center;">⚙️ Sozlamalar</h3>
-            <p style="text-align:center;">Sinflar parolini almashtirish va umumiy baza sozlamalari</p>
+            <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+                <button type="button" class="del-btn" onclick="closeMainSettingsModal()" title="Yopish" style="width:32px; height:32px; min-width:32px; font-size:1.1rem; border-radius:10px;">✕</button>
+            </div>
+            <h3 style="text-align:center;">⚙️ Bosh sozlamalar</h3>
+            <p style="text-align:center;">Maktablar, Koin kodi va Adminlar boshqaruvi</p>
 
-            <div style="background:#eff6ff; padding:12px; border-radius:12px; border:1px solid #bfdbfe; margin-bottom:14px;">
-                <h4 style="font-size:0.95rem; color:var(--secondary); margin-bottom:8px;">🔑 Sinflar parolini almashtirish</h4>
-                <label>Qaysi sinf parolini almashtirasiz?</label>
+            <!-- 1. MAKTABLAR SOZLAMASI -->
+            <div style="background:rgba(30,58,138,0.28); padding:12px; border-radius:12px; border:1px solid rgba(96,165,250,0.35); margin-bottom:12px;">
+                <h4 style="font-size:0.95rem; color:#93c5fd; margin-bottom:8px;">🏫 Maktablar sozlamalari</h4>
+                <label style="color:#cbd5e1;">Maktablar soni (1 dan N gacha):</label>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <input type="number" id="totalSchoolsInput" min="1" max="50" value="19" style="margin-bottom:0;">
+                    <button type="button" class="action-btn save-btn" onclick="saveSchoolsCountSetting()">Saqlash</button>
+                </div>
+                <div style="margin-top:8px;">
+                    <label style="color:#cbd5e1;">Foydalanuvchini boshqa maktabga o‘tkazish / qulfni ochish:</label>
+                    <button type="button" class="action-btn" style="width:100%; justify-content:center;" onclick="unlockCurrentUserSchool()">🔓 Mening maktab qulfimni ochish</button>
+                </div>
+            </div>
+
+            <!-- 2. GITHUB KOIN (TOKEN) VA BAZA SOZLAMASI -->
+            <div style="background:rgba(30,58,138,0.28); padding:12px; border-radius:12px; border:1px solid rgba(96,165,250,0.35); margin-bottom:12px;">
+                <h4 style="font-size:0.95rem; color:#fde047; margin-bottom:8px;">🪙 GitHub Koin (Token) va Baza sozlamalari</h4>
+                <label style="color:#cbd5e1;">GitHub Username:</label>
+                <input type="text" id="dbOwner" placeholder="sardorgaybullayev000-stack" style="margin-bottom:8px;">
+                <label style="color:#cbd5e1;">Repository nomi:</label>
+                <input type="text" id="dbRepo" placeholder="9E-sinf" style="margin-bottom:8px;">
+                <label style="color:#cbd5e1;">Branch:</label>
+                <input type="text" id="dbBranch" placeholder="main" style="margin-bottom:8px;">
+                <label style="color:#cbd5e1;">GitHub Koin / Token (ghp_...):</label>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <input type="password" id="dbToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" style="margin-bottom:0;">
+                    <button type="button" class="action-btn save-btn" onclick="saveDbConfig()">Saqlash</button>
+                </div>
+                <div id="coinCodeStatus" style="font-size:0.78rem; color:#93c5fd; margin-top:6px;"></div>
+            </div>
+
+            <!-- 3. ADMINLAR SOZLAMASI (ID ORQALI) -->
+            <div style="background:rgba(30,58,138,0.28); padding:12px; border-radius:12px; border:1px solid rgba(96,165,250,0.35); margin-bottom:12px;">
+                <h4 style="font-size:0.95rem; color:#fde047; margin-bottom:8px;">👑 Adminlar sozlamalari (ID orqali)</h4>
+                <label style="color:#cbd5e1;">Admin kirish paroli:</label>
+                <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
+                    <input type="text" id="adminMasterPassInput" placeholder="Admin paroli" style="margin-bottom:0;">
+                    <button type="button" class="action-btn save-btn" onclick="saveAdminPasswordSetting()">Yangilash</button>
+                </div>
+
+                <label style="color:#cbd5e1;">Foydalanuvchi ID raqamini kiriting:</label>
+                <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+                    <input type="text" id="newAdminIdInput" placeholder="Masalan: 482910" oninput="previewUserById()" style="margin-bottom:0; letter-spacing:1px; font-weight:700;">
+                    <button type="button" class="action-btn" onclick="previewUserById()">🔍 Tekshirish</button>
+                </div>
+                <div id="foundUserPreview" style="display:none; background:rgba(15,23,42,0.9); border:1px solid rgba(96,165,250,0.4); border-radius:10px; padding:9px 10px; margin-bottom:8px; font-size:0.83rem; color:#e2e8f0;"></div>
+
+                <label style="color:#cbd5e1;">Qaysi maktab(lar) va sinflar qulfi ochilsin?</label>
+                <select id="adminGrantSchoolSelect" style="margin-bottom:8px;">
+                    <option value="ALL">🌍 Barcha maktablar (1–19) + Barcha sinflar qulfsiz</option>
+                    <option value="OWN">🏫 O‘zining maktabi + Barcha sinflar qulfsiz</option>
+                    <option value="1">1-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="2">2-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="3">3-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="4">4-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="5">5-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="6">6-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="7">7-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="8">8-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="9">9-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="10">10-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="11">11-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="12">12-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="13">13-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="14">14-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="15">15-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="16">16-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="17">17-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="18">18-maktab + Barcha sinflar qulfsiz</option>
+                    <option value="19">19-maktab + Barcha sinflar qulfsiz</option>
+                </select>
+                <button type="button" class="action-btn save-btn" style="width:100%; justify-content:center; margin-bottom:10px;" onclick="grantAdminByUserId()">
+                    🔓 ID egasiga ruxsat berish (Qulflarni ochish)
+                </button>
+
+                <label style="color:#cbd5e1;">Ruxsat berilgan adminlar ro‘yxati:</label>
+                <div id="adminsListBox" style="display:flex; flex-direction:column; gap:5px; font-size:0.84rem;"></div>
+            </div>
+
+            <!-- 4. SAYTDA ONLAYN BO'LMAGANDA TELEFONGA SMS (MK ULANISH) -->
+            <div style="background:rgba(30,58,138,0.28); padding:12px; border-radius:12px; border:1px solid rgba(96,165,250,0.35); margin-bottom:12px;">
+                <h4 style="font-size:0.95rem; color:#4ade80; margin-bottom:8px;">📱 Offline Telefon SMS (MK ulanganlar uchun)</h4>
+                <label style="color:#cbd5e1;">Mening MK ID / loginim va Telefon raqamim:</label>
+                <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+                    <input type="text" id="settingsMyMkInput" placeholder="MK ID yoki login" style="margin-bottom:0;">
+                    <input type="tel" id="settingsMyPhoneInput" placeholder="+998901234567" style="margin-bottom:0;">
+                    <button type="button" class="action-btn save-btn" onclick="saveMyMkAndPhoneFromSettings()">Ulash</button>
+                </div>
+                <label style="color:#cbd5e1;">SMS Gateway / Webhook URL (saytga kirmaganda haqiqiy SMS yuborish uchun):</label>
+                <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+                    <input type="url" id="smsWebhookUrlInput" placeholder="https://your-sms-webhook.example.com/send" style="margin-bottom:0;">
+                    <button type="button" class="action-btn" onclick="saveSmsWebhookSetting()">Saqlash</button>
+                </div>
+                <label style="color:#cbd5e1;">Yuborilgan / navbatdagi Telefon SMS xabarlar:</label>
+                <div id="smsAlertLogBox" style="display:flex; flex-direction:column; gap:6px; max-height:170px; overflow-y:auto; font-size:0.8rem;"></div>
+            </div>
+
+            <div class="modal-actions" style="margin-top: 8px;">
+                <button class="btn-cancel" style="width:100%;" onclick="closeMainSettingsModal()">Yopish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAKTAB ICHIDA: CHAP TEPADA SINFLAR SOZLAMALARI -->
+    <div class="modal-overlay" id="classSettingsModal">
+        <div class="modal-box db-modal-box">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+                <button type="button" class="del-btn" onclick="closeClassSettingsModal()" title="Yopish" style="width:32px; height:32px; min-width:32px; font-size:1.1rem; border-radius:10px;">✕</button>
+            </div>
+            <h3 style="text-align:center;" id="classSettingsModalTitle">⚙️ Sinflar sozlamalari</h3>
+            <p style="text-align:center;" id="classSettingsModalSub">Faqat ushbu maktab sinflari parolini boshqarish</p>
+
+            <div style="background:rgba(30,58,138,0.28); padding:12px; border-radius:12px; border:1px solid rgba(96,165,250,0.35); margin-bottom:12px;">
+                <h4 style="font-size:0.95rem; color:#93c5fd; margin-bottom:8px;">🔑 Sinf parolini almashtirish</h4>
+                <label style="color:#cbd5e1;">Qaysi sinf parolini almashtirasiz?</label>
                 <select id="settingsClassSelect">
                     <option value="9A">9-A sinf</option>
                     <option value="9B">9-B sinf</option>
@@ -1557,10 +1754,10 @@
                     <option value="9F">9-F sinf</option>
                 </select>
 
-                <label>Sinfning hozirgi (eski) paroli:</label>
+                <label style="color:#cbd5e1;">Sinfning hozirgi (eski) paroli:</label>
                 <input type="text" id="settingsOldClassPass" placeholder="Hozirgi parolni kiriting" autocapitalize="characters">
 
-                <label>Yangi parol:</label>
+                <label style="color:#cbd5e1;">Yangi parol:</label>
                 <input type="text" id="settingsNewClassPass" placeholder="Yangi parolni yozing" autocapitalize="characters">
 
                 <div id="settingsPassMsg" style="font-size:0.82rem; font-weight:600; margin-bottom:8px; display:none;"></div>
@@ -1570,20 +1767,8 @@
                 </button>
             </div>
 
-            <hr style="border:none; border-top:1px solid #e2e8f0; margin: 12px 0;">
-            <h4 style="font-size:0.92rem; color:#334155; margin-bottom:6px;">☁️ GitHub Baza Sozlamasi (ixtiyoriy)</h4>
-            <label>GitHub Username:</label>
-            <input type="text" id="dbOwner" placeholder="sardorgaybullayev000-stack">
-            <label>Repository nomi:</label>
-            <input type="text" id="dbRepo" placeholder="9E-sinf">
-            <label>Branch:</label>
-            <input type="text" id="dbBranch" placeholder="main">
-            <label>GitHub Token (ghp_...):</label>
-            <input type="password" id="dbToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
-
             <div class="modal-actions" style="margin-top: 8px;">
-                <button class="btn-cancel" onclick="closeSettingsModal()">Yopish</button>
-                <button class="btn-confirm" onclick="saveDbConfig()">Saqlash</button>
+                <button class="btn-cancel" style="width:100%;" onclick="closeClassSettingsModal()">Yopish</button>
             </div>
         </div>
     </div>
@@ -1625,7 +1810,8 @@
                 activeClassChatRef.off();
                 activeClassChatRef = null;
             }
-            activeClassChatRef = fbDb.ref('chats/classes/' + classId);
+            const sPrefix = 'school_' + (currentSchoolNum || 5);
+            activeClassChatRef = fbDb.ref('chats/' + sPrefix + '/classes/' + classId);
             activeClassChatRef.limitToLast(200).on('value', (snap) => {
                 const val = snap.val();
                 const list = [];
@@ -1650,7 +1836,8 @@
 
         function attachTeacherChatListener() {
             if (!fbDb || teacherChatRef) return;
-            teacherChatRef = fbDb.ref('chats/teachers');
+            const sPrefixT = 'school_' + (currentSchoolNum || 5);
+            teacherChatRef = fbDb.ref('chats/' + sPrefixT + '/teachers');
             teacherChatRef.limitToLast(200).on('value', (snap) => {
                 const val = snap.val();
                 const list = [];
@@ -1862,11 +2049,162 @@
         }
 
         // ==========================================
-        // 2. NAVIGATION VA PAROL TEKSHIRISH
+        // 2. NAVIGATION, USER ID VA PAROL TEKSHIRISH
         // ==========================================
+        const ADMIN_MODE_KEY = 'bekobod_is_admin_v1';
+        const USER_ID_KEY = 'bekobod_user_id_v1';
+        const REGISTERED_USERS_KEY = 'bekobod_registered_users_v1';
         const USER_FULLNAME_KEY = 'maktab5_user_fullname_v1';
         const REGISTERED_NAMES_KEY = 'maktab5_registered_names_v1';
+
+        let registeredUsersMap = JSON.parse(localStorage.getItem(REGISTERED_USERS_KEY) || '{}');
         let registeredFullNames = JSON.parse(localStorage.getItem(REGISTERED_NAMES_KEY) || '[]');
+        let myUserRecordRef = null;
+
+        function saveRegisteredUsersMap() {
+            localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(registeredUsersMap));
+        }
+
+        function generateUniqueUserId() {
+            let candidate = '';
+            do {
+                candidate = String(Math.floor(100000 + Math.random() * 900000));
+            } while (registeredUsersMap[candidate]);
+            return candidate;
+        }
+
+        function getMyUserId() {
+            return (localStorage.getItem(USER_ID_KEY) || '').trim();
+        }
+
+        function updateUserIdBadge() {
+            const badge = document.getElementById('myUserIdBadge');
+            if (!badge) return;
+            const uid = getMyUserId();
+            if (uid) {
+                badge.style.display = 'inline-block';
+                badge.innerText = `🆔 ID: ${uid}${isAdminUser() ? ' 👑' : ''}`;
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function copyMyUserId() {
+            const uid = getMyUserId();
+            if (!uid) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(uid).catch(() => {});
+            }
+            showSyncToast(`🆔 Sizning ID raqamingiz: ${uid} (nusxalandi)`, "ok");
+        }
+
+        function updateClassTilesLockUI() {
+            const unlocked = isAdminUser();
+            document.querySelectorAll('#homeView .class-tile .c-sub').forEach(el => {
+                el.innerText = unlocked ? '🔓 Qulfsiz kirish' : '🔒 Kod bilan kirish';
+            });
+        }
+
+        function applyUserPermissionsLocally(rec) {
+            if (!rec || typeof rec !== 'object') return;
+            const uid = getMyUserId();
+            if (uid) {
+                registeredUsersMap[uid] = rec;
+                saveRegisteredUsersMap();
+            }
+            if (rec.isAdmin) {
+                localStorage.setItem(ADMIN_MODE_KEY, 'true');
+                localStorage.setItem('bekobod_user_school_v1', rec.allowedSchool || 'ALL');
+            } else {
+                localStorage.removeItem(ADMIN_MODE_KEY);
+                if (rec.school) {
+                    localStorage.setItem('bekobod_user_school_v1', String(rec.school));
+                }
+            }
+            updateUserIdBadge();
+            renderSchoolsGrid();
+            updateClassTilesLockUI();
+        }
+
+        function attachMyUserListener() {
+            const uid = getMyUserId();
+            if (!fbDb || !uid) return;
+            if (myUserRecordRef) {
+                myUserRecordRef.off();
+                myUserRecordRef = null;
+            }
+            myUserRecordRef = fbDb.ref('users/' + uid);
+            myUserRecordRef.on('value', (snap) => {
+                const val = snap.val();
+                if (val && typeof val === 'object') {
+                    const wasAdmin = isAdminUser();
+                    applyUserPermissionsLocally(val);
+                    if (!wasAdmin && val.isAdmin) {
+                        showSyncToast("👑 Admin sizning ID raqamingizga ruxsat berdi! Maktab va sinflar qulfi ochildi.", "ok");
+                    }
+                }
+            });
+        }
+
+        function syncUserRecordToCloud(rec) {
+            if (!rec || !rec.id) return;
+            registeredUsersMap[rec.id] = rec;
+            saveRegisteredUsersMap();
+            if (fbDb) {
+                fbDb.ref('users/' + rec.id).set(rec).catch(() => {});
+            }
+        }
+
+        function isAdminUser() {
+            if (localStorage.getItem(ADMIN_MODE_KEY) === 'true') return true;
+            const uid = getMyUserId();
+            if (uid && registeredUsersMap[uid] && registeredUsersMap[uid].isAdmin) return true;
+            return false;
+        }
+
+        function toggleAdminLoginBox() {
+            const box = document.getElementById('adminLoginBox');
+            if (!box) return;
+            const willShow = box.style.display === 'none';
+            box.style.display = willShow ? 'block' : 'none';
+            if (willShow) {
+                document.getElementById('adminLoginPassInput').value = '';
+                document.getElementById('adminLoginError').style.display = 'none';
+                setTimeout(() => document.getElementById('adminLoginPassInput').focus(), 80);
+            }
+        }
+
+        function verifyAdminLogin() {
+            const val = (document.getElementById('adminLoginPassInput').value || '').trim();
+            if (val === (appMainSettings.adminPassword || 'sardor20112010')) {
+                localStorage.setItem(ADMIN_MODE_KEY, 'true');
+                let uid = getMyUserId();
+                if (!uid) {
+                    uid = '100001';
+                    localStorage.setItem(USER_ID_KEY, uid);
+                }
+                const fName = getSavedFullName() || 'Gaybullayev Sardor (Admin)';
+                localStorage.setItem(USER_FULLNAME_KEY, fName);
+                localStorage.setItem('bekobod_user_school_v1', 'ALL');
+                const rec = {
+                    id: uid,
+                    fullName: fName,
+                    school: 'ALL',
+                    allowedSchool: 'ALL',
+                    isAdmin: true,
+                    updatedAt: Date.now()
+                };
+                syncUserRecordToCloud(rec);
+                attachMyUserListener();
+                updateUserIdBadge();
+                document.getElementById('fullNameModal').classList.remove('active');
+                showSyncToast(`👑 Admin rejimi faollashtirildi! (ID: ${uid})`, "ok");
+                pushAllToGitHub();
+                goSchools();
+            } else {
+                document.getElementById('adminLoginError').style.display = 'block';
+            }
+        }
 
         function normalizeFullName(str) {
             return (str || '').trim().replace(/\s+/g, ' ').toLowerCase();
@@ -1886,6 +2224,7 @@
                 return norm === target || norm === reversed;
             };
             if (registeredFullNames.some(matches)) return true;
+            if (Object.values(registeredUsersMap).some(u => u && matches(u.fullName))) return true;
             for (const cid of CLASS_IDS) {
                 const msgs = (allClassesStore[cid] && Array.isArray(allClassesStore[cid].chatMessages)) ? allClassesStore[cid].chatMessages : [];
                 if (msgs.some(m => matches(m.sender))) return true;
@@ -1894,24 +2233,23 @@
         }
 
         function openFullNameModal(afterClassId = null) {
-            if (getSavedFullName()) return;
+            if (getSavedFullName() && localStorage.getItem('bekobod_user_school_v1')) return;
             if (afterClassId) pendingClassId = afterClassId;
             document.getElementById('userFirstNameInput').value = '';
             document.getElementById('userLastNameInput').value = '';
+            const selEl = document.getElementById('userSchoolSelect');
+            if (selEl) selEl.value = window._pendingSchoolNum ? String(window._pendingSchoolNum) : '';
             const errEl = document.getElementById('fullNameError');
-            errEl.innerText = '❌ Iltimos, ism va familiyangizni to‘liq kiriting!';
+            errEl.innerText = '❌ Iltimos, ism, familiya va maktabni tanlang!';
             errEl.style.display = 'none';
             document.getElementById('fullNameModal').classList.add('active');
             setTimeout(() => document.getElementById('userFirstNameInput').focus(), 100);
         }
 
         async function saveUserFullName() {
-            if (getSavedFullName()) {
-                document.getElementById('fullNameModal').classList.remove('active');
-                return;
-            }
             const first = (document.getElementById('userFirstNameInput').value || '').trim().replace(/\s+/g, ' ');
             const last = (document.getElementById('userLastNameInput').value || '').trim().replace(/\s+/g, ' ');
+            const schoolVal = document.getElementById('userSchoolSelect') ? document.getElementById('userSchoolSelect').value : '';
             const errEl = document.getElementById('fullNameError');
 
             if (!first || !last) {
@@ -1919,24 +2257,77 @@
                 errEl.style.display = 'block';
                 return;
             }
+            if (!schoolVal) {
+                errEl.innerText = '❌ Iltimos, qaysi maktabda o‘qishingizni tanlang!';
+                errEl.style.display = 'block';
+                return;
+            }
 
             await loadSharedDataFromGitHub();
 
             const fullName = `${first} ${last}`;
-            if (isFullNameAlreadyTaken(fullName)) {
+            if (!getSavedFullName() && isFullNameAlreadyTaken(fullName)) {
                 errEl.innerText = '❌ Bu ism va familiya avval kiritilgan! Boshqa qayta qabul qilinmaydi.';
                 errEl.style.display = 'block';
                 return;
             }
 
-            registeredFullNames.push(fullName);
-            localStorage.setItem(REGISTERED_NAMES_KEY, JSON.stringify(registeredFullNames));
+            let uid = getMyUserId();
+            if (!uid) {
+                if (fbDb) {
+                    try {
+                        const snap = await fbDb.ref('users').once('value');
+                        const val = snap.val();
+                        if (val && typeof val === 'object') {
+                            registeredUsersMap = { ...registeredUsersMap, ...val };
+                            saveRegisteredUsersMap();
+                        }
+                    } catch (e) {}
+                }
+                uid = generateUniqueUserId();
+                localStorage.setItem(USER_ID_KEY, uid);
+            }
+
+            if (!registeredFullNames.some(n => normalizeFullName(n) === normalizeFullName(fullName))) {
+                registeredFullNames.push(fullName);
+                localStorage.setItem(REGISTERED_NAMES_KEY, JSON.stringify(registeredFullNames));
+            }
             localStorage.setItem(USER_FULLNAME_KEY, fullName);
+            localStorage.setItem('bekobod_user_school_v1', schoolVal);
+
+            const mkIdVal = (document.getElementById('userMkIdInput') ? document.getElementById('userMkIdInput').value : '').trim();
+            const phoneVal = (document.getElementById('userPhoneInput') ? document.getElementById('userPhoneInput').value : '').trim();
+            if (mkIdVal) localStorage.setItem('bekobod_user_mk_id_v1', mkIdVal);
+            if (phoneVal) localStorage.setItem('bekobod_user_phone_v1', phoneVal);
+            localStorage.setItem('bekobod_mk_connected_v1', 'true');
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission().catch(() => {});
+            }
+
+            const rec = {
+                id: uid,
+                fullName,
+                school: String(schoolVal),
+                allowedSchool: String(schoolVal),
+                mkId: mkIdVal || `MK-${schoolVal}-${uid}`,
+                phone: phoneVal || '',
+                mkConnected: true,
+                isAdmin: false,
+                createdAt: Date.now()
+            };
+            syncUserRecordToCloud(rec);
+            attachMyUserListener();
+            updateUserIdBadge();
+
             document.getElementById('fullNameModal').classList.remove('active');
-            showSyncToast(`✅ Xush kelibsiz, ${fullName}!`, "ok");
+            showSyncToast(`✅ Xush kelibsiz, ${fullName}! Sizning ID: ${uid}`, "ok");
             pushAllToGitHub();
 
-            if (pendingClassId) {
+            const chosenSchool = Number(window._pendingSchoolNum || schoolVal);
+            window._pendingSchoolNum = null;
+            if (chosenSchool) {
+                selectSchool(chosenSchool);
+            } else if (pendingClassId) {
                 const targetId = pendingClassId;
                 pendingClassId = null;
                 showClassPasswordModal(targetId);
@@ -1956,6 +2347,10 @@
         function selectClass(classId) {
             if (!getSavedFullName()) {
                 openFullNameModal(classId);
+                return;
+            }
+            if (isAdminUser()) {
+                openClassWorkspace(classId);
                 return;
             }
             showClassPasswordModal(classId);
@@ -1982,6 +2377,47 @@
             }
         }
 
+        function hasOpenClosableModal() {
+            const modalIds = [
+                'classPassModal',
+                'teachersPassModal',
+                'editAuthModal'
+            ];
+            return modalIds.some(id => {
+                const el = document.getElementById(id);
+                return el && el.classList.contains('active');
+            });
+        }
+
+        function isAnyEditModeActive() {
+            return Boolean(isAboutEditing || isScheduleEditing || isStudentsEditing || isNewsEditing || isTeachersEditing || isTeacherNewsEditing);
+        }
+
+        function updateFloatingBackVisibility() {
+            const btn = document.getElementById('floatingLeftBackBtn');
+            const topBar = document.querySelector('.header-top-bar');
+            if (!btn) return;
+            const modalOpen = hasOpenClosableModal();
+            const editingNow = isAnyEditModeActive();
+
+            // Show floating back button ONLY when a modal or edit panel is open (so it never duplicates the 1 inline back button on each view/section)
+            if (modalOpen || editingNow) {
+                btn.style.display = 'inline-flex';
+                if (topBar) topBar.style.paddingLeft = '132px';
+            } else {
+                btn.style.display = 'none';
+                if (topBar) topBar.style.paddingLeft = '0px';
+            }
+        }
+
+        // Automatically keep the floating back button synced whenever any modal or edit panel opens/closes
+        const _uiStateObserver = new MutationObserver(() => {
+            updateFloatingBackVisibility();
+        });
+        document.querySelectorAll('.modal-overlay, .manual-edit-panel, .add-box').forEach(el => {
+            _uiStateObserver.observe(el, { attributes: true, attributeFilter: ['class'] });
+        });
+
         function openClassWorkspace(classId) {
             if (!CLASS_IDS.includes(classId)) return;
             currentClassId = classId;
@@ -2006,6 +2442,7 @@
             document.getElementById('homeView').style.display = 'none';
             document.getElementById('teachersView').classList.remove('active');
             document.getElementById('classView').classList.add('active');
+            updateFloatingBackVisibility();
 
             renderAboutView();
             renderChatMessages();
@@ -2019,14 +2456,221 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        let currentSchoolNum = Number(localStorage.getItem('bekobod_selected_school_v1')) || null;
+
+        function renderSchoolsGrid() {
+            const grid = document.getElementById('schoolsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            const maxSchools = (appMainSettings && appMainSettings.totalSchools) || 19;
+            for (let num = 1; num <= maxSchools; num++) {
+                const tile = document.createElement('div');
+                tile.className = 'class-tile';
+                tile.style.minHeight = '72px';
+                tile.style.padding = '12px 8px';
+                const lockedSchool = localStorage.getItem('bekobod_user_school_v1');
+                const isOtherLocked = !isAdminUser() && lockedSchool && lockedSchool !== 'ALL' && Number(lockedSchool) !== num;
+                tile.style.opacity = isOtherLocked ? '0.45' : '1';
+                tile.onclick = () => selectSchool(num);
+                tile.innerHTML = `
+                    <span class="c-name" style="font-size:1.15rem;">${num}-maktab</span>
+                    <span class="c-sub">${isOtherLocked ? '🔒 Ruxsat yo‘q' : '🏫 Kirish'}</span>
+                `;
+                grid.appendChild(tile);
+            }
+        }
+
+        function updateSelectedSchoolHero(schoolNum) {
+            const bigEl = document.getElementById('selectedSchoolBigTitle');
+            const subEl = document.getElementById('selectedSchoolSubTitle');
+            if (bigEl) bigEl.innerText = `🏫 ${schoolNum}-MAKTAB`;
+            if (subEl) subEl.innerText = `Toshkent viloyati, Bekobod shahar ${schoolNum}-sonli umumta’lim maktabi`;
+        }
+
+        function selectSchool(schoolNum) {
+            if (!getSavedFullName()) {
+                window._pendingSchoolNum = schoolNum;
+                openFullNameModal(null);
+                return;
+            }
+            const lockedSchool = localStorage.getItem('bekobod_user_school_v1');
+            if (!isAdminUser() && lockedSchool && lockedSchool !== 'ALL' && Number(lockedSchool) !== Number(schoolNum)) {
+                showSyncToast(`⛔ Kechirasiz siz ${lockedSchool} maktabda oqisiz kirish ucun admin bilan boqlaning`, "err");
+                return;
+            }
+            currentSchoolNum = schoolNum;
+            localStorage.setItem('bekobod_selected_school_v1', String(schoolNum));
+            updateTopLeftSettingsButton();
+            updateSelectedSchoolHero(schoolNum);
+            document.getElementById('mainHeaderTitle').innerText = `Bekobod shahar ${schoolNum}-maktab (9, 10, 11-SINF)`;
+            document.getElementById('schoolView').style.display = 'none';
+            document.getElementById('classView').classList.remove('active');
+            document.getElementById('teachersView').classList.remove('active');
+            document.getElementById('homeView').style.display = 'block';
+            updateFloatingBackVisibility();
+            updateClassTilesLockUI();
+            renderSmsAlertLogBox();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelActiveEditModeWithoutSaving() {
+            if (isAboutEditing) {
+                isAboutEditing = false;
+                document.getElementById('aboutEditPanel').classList.remove('active');
+                const btn = document.getElementById('editAboutBtn');
+                btn.innerHTML = '🔒 Ma’lumotlarni tahrirlash';
+                btn.classList.remove('save-btn');
+                renderAboutView();
+                return true;
+            }
+            if (isScheduleEditing) {
+                isScheduleEditing = false;
+                const btn = document.getElementById('editScheduleBtn');
+                btn.innerHTML = '🔒 Jadvalni tahrirlash';
+                btn.classList.remove('save-btn');
+                renderSchedule();
+                return true;
+            }
+            if (isStudentsEditing) {
+                isStudentsEditing = false;
+                document.getElementById('addStudentBox').classList.remove('active');
+                const btn = document.getElementById('editStudentsBtn');
+                btn.innerHTML = '🔒 Ismlarni tahrirlash';
+                btn.classList.remove('save-btn');
+                renderStudents();
+                return true;
+            }
+            if (isNewsEditing) {
+                isNewsEditing = false;
+                document.getElementById('addNewsBox').classList.remove('active');
+                const btn = document.getElementById('editNewsBtn');
+                btn.innerHTML = '🔒 E’lonlarni tahrirlash';
+                btn.classList.remove('save-btn');
+                renderNews();
+                return true;
+            }
+            if (isTeachersEditing) {
+                isTeachersEditing = false;
+                document.getElementById('addTeacherBox').classList.remove('active');
+                const btn = document.getElementById('editTeachersBtn');
+                btn.innerHTML = '🔒 Tahrirlash';
+                btn.classList.remove('save-btn');
+                renderTeachers();
+                return true;
+            }
+            if (isTeacherNewsEditing) {
+                isTeacherNewsEditing = false;
+                document.getElementById('addTeacherNewsBox').classList.remove('active');
+                const btn = document.getElementById('editTeacherNewsBtn');
+                btn.innerHTML = '✏️ E’lon berish';
+                btn.classList.remove('save-btn');
+                renderTeacherNews();
+                return true;
+            }
+            return false;
+        }
+
+        function goBackUniversal() {
+            // 0. Agar biror modal (Sozlamalar, parol oynasi) ochiq bo'lsa, avval uni yopadi
+            if (document.getElementById('mainSettingsModal').classList.contains('active')) {
+                closeMainSettingsModal();
+                return;
+            }
+            if (document.getElementById('classSettingsModal').classList.contains('active')) {
+                closeClassSettingsModal();
+                return;
+            }
+            if (document.getElementById('settingsAuthModal').classList.contains('active')) {
+                closeSettingsAuthModal();
+                return;
+            }
+            if (document.getElementById('editAuthModal').classList.contains('active')) {
+                closeEditAuthModal();
+                return;
+            }
+            if (document.getElementById('classPassModal').classList.contains('active')) {
+                closeClassPassModal();
+                return;
+            }
+            if (document.getElementById('teachersPassModal').classList.contains('active')) {
+                closeTeachersPassModal();
+                return;
+            }
+
+            // 0.5. Agar biror bo'limda tahrirlash rejimi yoqilgan bo'lsa, tahrirlashdan chiqadi
+            if (cancelActiveEditModeWithoutSaving()) {
+                updateFloatingBackVisibility();
+                return;
+            }
+
+            // 1. Ustozlar oynasi ichida bo'lsa
+            if (document.getElementById('teachersView').classList.contains('active')) {
+                const tNews = document.getElementById('t-news-sec');
+                const tChat = document.getElementById('t-chat-sec');
+                if ((tNews && tNews.classList.contains('active')) || (tChat && tChat.classList.contains('active'))) {
+                    showTeacherTab('t-list-sec', document.getElementById('t-nav-list'));
+                    return;
+                }
+                goHome();
+                return;
+            }
+            // 2. Sinf oynasi ichida bo'lsa: avval ichki bo'limdan 'Sinf haqida'ga, keyin sinflar ro'yxatiga qaytadi
+            if (document.getElementById('classView').classList.contains('active')) {
+                const aboutSec = document.getElementById('about');
+                if (aboutSec && !aboutSec.classList.contains('active')) {
+                    showTab('about', document.getElementById('nav-about'));
+                    return;
+                }
+                goHome();
+                return;
+            }
+            // 3. Maktab sinflari menyusida bo'lsa -> maktablar ro'yxatiga qaytadi
+            if (document.getElementById('homeView').style.display !== 'none') {
+                goSchools();
+                return;
+            }
+            // 4. Maktablar ro'yxatida bo'lsa
+            const lockedSchool = localStorage.getItem('bekobod_user_school_v1');
+            if (lockedSchool && lockedSchool !== 'ALL') {
+                selectSchool(Number(lockedSchool));
+            } else {
+                showSyncToast("🏠 Siz asosiy maktablar ro‘yxatidasiz", "ok");
+            }
+        }
+
+        function goSchools() {
+            if (activeClassChatRef) { activeClassChatRef.off(); activeClassChatRef = null; }
+            currentClassId = null;
+            currentSchoolNum = null;
+            teachersUnlocked = false;
+            localStorage.removeItem('bekobod_selected_school_v1');
+            updateTopLeftSettingsButton();
+            document.getElementById('mainHeaderTitle').innerText = 'Toshkent viloyati, Bekobod shahar 1-19 maktablar';
+            document.getElementById('classView').classList.remove('active');
+            document.getElementById('teachersView').classList.remove('active');
+            document.getElementById('homeView').style.display = 'none';
+            document.getElementById('schoolView').style.display = 'block';
+            updateFloatingBackVisibility();
+            renderSchoolsGrid();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function goHome() {
             if (activeClassChatRef) { activeClassChatRef.off(); activeClassChatRef = null; }
             currentClassId = null;
             teachersUnlocked = false;
-            document.getElementById('mainHeaderTitle').innerText = 'Bekobod shahar 5-maktab (9, 10, 11-SINF)';
+            if (!currentSchoolNum) {
+                goSchools();
+                return;
+            }
+            document.getElementById('mainHeaderTitle').innerText = `Bekobod shahar ${currentSchoolNum}-maktab (9, 10, 11-SINF)`;
+            updateSelectedSchoolHero(currentSchoolNum);
+            document.getElementById('schoolView').style.display = 'none';
             document.getElementById('classView').classList.remove('active');
             document.getElementById('teachersView').classList.remove('active');
             document.getElementById('homeView').style.display = 'block';
+            updateFloatingBackVisibility();
+            updateClassTilesLockUI();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -2035,14 +2679,64 @@
             document.querySelectorAll('#classView nav button').forEach(b => b.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
             if (btn) btn.classList.add('active');
+            const mainBackBtn = document.getElementById('classMainBackBtn');
+            const mainBackBar = document.getElementById('classMainBackBar');
+            if (mainBackBtn && mainBackBar) {
+                if (tabId === 'about') {
+                    mainBackBtn.style.display = 'inline-flex';
+                    mainBackBar.style.justifyContent = 'space-between';
+                } else {
+                    mainBackBtn.style.display = 'none';
+                    mainBackBar.style.justifyContent = 'flex-end';
+                }
+            }
+            updateFloatingBackVisibility();
         }
 
         // ==========================================
-        // 3. ENG TEPADAGI SOZLAMALAR (PAROLNI ALMASHTIRISH)
+        // 3. BOSH SOZLAMALAR (1-SAHIFA) VA SINFLAR SOZLAMALARI (MAKTAB ICHIDA)
         // ==========================================
-        const SETTINGS_PASS = "sardor20112010";
+        let appMainSettings = JSON.parse(localStorage.getItem('bekobod_main_settings_v1') || 'null') || {
+            totalSchools: 19,
+            coinCode: 'COIN2026',
+            adminPassword: 'sardor20112010',
+            admins: ['Gaybullayev Sardor']
+        };
 
-        function openSettingsModal() {
+        function saveAppMainSettings() {
+            localStorage.setItem('bekobod_main_settings_v1', JSON.stringify(appMainSettings));
+        }
+
+        function updateTopLeftSettingsButton() {
+            const btn = document.getElementById('topSettingsBtn');
+            if (!btn) return;
+            if (currentSchoolNum) {
+                btn.innerHTML = '⚙️ Sinflar sozlamalari';
+            } else {
+                btn.innerHTML = '⚙️ Bosh sozlamalar';
+            }
+        }
+
+        let pendingSettingsTarget = 'main'; // 'main' | 'class'
+
+        function handleTopSettingsClick() {
+            if (currentSchoolNum) {
+                openClassSettingsModal();
+            } else {
+                openMainSettingsModal();
+            }
+        }
+
+        function openMainSettingsModal() {
+            pendingSettingsTarget = 'main';
+            document.getElementById('settingsAuthInput').value = '';
+            document.getElementById('settingsAuthError').style.display = 'none';
+            document.getElementById('settingsAuthModal').classList.add('active');
+            setTimeout(() => document.getElementById('settingsAuthInput').focus(), 100);
+        }
+
+        function openClassSettingsModal() {
+            pendingSettingsTarget = 'class';
             document.getElementById('settingsAuthInput').value = '';
             document.getElementById('settingsAuthError').style.display = 'none';
             document.getElementById('settingsAuthModal').classList.add('active');
@@ -2055,21 +2749,213 @@
 
         function verifySettingsAuth() {
             const entered = (document.getElementById('settingsAuthInput').value || '').trim();
-            if (entered === SETTINGS_PASS) {
+            if (entered === appMainSettings.adminPassword) {
                 closeSettingsAuthModal();
-                showSettingsPanelModal();
+                if (pendingSettingsTarget === 'class') {
+                    showClassSettingsPanelModal();
+                } else {
+                    showMainSettingsPanelModal();
+                }
             } else {
                 document.getElementById('settingsAuthError').style.display = 'block';
             }
         }
 
-        function showSettingsPanelModal() {
+        function showMainSettingsPanelModal() {
             const cfg = getAutoRepoConfig();
-            document.getElementById('dbOwner').value = cfg.owner;
-            document.getElementById('dbRepo').value = cfg.repo;
-            document.getElementById('dbBranch').value = cfg.branch;
-            document.getElementById('dbToken').value = cfg.token;
+            document.getElementById('totalSchoolsInput').value = appMainSettings.totalSchools || 19;
+            document.getElementById('dbOwner').value = cfg.owner || '';
+            document.getElementById('dbRepo').value = cfg.repo || '';
+            document.getElementById('dbBranch').value = cfg.branch || 'main';
+            document.getElementById('dbToken').value = cfg.token || '';
+            document.getElementById('coinCodeStatus').innerText = cfg.token
+                ? `✅ GitHub Koin ulangan (${cfg.owner}/${cfg.repo})`
+                : '⚠️ GitHub Koin (Token) hali kiritilmagan';
+            document.getElementById('adminMasterPassInput').value = appMainSettings.adminPassword || 'sardor20112010';
+            document.getElementById('newAdminIdInput').value = '';
+            document.getElementById('foundUserPreview').style.display = 'none';
+            if (fbDb) {
+                fbDb.ref('users').once('value').then((snap) => {
+                    const val = snap.val();
+                    if (val && typeof val === 'object') {
+                        registeredUsersMap = { ...registeredUsersMap, ...val };
+                        saveRegisteredUsersMap();
+                        renderAdminsListBox();
+                    }
+                }).catch(() => {});
+            }
+            renderAdminsListBox();
+            const mkInp = document.getElementById('settingsMyMkInput');
+            const phInp = document.getElementById('settingsMyPhoneInput');
+            const whInp = document.getElementById('smsWebhookUrlInput');
+            if (mkInp) mkInp.value = localStorage.getItem('bekobod_user_mk_id_v1') || '';
+            if (phInp) phInp.value = localStorage.getItem('bekobod_user_phone_v1') || '';
+            if (whInp) whInp.value = getSmsWebhookUrl();
+            renderSmsAlertLogBox();
+            document.getElementById('mainSettingsModal').classList.add('active');
+        }
 
+        function closeMainSettingsModal() {
+            document.getElementById('mainSettingsModal').classList.remove('active');
+        }
+
+        function saveSchoolsCountSetting() {
+            const val = parseInt(document.getElementById('totalSchoolsInput').value, 10);
+            if (!val || val < 1 || val > 50) {
+                showSyncToast("❌ Maktablar soni 1 dan 50 gacha bo‘lsin!", "err");
+                return;
+            }
+            appMainSettings.totalSchools = val;
+            saveAppMainSettings();
+            renderSchoolsGrid();
+            showSyncToast(`✅ Maktablar soni ${val} ta qilib saqlandi!`, "ok");
+        }
+
+        function unlockCurrentUserSchool() {
+            localStorage.setItem('bekobod_user_school_v1', 'ALL');
+            renderSchoolsGrid();
+            showSyncToast("🔓 Maktab qulfi ochildi!", "ok");
+        }
+
+        function saveCoinCodeSetting() {
+            const code = (document.getElementById('coinCodeInput').value || '').trim();
+            if (!code) {
+                showSyncToast("❌ Koin kodini kiriting!", "err");
+                return;
+            }
+            appMainSettings.coinCode = code;
+            saveAppMainSettings();
+            document.getElementById('coinCodeStatus').innerText = `Faol koin kodi: ${code}`;
+            showSyncToast(`🪙 Koin kodi saqlandi: ${code}`, "ok");
+        }
+
+        function saveAdminPasswordSetting() {
+            const np = (document.getElementById('adminMasterPassInput').value || '').trim();
+            if (!np || np.length < 4) {
+                showSyncToast("❌ Admin paroli kamida 4 ta belgidan iborat bo‘lsin!", "err");
+                return;
+            }
+            appMainSettings.adminPassword = np;
+            saveAppMainSettings();
+            showSyncToast("👑 Admin paroli yangilandi!", "ok");
+        }
+
+        async function fetchUserByIdFromCloud(uid) {
+            if (!uid) return null;
+            if (registeredUsersMap[uid]) return registeredUsersMap[uid];
+            if (fbDb) {
+                try {
+                    const snap = await fbDb.ref('users/' + uid).once('value');
+                    const val = snap.val();
+                    if (val && typeof val === 'object') {
+                        registeredUsersMap[uid] = val;
+                        saveRegisteredUsersMap();
+                        return val;
+                    }
+                } catch (e) {}
+            }
+            await loadSharedDataFromGitHub();
+            return registeredUsersMap[uid] || null;
+        }
+
+        async function previewUserById() {
+            const uid = (document.getElementById('newAdminIdInput').value || '').trim();
+            const previewEl = document.getElementById('foundUserPreview');
+            if (!previewEl) return;
+            if (!uid) {
+                previewEl.style.display = 'none';
+                return;
+            }
+            previewEl.style.display = 'block';
+            previewEl.innerHTML = '⏳ Qidirilmoqda...';
+            const userRec = await fetchUserByIdFromCloud(uid);
+            if (!userRec) {
+                previewEl.innerHTML = `<span style="color:#f87171;">❌ <b>${escapeHtml(uid)}</b> ID li foydalanuvchi topilmadi!</span>`;
+                return;
+            }
+            const schoolTxt = userRec.school === 'ALL' ? 'Barcha maktablar' : `${userRec.school}-maktab`;
+            previewEl.innerHTML = `
+                <div>👤 <b>${escapeHtml(userRec.fullName)}</b></div>
+                <div style="color:#93c5fd; font-size:0.78rem;">🆔 ID: ${escapeHtml(userRec.id)} • 🏫 Maktabi: ${escapeHtml(schoolTxt)}</div>
+            `;
+        }
+
+        async function grantAdminByUserId() {
+            const uid = (document.getElementById('newAdminIdInput').value || '').trim();
+            const grantChoice = document.getElementById('adminGrantSchoolSelect').value;
+            if (!uid) {
+                showSyncToast("❌ Foydalanuvchi ID raqamini kiriting!", "err");
+                return;
+            }
+            const userRec = await fetchUserByIdFromCloud(uid);
+            if (!userRec) {
+                showSyncToast(`❌ ${uid} ID li foydalanuvchi topilmadi!`, "err");
+                return;
+            }
+            const targetSchool = (grantChoice === 'OWN') ? String(userRec.school || '5') : grantChoice;
+            const updatedRec = {
+                ...userRec,
+                isAdmin: true,
+                allowedSchool: targetSchool,
+                grantedAt: Date.now()
+            };
+            syncUserRecordToCloud(updatedRec);
+            if (uid === getMyUserId()) {
+                applyUserPermissionsLocally(updatedRec);
+            }
+            document.getElementById('newAdminIdInput').value = '';
+            document.getElementById('foundUserPreview').style.display = 'none';
+            renderAdminsListBox();
+            await pushAllToGitHub();
+            const scopeLabel = targetSchool === 'ALL' ? 'barcha maktablar (1–19)' : `${targetSchool}-maktab`;
+            showSyncToast(`🔓 ${updatedRec.fullName} (ID: ${uid}) uchun ${scopeLabel} va barcha sinflar qulfi ochildi!`, "ok");
+        }
+
+        function revokeAdminByUserId(uid) {
+            const rec = registeredUsersMap[uid];
+            if (!rec) return;
+            const updatedRec = {
+                ...rec,
+                isAdmin: false,
+                allowedSchool: String(rec.school || '5')
+            };
+            syncUserRecordToCloud(updatedRec);
+            if (uid === getMyUserId()) {
+                applyUserPermissionsLocally(updatedRec);
+            }
+            renderAdminsListBox();
+            pushAllToGitHub();
+            showSyncToast(`🔒 ${rec.fullName} (ID: ${uid}) dan admin ruxsati olib tashlandi.`, "ok");
+        }
+
+        function renderAdminsListBox() {
+            const box = document.getElementById('adminsListBox');
+            if (!box) return;
+            box.innerHTML = '';
+            const adminUsers = Object.values(registeredUsersMap).filter(u => u && u.isAdmin);
+            if (adminUsers.length === 0) {
+                box.innerHTML = '<div style="color:#94a3b8; font-size:0.8rem;">Hozircha qo‘shimcha adminlar yo‘q.</div>';
+                return;
+            }
+            adminUsers.forEach((u) => {
+                const scope = (u.allowedSchool === 'ALL') ? 'Barcha maktablar + sinflar' : `${u.allowedSchool}-maktab + sinflar`;
+                const row = document.createElement('div');
+                row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px; background:rgba(15,23,42,0.85); padding:7px 10px; border-radius:8px; border:1px solid rgba(148,163,184,0.2); color:#f1f5f9;';
+                row.innerHTML = `
+                    <div>
+                        <div>👑 <b>${escapeHtml(u.fullName)}</b> <span style="color:#fde047;">(ID: ${escapeHtml(u.id)})</span></div>
+                        <div style="font-size:0.74rem; color:#93c5fd;">🔓 ${escapeHtml(scope)}</div>
+                    </div>
+                    ${u.id !== '100001' ? `<button type="button" class="del-btn" style="width:26px;height:26px;min-width:26px;" onclick="revokeAdminByUserId('${escapeHtml(u.id)}')" title="Ruxsatni bekor qilish">×</button>` : '<span style="font-size:0.72rem;color:#fde047;">Asosiy</span>'}
+                `;
+                box.appendChild(row);
+            });
+        }
+
+        function showClassSettingsPanelModal() {
+            const sNum = currentSchoolNum || 5;
+            document.getElementById('classSettingsModalTitle').innerText = `⚙️ ${sNum}-maktab — Sinflar sozlamalari`;
+            document.getElementById('classSettingsModalSub').innerText = `Faqat ${sNum}-maktab sinflari parolini boshqarish`;
             if (currentClassId) {
                 document.getElementById('settingsClassSelect').value = currentClassId;
             }
@@ -2077,17 +2963,17 @@
             document.getElementById('settingsNewClassPass').value = '';
             const msgEl = document.getElementById('settingsPassMsg');
             msgEl.style.display = 'none';
-            document.getElementById('settingsModal').classList.add('active');
+            document.getElementById('classSettingsModal').classList.add('active');
         }
 
-        function closeSettingsModal() {
-            document.getElementById('settingsModal').classList.remove('active');
+        function closeClassSettingsModal() {
+            document.getElementById('classSettingsModal').classList.remove('active');
         }
 
         function showSettingsMsg(text, isOk) {
             const msgEl = document.getElementById('settingsPassMsg');
             msgEl.innerText = text;
-            msgEl.style.color = isOk ? '#15803d' : '#dc2626';
+            msgEl.style.color = isOk ? '#4ade80' : '#f87171';
             msgEl.style.display = 'block';
         }
 
@@ -2129,11 +3015,13 @@
         // ==========================================
         function renderAboutView() {
             const data = getCurrentClassData().aboutData;
+            const sNum = currentSchoolNum || 5;
             const cleanName = (data.className || CLASS_DISPLAY_NAMES[currentClassId]).trim();
-            document.getElementById('mainHeaderTitle').innerText = `5-maktab ${cleanName}`;
-            document.getElementById('activeClassBadge').innerText = `🎓 5-maktab • ${cleanName.toUpperCase()}`;
-            document.getElementById('aboutDescription').innerText = data.description;
-            document.getElementById('statSchoolTitle').innerText = data.schoolTitle;
+            const schoolLabel = (data.schoolTitle && data.schoolTitle !== '5-maktab') ? data.schoolTitle : `${sNum}-maktab`;
+            document.getElementById('mainHeaderTitle').innerText = `${schoolLabel} ${cleanName}`;
+            document.getElementById('activeClassBadge').innerText = `🎓 ${schoolLabel} • ${cleanName.toUpperCase()}`;
+            document.getElementById('aboutDescription').innerText = data.description.replace(/5-sonli/g, `${sNum}-sonli`);
+            document.getElementById('statSchoolTitle').innerText = schoolLabel;
             document.getElementById('statSchoolSub').innerText = data.schoolSub;
             document.getElementById('aboutClassName').innerText = cleanName;
             document.getElementById('statClassYear').innerText = data.classYear;
@@ -2147,6 +3035,17 @@
         const MASTER_EDIT_PASS = "20112010";
 
         function requestEditAuth(action, extraIdx = null) {
+            if (isAdminUser()) {
+                if (action === 'about') enableAboutEdit();
+                else if (action === 'media') document.getElementById('mediaInput').click();
+                else if (action === 'del_media') executeDeleteMediaItem(extraIdx);
+                else if (action === 'schedule') enableScheduleEdit();
+                else if (action === 'students') enableStudentsEdit();
+                else if (action === 'news') enableNewsEdit();
+                else if (action === 'teachers') enableTeachersEdit();
+                else if (action === 'teacher_news') enableTeacherNewsEdit();
+                return;
+            }
             pendingEditAction = action;
             pendingMediaDeleteIdx = extraIdx;
             if (action === 'teachers' || action === 'teacher_news') {
@@ -2304,7 +3203,7 @@
             saveAllClassesStore();
             renderChatMessages();
             if (fbDb && fbKey) {
-                fbDb.ref('chats/classes/' + currentClassId + '/' + fbKey).remove().catch(() => {});
+                fbDb.ref('chats/school_' + (currentSchoolNum || 5) + '/classes/' + currentClassId + '/' + fbKey).remove().catch(() => {});
             } else {
                 pushAllToGitHub();
             }
@@ -2324,7 +3223,7 @@
             localStorage.setItem('maktab5_teacher_chat_v1', JSON.stringify(teacherChatMessages));
             renderTeacherChatMessages();
             if (fbDb && fbKey) {
-                fbDb.ref('chats/teachers/' + fbKey).remove().catch(() => {});
+                fbDb.ref('chats/school_' + (currentSchoolNum || 5) + '/teachers/' + fbKey).remove().catch(() => {});
             } else {
                 pushAllToGitHub();
             }
@@ -2354,7 +3253,8 @@ function sendChatMessage() {
             };
 
             if (fbDb) {
-                const newRef = fbDb.ref('chats/classes/' + currentClassId).push();
+                const sPrefix = 'school_' + (currentSchoolNum || 5);
+                const newRef = fbDb.ref('chats/' + sPrefix + '/classes/' + currentClassId).push();
                 msgObj.fbKey = newRef.key;
                 newRef.set(msgObj).catch(() => {
                     showSyncToast("⚠️ Internet aloqasini tekshiring", "err");
@@ -2868,6 +3768,11 @@ function renderNews() {
                 openFullNameModal(null);
                 return;
             }
+            if (isAdminUser()) {
+                teachersUnlocked = true;
+                enterTeachersSectionView();
+                return;
+            }
             if (!teachersUnlocked) {
                 document.getElementById('teachersPassInput').value = '';
                 document.getElementById('teachersPassError').style.display = 'none';
@@ -2906,6 +3811,7 @@ function renderNews() {
             document.getElementById('homeView').style.display = 'none';
             document.getElementById('classView').classList.remove('active');
             document.getElementById('teachersView').classList.add('active');
+            updateFloatingBackVisibility();
             showTeacherTab('t-list-sec', document.getElementById('t-nav-list'));
             renderTeachers();
             renderTeacherNews();
@@ -3026,6 +3932,9 @@ function renderNews() {
                 showSyncToast(`✅ Ustozlar e’loniga ${hours} soatga qo‘shildi!`, "ok");
             }
 
+            const activeSchoolForAlert = currentSchoolNum || Number(localStorage.getItem('bekobod_user_school_v1')) || 5;
+            dispatchTeacherAnnouncementAlerts(activeSchoolForAlert, target, title, text, date);
+
             dIn.value = '';
             tIn.value = '';
             xIn.value = '';
@@ -3085,7 +3994,8 @@ function renderNews() {
                 ts: Date.now()
             };
             if (fbDb) {
-                const newRef = fbDb.ref('chats/teachers').push();
+                const sPrefixT = 'school_' + (currentSchoolNum || 5);
+                const newRef = fbDb.ref('chats/' + sPrefixT + '/teachers').push();
                 msgObj.fbKey = newRef.key;
                 newRef.set(msgObj).catch(() => {
                     showSyncToast("⚠️ Internet aloqasini tekshiring", "err");
@@ -3225,12 +4135,13 @@ function renderNews() {
                 token: document.getElementById('dbToken').value.trim()
             };
             if (!cfg.owner || !cfg.repo || !cfg.token) {
-                showSyncToast("❌ Barcha GitHub maydonlarini to‘ldiring!", "err");
+                showSyncToast("❌ Barcha GitHub Koin maydonlarini to‘ldiring!", "err");
                 return;
             }
             localStorage.setItem('9e_github_cfg', JSON.stringify(cfg));
-            closeSettingsModal();
-            showSyncToast("✅ Baza sozlamasi saqlandi!", "ok");
+            const st = document.getElementById('coinCodeStatus');
+            if (st) st.innerText = `✅ GitHub Koin ulangan (${cfg.owner}/${cfg.repo})`;
+            showSyncToast("✅ GitHub Koin va baza saqlandi!", "ok");
             pushAllToGitHub();
         }
 
@@ -3266,6 +4177,7 @@ function renderNews() {
                     teacherNewsData,
                     teacherChatMessages,
                     registeredFullNames,
+                    registeredUsersMap,
                     updatedAt: new Date().toISOString()
                 };
                 const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/data.json`;
@@ -3316,6 +4228,212 @@ function renderNews() {
             }).catch(() => {});
 
             return _githubPushChain;
+        }
+
+        
+        // ==========================================
+        // 10B. SAYTDA ONLAYN BO'LMAGANDA TELEFONGA SMS YUBORISH
+        // ==========================================
+        let smsAlertLog = JSON.parse(localStorage.getItem('bekobod_sms_alert_log_v1') || '[]');
+        const SMS_WEBHOOK_STORAGE_KEY = 'bekobod_sms_webhook_url_v1';
+
+        function getSmsWebhookUrl() {
+            return (localStorage.getItem(SMS_WEBHOOK_STORAGE_KEY) || '').trim();
+        }
+
+        function saveSmsWebhookSetting() {
+            const inp = document.getElementById('smsWebhookUrlInput');
+            const url = inp ? inp.value.trim() : '';
+            localStorage.setItem(SMS_WEBHOOK_STORAGE_KEY, url);
+            showSyncToast(url ? "✅ SMS Gateway URL saqlandi!" : "ℹ️ SMS Gateway URL tozalandi.", "ok");
+        }
+
+        function saveSmsAlertLog() {
+            try {
+                localStorage.setItem('bekobod_sms_alert_log_v1', JSON.stringify(smsAlertLog.slice(-100)));
+            } catch (e) {}
+        }
+
+        function isUserOnlineOnSite(userRec) {
+            const myUid = getMyUserId();
+            const isMe = userRec && myUid && String(userRec.id) === String(myUid);
+            if (isMe) {
+                return !document.hidden && document.visibilityState === 'visible';
+            }
+            if (userRec && typeof userRec.lastSeen === 'number') {
+                return (Date.now() - Number(userRec.lastSeen)) < 25000;
+            }
+            return false;
+        }
+
+        function updateMyOnlinePresence() {
+            const uid = getMyUserId();
+            if (!uid) return;
+            const isOnlineNow = !document.hidden && document.visibilityState === 'visible';
+            const existing = registeredUsersMap[uid] || {
+                id: uid,
+                fullName: getSavedFullName() || 'Foydalanuvchi',
+                school: String(localStorage.getItem('bekobod_user_school_v1') || currentSchoolNum || '5')
+            };
+            const updated = {
+                ...existing,
+                phone: existing.phone || localStorage.getItem('bekobod_user_phone_v1') || '',
+                mkId: existing.mkId || localStorage.getItem('bekobod_user_mk_id_v1') || `MK-${existing.school || '5'}-${uid}`,
+                mkConnected: true,
+                onlineOnSite: isOnlineNow,
+                lastSeen: Date.now()
+            };
+            registeredUsersMap[uid] = updated;
+            saveRegisteredUsersMap();
+            if (fbDb) {
+                fbDb.ref('users/' + uid + '/onlineOnSite').set(isOnlineNow).catch(() => {});
+                fbDb.ref('users/' + uid + '/lastSeen').set(updated.lastSeen).catch(() => {});
+            }
+        }
+
+        document.addEventListener('visibilitychange', updateMyOnlinePresence);
+        window.addEventListener('focus', updateMyOnlinePresence);
+        window.addEventListener('blur', updateMyOnlinePresence);
+        setInterval(updateMyOnlinePresence, 15000);
+
+        function saveMyMkAndPhoneFromSettings() {
+            const mkVal = (document.getElementById('settingsMyMkInput') ? document.getElementById('settingsMyMkInput').value : '').trim();
+            const phoneVal = (document.getElementById('settingsMyPhoneInput') ? document.getElementById('settingsMyPhoneInput').value : '').trim();
+            const schoolVal = String(currentSchoolNum || localStorage.getItem('bekobod_user_school_v1') || '5');
+            const uid = getMyUserId();
+            localStorage.setItem('bekobod_mk_connected_v1', 'true');
+            if (mkVal) localStorage.setItem('bekobod_user_mk_id_v1', mkVal);
+            if (phoneVal) localStorage.setItem('bekobod_user_phone_v1', phoneVal);
+            if (uid && registeredUsersMap[uid]) {
+                const updated = {
+                    ...registeredUsersMap[uid],
+                    mkId: mkVal || registeredUsersMap[uid].mkId || `MK-${schoolVal}-${uid}`,
+                    phone: phoneVal || registeredUsersMap[uid].phone || '',
+                    mkConnected: true,
+                    lastSeen: Date.now()
+                };
+                syncUserRecordToCloud(updated);
+                pushAllToGitHub();
+            }
+            renderSmsAlertLogBox();
+            showSyncToast("✅ MK va telefon raqami saqlandi (saytda onlayn bo‘lmaganda SMS telefoniga boradi)!", "ok");
+        }
+
+        function renderSmsAlertLogBox() {
+            const box = document.getElementById('smsAlertLogBox');
+            if (!box) return;
+            box.innerHTML = '';
+            const mySchool = String(currentSchoolNum || localStorage.getItem('bekobod_user_school_v1') || '');
+            const filtered = smsAlertLog.filter(entry => !mySchool || String(entry.school || '') === mySchool);
+            if (!filtered.length) {
+                box.innerHTML = '<div style="color:#94a3b8;">Hozircha telefonga SMS yuborilmagan.</div>';
+                return;
+            }
+            filtered.slice().reverse().slice(0, 25).forEach(entry => {
+                const div = document.createElement('div');
+                div.style.cssText = 'background:rgba(15,23,42,0.88);border:1px solid rgba(74,222,128,0.35);border-radius:8px;padding:7px 9px;color:#f1f5f9;';
+                div.innerHTML = `
+                    <div style="font-weight:700;color:#4ade80;">📱 ${escapeHtml(entry.phone || 'Raqam kiritilmagan')} (${escapeHtml(entry.status || 'Telefon SMS')})</div>
+                    <div style="font-size:0.75rem;color:#93c5fd;">👤 ${escapeHtml(entry.userName || '')} • MK: ${escapeHtml(entry.mkId || 'Ulangan')} • ${escapeHtml(entry.time || '')}</div>
+                    <div style="margin-top:3px;color:#e2e8f0;">${escapeHtml(entry.smsText || '')}</div>
+                `;
+                box.appendChild(div);
+            });
+        }
+
+        async function sendRealPhoneSmsViaWebhook(phone, message, meta) {
+            const webhookUrl = getSmsWebhookUrl();
+            if (!webhookUrl || !phone) return false;
+            try {
+                const res = await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        phone,
+                        message,
+                        school: meta.school,
+                        mkId: meta.mkId,
+                        userId: meta.userId,
+                        sentAt: new Date().toISOString()
+                    })
+                });
+                return res.ok;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        async function dispatchTeacherAnnouncementAlerts(schoolNum, target, title, text, dateStr) {
+            const sNumStr = String(schoolNum || currentSchoolNum || 5);
+            const allUsers = Object.values(registeredUsersMap || {});
+            const myUid = getMyUserId();
+            const mySchool = String(localStorage.getItem('bekobod_user_school_v1') || sNumStr);
+            const myMkId = (localStorage.getItem('bekobod_user_mk_id_v1') || '').trim();
+            const myPhone = (localStorage.getItem('bekobod_user_phone_v1') || '').trim();
+            const myMkConn = localStorage.getItem('bekobod_mk_connected_v1') === 'true' || Boolean(myMkId || myPhone || mySchool);
+
+            const matchedUsers = allUsers.filter(u => {
+                if (!u) return false;
+                const uSchool = String(u.school || '');
+                const uConnected = Boolean(u.mkConnected || u.mkId || u.phone || uSchool);
+                const schoolMatches = (uSchool === sNumStr) || (u.allowedSchool === 'ALL');
+                return uConnected && schoolMatches;
+            });
+
+            if (myUid && !matchedUsers.some(u => u.id === myUid) && myMkConn && mySchool === sNumStr) {
+                matchedUsers.push({
+                    id: myUid,
+                    fullName: getSavedFullName() || 'Foydalanuvchi',
+                    school: mySchool,
+                    mkId: myMkId || `MK-${mySchool}-${myUid}`,
+                    phone: myPhone,
+                    mkConnected: true
+                });
+            }
+
+            // Faqat saytda ONLAYN bo'lmagan foydalanuvchilarning telefoniga SMS yuboriladi
+            const offlineRecipients = matchedUsers.filter(u => !isUserOnlineOnSite(u));
+            if (!offlineRecipients.length) return;
+
+            const timeNow = new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
+            const smsBody = `[${sNumStr}-maktab Ustozlar e'loni] ${title}: ${text} (${dateStr})`;
+
+            let sentCount = 0;
+            for (const u of offlineRecipients) {
+                const phone = (u.phone || '').trim();
+                const entry = {
+                    id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    userId: u.id,
+                    userName: u.fullName || 'O‘quvchi/Ota-ona',
+                    school: sNumStr,
+                    target: target || 'TEACHERS_ONLY',
+                    mkId: u.mkId || `MK-${sNumStr}`,
+                    phone: phone || 'Raqam kiritilmagan',
+                    smsText: smsBody,
+                    time: timeNow,
+                    ts: Date.now(),
+                    status: 'Saytda offline — telefonga yuborildi'
+                };
+
+                if (phone) {
+                    const delivered = await sendRealPhoneSmsViaWebhook(phone, smsBody, entry);
+                    entry.status = delivered ? 'SMS Gateway orqali telefonga yuborildi' : 'Telefon SMS navbatiga yuborildi';
+                }
+
+                smsAlertLog.push(entry);
+                sentCount += 1;
+
+                if (fbDb) {
+                    fbDb.ref('offline_phone_sms/school_' + sNumStr).push(entry).catch(() => {});
+                }
+            }
+
+            saveSmsAlertLog();
+            renderSmsAlertLogBox();
+
+            if (sentCount > 0) {
+                showSyncToast(`📱 Saytda onlayn bo‘lmagan ${sentCount} ta MK foydalanuvchining telefoniga SMS yuborildi!`, "ok");
+            }
         }
 
         function pushAllToGitHub(delayMs = 350) {
@@ -3426,6 +4544,19 @@ function renderNews() {
                     teacherChatMessages = mergedT.slice(-200);
                     localStorage.setItem('maktab5_teacher_chat_v1', JSON.stringify(teacherChatMessages));
                 }
+                if (data.registeredUsersMap && typeof data.registeredUsersMap === 'object') {
+                    registeredUsersMap = { ...data.registeredUsersMap, ...registeredUsersMap };
+                    Object.keys(data.registeredUsersMap).forEach(k => {
+                        if (data.registeredUsersMap[k] && typeof data.registeredUsersMap[k].isAdmin === 'boolean') {
+                            registeredUsersMap[k] = { ...registeredUsersMap[k], ...data.registeredUsersMap[k] };
+                        }
+                    });
+                    saveRegisteredUsersMap();
+                    const myId = getMyUserId();
+                    if (myId && registeredUsersMap[myId]) {
+                        applyUserPermissionsLocally(registeredUsersMap[myId]);
+                    }
+                }
                 if (Array.isArray(data.registeredFullNames)) {
                     const mergedNames = [...registeredFullNames];
                     data.registeredFullNames.forEach(n => {
@@ -3506,11 +4637,34 @@ function renderNews() {
         }
 
         const _existingUser = getSavedFullName();
-        if (!_existingUser) {
+        const _existingSchool = localStorage.getItem('bekobod_user_school_v1');
+        if (!_existingUser || !_existingSchool) {
             openFullNameModal(null);
-        } else if (!registeredFullNames.some(n => normalizeFullName(n) === normalizeFullName(_existingUser))) {
-            registeredFullNames.push(_existingUser);
-            localStorage.setItem(REGISTERED_NAMES_KEY, JSON.stringify(registeredFullNames));
+        } else {
+            let _existingId = getMyUserId();
+            if (!_existingId) {
+                _existingId = isAdminUser() ? '100001' : generateUniqueUserId();
+                localStorage.setItem(USER_ID_KEY, _existingId);
+            }
+            if (!registeredUsersMap[_existingId]) {
+                syncUserRecordToCloud({
+                    id: _existingId,
+                    fullName: _existingUser,
+                    school: String(_existingSchool),
+                    allowedSchool: String(_existingSchool),
+                    isAdmin: isAdminUser(),
+                    createdAt: Date.now()
+                });
+            }
+            attachMyUserListener();
+            updateUserIdBadge();
+            if (!registeredFullNames.some(n => normalizeFullName(n) === normalizeFullName(_existingUser))) {
+                registeredFullNames.push(_existingUser);
+                localStorage.setItem(REGISTERED_NAMES_KEY, JSON.stringify(registeredFullNames));
+            }
+            if (!isAdminUser() && _existingSchool !== 'ALL') {
+                selectSchool(Number(_existingSchool));
+            }
         }
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && !getSavedFullName()) {
@@ -3533,6 +4687,9 @@ function renderNews() {
                 navigator.serviceWorker.register('./sw.js').catch(() => {});
             });
         }
+        updateMyOnlinePresence();
+        renderSchoolsGrid();
+        updateFloatingBackVisibility();
         animateParticles();
     </script>
 
