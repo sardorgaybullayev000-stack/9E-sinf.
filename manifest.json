@@ -1,7 +1,7 @@
 {
-  "name": "5-maktab (9, 10, 11-SINF)",
+  "name": "Toshkent viloyati bekobod shahar 1 -19 maktablari (9, 10, 11-SINF)",
   "short_name": "5-maktab",
-  "description": "Toshkent viloyati, Bekobod shahar 5-maktab sinf portali va chati",
+  "description": "Toshkent viloyati bekobod shahar 1 -19 maktablari sinf portali va chati",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
