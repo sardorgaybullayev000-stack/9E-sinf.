@@ -6,7 +6,7 @@
     <title>Toshkent viloyati, Bekobod shahar 1-19 maktablar</title>
 
     <!-- Android va umumiy PWA -->
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#1e3a8a">
     <meta name="mobile-web-app-capable" content="yes">
 
@@ -14,7 +14,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="5-maktab">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
     <style>
         :root {
             --primary: #3b82f6;
@@ -5919,6 +5919,50 @@
         setInterval(() => {
             updateMyOnlinePresence();
         }, 10000);
+
+        // ==========================================
+        // IPHONE SAFARI BFCACHE (pageshow) VA KLAVIATURA MOSLASHUVI
+        // ==========================================
+        window.addEventListener('pageshow', (event) => {
+            const uid = readPersistedOneTimeId();
+            if (uid) persistOneTimeIdEverywhere(uid);
+            const nameVal = getSavedFullName();
+            if (nameVal) {
+                safeStorageSet(USER_FULLNAME_KEY, nameVal);
+                setBackupCookie(USER_FULLNAME_KEY, nameVal);
+            }
+            const schoolVal = safeStorageGet('bekobod_user_school_v1') || getBackupCookie('bekobod_user_school_v1');
+            if (schoolVal) {
+                safeStorageSet('bekobod_user_school_v1', schoolVal);
+                setBackupCookie('bekobod_user_school_v1', schoolVal);
+            }
+            updateMyOnlinePresence();
+            updateUserIdBadge();
+            if (event.persisted) {
+                loadSharedDataFromGitHub().then(() => {
+                    if (currentClassId) {
+                        renderChatMessages();
+                        renderMediaGallery();
+                        renderNews();
+                    }
+                    updateRedDotsUI();
+                }).catch(() => {});
+            }
+        });
+
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', () => {
+                const activeEl = document.activeElement;
+                if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'SELECT')) {
+                    setTimeout(() => {
+                        try {
+                            activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                        } catch (e) {}
+                    }, 80);
+                }
+            });
+        }
+
 
         function pushAllToGitHub(delayMs = 350) {
             const cfg = getAutoRepoConfig();
