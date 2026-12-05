@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -6,7 +7,7 @@
     <title>Toshkent viloyati, Bekobod shahar 1-19 maktablar</title>
 
     <!-- Android va umumiy PWA -->
-    <link rel="manifest" href="./manifest.json">
+    <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#1e3a8a">
     <meta name="mobile-web-app-capable" content="yes">
 
@@ -14,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="5-maktab">
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <style>
         :root {
             --primary: #3b82f6;
@@ -1335,28 +1336,9 @@
             background: linear-gradient(135deg, #0f172a, #1e3a8a);
             padding: calc(10px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
             border-bottom: 1px solid rgba(96,165,250,0.3);
-            position: -webkit-sticky;
             position: sticky;
             top: 0;
             z-index: 20;
-        }
-
-        /* iPhone Safari maxsus moslashuvlari */
-        html, body {
-            background-color: #05070d !important;
-            overscroll-behavior-y: none;
-        }
-        .top-status-strip {
-            position: -webkit-sticky;
-            position: sticky;
-        }
-        .modal-overlay {
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            align-items: flex-start;
-        }
-        .modal-box {
-            margin: auto;
         }
 
     </style>
@@ -1776,11 +1758,7 @@
             <input type="text" id="userFirstNameInput" placeholder="Ismingiz" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:10px;" onkeydown="if(event.key==='Enter') document.getElementById('userLastNameInput').focus()">
             <label style="display:block; font-size:0.82rem; font-weight:600; color:#cbd5e1; margin-bottom:4px;">Familiya:</label>
             <input type="text" id="userLastNameInput" placeholder="Familiyangiz" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:10px;" onkeydown="if(event.key==='Enter') document.getElementById('userClassSelect').focus()">
-            <div style="color:#ef4444; font-size:0.82rem; font-weight:800; margin-bottom:4px;">⚠️ Iltimos, o‘qiydigan maktabingizni aniq tanlang (keyin faqat shu maktabga kira olasiz):</div>
-            <label style="display:block; font-size:0.82rem; font-weight:600; color:#93c5fd; margin-bottom:4px;">Qaysi maktabda o‘qiysiz?</label>
-            <select id="userSchoolSelect" style="text-align:left; letter-spacing:normal; font-size:16px; margin-bottom:10px;">
-                <option value="">-- Maktabni tanlang --</option>
-            </select>
+            <div style="color:#ef4444; font-size:0.82rem; font-weight:800; margin-bottom:4px;">iltimos oqiydigan maktabingizni kiriting</div>
             <label style="display:block; font-size:0.82rem; font-weight:600; color:#93c5fd; margin-bottom:4px;">Qaysi sinfda o‘qiysiz?</label>
             <select id="userClassSelect" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:12px;">
                 <option value="">-- Sinfni tanlang --</option>
@@ -2915,24 +2893,6 @@
             return allClassesStore[currentClassId];
         }
 
-        const _memoryFallbackStore = {};
-        function safeStorageGet(key) {
-            try {
-                const v = localStorage.getItem(key);
-                if (v !== null && v !== undefined) return v;
-            } catch (e) {}
-            try {
-                const s = sessionStorage.getItem(key);
-                if (s !== null && s !== undefined) return s;
-            } catch (e) {}
-            return Object.prototype.hasOwnProperty.call(_memoryFallbackStore, key) ? _memoryFallbackStore[key] : null;
-        }
-        function safeStorageSet(key, val) {
-            _memoryFallbackStore[key] = String(val);
-            try { localStorage.setItem(key, String(val)); } catch (e) {}
-            try { sessionStorage.setItem(key, String(val)); } catch (e) {}
-        }
-
         const ADMIN_MODE_KEY = 'bekobod_is_admin_v1';
         const USER_ID_KEY = 'bekobod_user_id_v1';
         const REGISTERED_USERS_KEY = 'bekobod_registered_users_v1';
@@ -2955,63 +2915,24 @@
             }
         }
 
-        function saveIdToIndexedDB(uid) {
-            try {
-                if (!window.indexedDB || !uid) return;
-                const req = indexedDB.open('BekobodSchoolID_DB', 1);
-                req.onupgradeneeded = (e) => {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains('auth')) db.createObjectStore('auth');
-                };
-                req.onsuccess = (e) => {
-                    try {
-                        const db = e.target.result;
-                        const tx = db.transaction('auth', 'readwrite');
-                        tx.objectStore('auth').put(String(uid), 'uid');
-                    } catch (err) {}
-                };
-            } catch (e) {}
-        }
-
-        function readIdFromIndexedDB() {
-            return new Promise((resolve) => {
-                try {
-                    if (!window.indexedDB) return resolve('');
-                    const req = indexedDB.open('BekobodSchoolID_DB', 1);
-                    req.onupgradeneeded = (e) => {
-                        const db = e.target.result;
-                        if (!db.objectStoreNames.contains('auth')) db.createObjectStore('auth');
-                    };
-                    req.onsuccess = (e) => {
-                        try {
-                            const db = e.target.result;
-                            const tx = db.transaction('auth', 'readonly');
-                            const getReq = tx.objectStore('auth').get('uid');
-                            getReq.onsuccess = () => resolve((getReq.result || '').trim());
-                            getReq.onerror = () => resolve('');
-                        } catch (err) { resolve(''); }
-                    };
-                    req.onerror = () => resolve('');
-                } catch (e) { resolve(''); }
-            });
-        }
-
         function persistOneTimeIdEverywhere(uid) {
             if (!uid) return;
-            safeStorageSet(USER_ID_KEY, uid);
-            safeStorageSet(ONE_TIME_ID_LOCK_KEY, uid);
+            try { localStorage.setItem(USER_ID_KEY, uid); } catch (e) {}
+            try { localStorage.setItem(ONE_TIME_ID_LOCK_KEY, uid); } catch (e) {}
+            try { sessionStorage.setItem(USER_ID_KEY, uid); } catch (e) {}
             setBackupCookie(USER_ID_KEY, uid);
-            saveIdToIndexedDB(uid);
             try {
                 window.name = 'BEKOBOD_UID:' + uid;
             } catch (e) {}
         }
 
         function readPersistedOneTimeId() {
-            const fromSafe = (safeStorageGet(USER_ID_KEY) || '').trim();
-            if (fromSafe) { persistOneTimeIdEverywhere(fromSafe); return fromSafe; }
-            const fromLock = (safeStorageGet(ONE_TIME_ID_LOCK_KEY) || '').trim();
+            const fromLocal = (localStorage.getItem(USER_ID_KEY) || '').trim();
+            if (fromLocal) { persistOneTimeIdEverywhere(fromLocal); return fromLocal; }
+            const fromLock = (localStorage.getItem(ONE_TIME_ID_LOCK_KEY) || '').trim();
             if (fromLock) { persistOneTimeIdEverywhere(fromLock); return fromLock; }
+            const fromSession = (sessionStorage.getItem(USER_ID_KEY) || '').trim();
+            if (fromSession) { persistOneTimeIdEverywhere(fromSession); return fromSession; }
             const fromCookie = (getBackupCookie(USER_ID_KEY) || '').trim();
             if (fromCookie) { persistOneTimeIdEverywhere(fromCookie); return fromCookie; }
             try {
@@ -3049,7 +2970,7 @@
         let myUserRecordRef = null;
 
         function saveRegisteredUsersMap() {
-            safeStorageSet(REGISTERED_USERS_KEY, JSON.stringify(registeredUsersMap));
+            localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(registeredUsersMap));
         }
 
         function generateUniqueUserId() {
@@ -3317,7 +3238,7 @@
         }
 
         function getSavedFullName() {
-            return (safeStorageGet(USER_FULLNAME_KEY) || '').trim();
+            return (localStorage.getItem(USER_FULLNAME_KEY) || '').trim();
         }
 
         function isFullNameAlreadyTaken(fullName) {
@@ -3338,48 +3259,28 @@
             return false;
         }
 
-        function populateUserSchoolSelect() {
-            const schSel = document.getElementById('userSchoolSelect');
-            if (!schSel) return;
-            const schools = getSchoolsList();
-            const prev = schSel.value || (window._pendingSchoolNum ? String(window._pendingSchoolNum) : '') || (currentSchoolNum ? String(currentSchoolNum) : '');
-            schSel.innerHTML = '<option value="">-- Maktabni tanlang --</option>' +
-                schools.map(n => `<option value="${n}">${n}-maktab</option>`).join('');
-            if (prev && schools.includes(Number(prev))) {
-                schSel.value = prev;
-            }
-        }
-
         function openFullNameModal(afterClassId = null) {
-            if (getSavedFullName() && safeStorageGet('bekobod_user_class_v1') && safeStorageGet('bekobod_user_school_v1')) return;
+            if (getSavedFullName() && localStorage.getItem('bekobod_user_class_v1')) return;
             if (afterClassId) pendingClassId = afterClassId;
-            populateUserSchoolSelect();
-            syncDynamicClassSelects();
             document.getElementById('userFirstNameInput').value = '';
             document.getElementById('userLastNameInput').value = '';
             const clsEl = document.getElementById('userClassSelect');
             if (clsEl) clsEl.value = afterClassId && CLASS_IDS.includes(afterClassId) ? afterClassId : '';
             const errEl = document.getElementById('fullNameError');
-            errEl.innerText = '❌ Iltimos, ism, familiya, maktab va sinfni tanlang!';
+            errEl.innerText = '❌ Iltimos, ism, familiya va sinfni tanlang!';
             errEl.style.display = 'none';
             document.getElementById('fullNameModal').classList.add('active');
+            setTimeout(() => document.getElementById('userFirstNameInput').focus(), 100);
         }
 
         async function saveUserFullName() {
             const first = (document.getElementById('userFirstNameInput').value || '').trim().replace(/\s+/g, ' ');
             const last = (document.getElementById('userLastNameInput').value || '').trim().replace(/\s+/g, ' ');
-            const schoolSelectEl = document.getElementById('userSchoolSelect');
-            const selectedSchoolVal = schoolSelectEl ? (schoolSelectEl.value || '').trim() : '';
             const classVal = document.getElementById('userClassSelect') ? document.getElementById('userClassSelect').value : '';
             const errEl = document.getElementById('fullNameError');
 
             if (!first || !last) {
                 errEl.innerText = '❌ Iltimos, ism va familiyangizni to‘liq kiriting!';
-                errEl.style.display = 'block';
-                return;
-            }
-            if (!selectedSchoolVal) {
-                errEl.innerText = '❌ Iltimos, qaysi maktabda o‘qishingizni tanlang!';
                 errEl.style.display = 'block';
                 return;
             }
@@ -3389,12 +3290,7 @@
                 return;
             }
 
-            try {
-                await Promise.race([
-                    loadSharedDataFromGitHub(),
-                    new Promise(r => setTimeout(r, 2200))
-                ]);
-            } catch (e) {}
+            await loadSharedDataFromGitHub();
 
             const fullName = `${first} ${last}`;
             if (!getSavedFullName() && isFullNameAlreadyTaken(fullName)) {
@@ -3408,27 +3304,19 @@
             if (!uid) {
                 if (fbDb) {
                     try {
-                        const snap = await Promise.race([
-                            fbDb.ref('users').once('value'),
-                            new Promise(r => setTimeout(() => r(null), 2200))
-                        ]);
-                        const val = snap && snap.val ? snap.val() : null;
+                        const snap = await fbDb.ref('users').once('value');
+                        const val = snap.val();
                         if (val && typeof val === 'object') {
                             registeredUsersMap = { ...registeredUsersMap, ...val };
                             saveRegisteredUsersMap();
                         }
                     } catch (e) {}
                 }
-                const existingByDevice = devFp ? Object.values(registeredUsersMap).find(
-                    u => u && u.id && u.deviceFp === devFp
-                ) : null;
-                const existingByName = Object.values(registeredUsersMap).find(
-                    u => u && u.id && normalizeFullName(u.fullName) === normalizeFullName(fullName)
+                const existingByDevice = Object.values(registeredUsersMap).find(
+                    u => u && u.id && devFp && u.deviceFp === devFp
                 );
                 if (existingByDevice) {
                     uid = String(existingByDevice.id);
-                } else if (existingByName) {
-                    uid = String(existingByName.id);
                 } else {
                     uid = generateUniqueUserId();
                 }
@@ -3437,15 +3325,12 @@
 
             if (!registeredFullNames.some(n => normalizeFullName(n) === normalizeFullName(fullName))) {
                 registeredFullNames.push(fullName);
-                safeStorageSet(REGISTERED_NAMES_KEY, JSON.stringify(registeredFullNames));
+                localStorage.setItem(REGISTERED_NAMES_KEY, JSON.stringify(registeredFullNames));
             }
-            safeStorageSet(USER_FULLNAME_KEY, fullName);
-            setBackupCookie(USER_FULLNAME_KEY, fullName);
-            safeStorageSet('bekobod_user_class_v1', classVal);
-            setBackupCookie('bekobod_user_class_v1', classVal);
-            const schoolVal = String(selectedSchoolVal);
-            safeStorageSet('bekobod_user_school_v1', schoolVal);
-            setBackupCookie('bekobod_user_school_v1', schoolVal);
+            localStorage.setItem(USER_FULLNAME_KEY, fullName);
+            localStorage.setItem('bekobod_user_class_v1', classVal);
+            const schoolVal = String(window._pendingSchoolNum || currentSchoolNum || localStorage.getItem('bekobod_user_school_v1') || '5');
+            localStorage.setItem('bekobod_user_school_v1', schoolVal);
 
             const existingUserData = registeredUsersMap[uid] || {};
             const rec = {
@@ -3454,7 +3339,7 @@
                 fullName,
                 classId: classVal,
                 school: schoolVal,
-                allowedSchool: existingUserData.isAdmin ? (existingUserData.allowedSchool || 'ALL') : schoolVal,
+                allowedSchool: existingUserData.allowedSchool || schoolVal,
                 isAdmin: Boolean(existingUserData.isAdmin),
                 deviceFp: devFp,
                 oneTimeIssued: true,
@@ -3465,15 +3350,16 @@
             syncUserRecordToCloud(rec);
             attachMyUserListener();
             updateUserIdBadge();
-            renderSchoolsGrid();
 
             document.getElementById('fullNameModal').classList.remove('active');
-            showSyncToast(`✅ Xush kelibsiz, ${fullName} (${schoolVal}-maktab, ${CLASS_DISPLAY_NAMES[classVal] || classVal})! Sizning ID: ${uid}`, "ok");
+            showSyncToast(`✅ Xush kelibsiz, ${fullName} (${CLASS_DISPLAY_NAMES[classVal] || classVal})! Sizning ID: ${uid}`, "ok");
             pushAllToGitHub();
 
+            const chosenSchool = Number(window._pendingSchoolNum || 0);
             window._pendingSchoolNum = null;
-            selectSchool(Number(schoolVal));
-            if (pendingClassId) {
+            if (chosenSchool) {
+                selectSchool(chosenSchool);
+            } else if (pendingClassId) {
                 const targetId = pendingClassId;
                 pendingClassId = null;
                 showClassPasswordModal(targetId);
@@ -3594,7 +3480,6 @@
             renderStudents();
             renderNews();
 
-            syncUrlStateHash(currentSchoolNum, classId);
             showTab('about', document.getElementById('nav-about'));
             updateClassTilesLockUI();
             updateRedDotsUI();
@@ -3629,7 +3514,8 @@
                 tile.className = 'class-tile';
                 tile.style.minHeight = '72px';
                 tile.style.padding = '12px 8px';
-                const isOtherLocked = !canUserAccessSchool(num);
+                const lockedSchool = localStorage.getItem('bekobod_user_school_v1');
+                const isOtherLocked = !isAdminUser() && lockedSchool && lockedSchool !== 'ALL' && Number(lockedSchool) !== num;
                 tile.style.opacity = isOtherLocked ? '0.45' : '1';
                 tile.onclick = () => selectSchool(num);
                 tile.innerHTML = `
@@ -3741,94 +3627,15 @@
             if (subEl) subEl.innerText = `Toshkent viloyati, Bekobod shahar ${schoolNum}-sonli umumta’lim maktabi`;
         }
 
-        
-        // ==========================================
-        // TELEGRAM / SAFARI / BROWSER BIR XIL ISHLASHI VA QAT'IY MAKTAB QULFI
-        // ==========================================
-        function getUrlStateParams() {
-            const state = { school: '', cls: '', uid: '' };
-            try {
-                const sp = new URLSearchParams(window.location.search || '');
-                if (sp.get('school')) state.school = sp.get('school').trim();
-                if (sp.get('class')) state.cls = sp.get('class').trim().toUpperCase();
-                if (sp.get('uid')) state.uid = sp.get('uid').trim();
-            } catch (e) {}
-            try {
-                const rawHash = (window.location.hash || '').replace(/^#/, '');
-                if (rawHash) {
-                    const hp = new URLSearchParams(rawHash);
-                    if (!state.school && hp.get('school')) state.school = hp.get('school').trim();
-                    if (!state.cls && hp.get('class')) state.cls = hp.get('class').trim().toUpperCase();
-                    if (!state.uid && hp.get('uid')) state.uid = hp.get('uid').trim();
-                }
-            } catch (e) {}
-            return state;
-        }
-
-        function syncUrlStateHash(schoolNum, classId) {
-            try {
-                if (!window.history || !window.history.replaceState) return;
-                const params = new URLSearchParams();
-                const sVal = schoolNum || getUserAllowedSchool() || currentSchoolNum || '';
-                if (sVal && sVal !== 'ALL') params.set('school', String(sVal));
-                if (classId) params.set('class', String(classId));
-                const newHash = params.toString() ? ('#' + params.toString()) : '';
-                if (window.location.hash !== newHash) {
-                    window.history.replaceState(null, '', window.location.pathname + window.location.search + newHash);
-                }
-            } catch (e) {}
-        }
-
-        function getStrictUserRecord() {
-            const uid = getMyUserId();
-            if (uid && registeredUsersMap[uid]) return registeredUsersMap[uid];
-            const fp = getDeviceFingerprint();
-            if (fp) {
-                const byFp = Object.values(registeredUsersMap || {}).find(u => u && u.deviceFp === fp && u.id);
-                if (byFp) return byFp;
-            }
-            return null;
-        }
-
-        function getUserAllowedSchool() {
-            const rec = getStrictUserRecord();
-            if (rec) {
-                if (rec.isAdmin) return String(rec.allowedSchool || 'ALL');
-                if (rec.school && rec.school !== 'ALL') {
-                    safeStorageSet('bekobod_user_school_v1', String(rec.school));
-                    setBackupCookie('bekobod_user_school_v1', String(rec.school));
-                    return String(rec.school);
-                }
-                if (rec.allowedSchool && rec.allowedSchool !== 'ALL') {
-                    safeStorageSet('bekobod_user_school_v1', String(rec.allowedSchool));
-                    setBackupCookie('bekobod_user_school_v1', String(rec.allowedSchool));
-                    return String(rec.allowedSchool);
-                }
-            }
-            const stored = String(safeStorageGet('bekobod_user_school_v1') || getBackupCookie('bekobod_user_school_v1') || '').trim();
-            return stored;
-        }
-
-        function canUserAccessSchool(schoolNum) {
-            const allowed = getUserAllowedSchool();
-            if (isAdminUser()) {
-                if (!allowed || allowed === 'ALL') return true;
-                return Number(allowed) === Number(schoolNum);
-            }
-            if (!allowed) return true;
-            if (allowed === 'ALL') return true;
-            return Number(allowed) === Number(schoolNum);
-        }
-
         function selectSchool(schoolNum) {
             if (!getSavedFullName()) {
                 window._pendingSchoolNum = schoolNum;
                 openFullNameModal(null);
                 return;
             }
-            const allowedSchool = getUserAllowedSchool();
-            if (!canUserAccessSchool(schoolNum)) {
-                showSyncToast(`⛔ Kechirasiz, siz ${allowedSchool}-maktabda o‘qiysiz! Faqat o‘zingizning maktabingizga kira olasiz.`, "err");
+            const lockedSchool = localStorage.getItem('bekobod_user_school_v1');
+            if (!isAdminUser() && lockedSchool && lockedSchool !== 'ALL' && Number(lockedSchool) !== Number(schoolNum)) {
+                showSyncToast(`⛔ Kechirasiz siz ${lockedSchool} maktabda oqisiz kirish ucun admin bilan boqlaning`, "err");
                 return;
             }
             currentSchoolNum = schoolNum;
@@ -3848,7 +3655,6 @@
             document.getElementById('classView').classList.remove('active');
             document.getElementById('teachersView').classList.remove('active');
             document.getElementById('homeView').style.display = 'block';
-            syncUrlStateHash(schoolNum, null);
             renderSchoolClassTiles();
             updateFloatingBackVisibility();
             updateClassTilesLockUI();
@@ -4001,18 +3807,11 @@
         }
 
         function goSchools() {
-            const allowedSchool = getUserAllowedSchool();
-            if (!isAdminUser() && allowedSchool && allowedSchool !== 'ALL') {
-                showSyncToast(`🔒 Siz faqat ${allowedSchool}-maktab o‘quvchisisiz! Boshqa maktabga o‘ta olmaysiz.`, "err");
-                selectSchool(Number(allowedSchool));
-                return;
-            }
-            syncUrlStateHash(null, null);
             if (activeClassChatRef) { activeClassChatRef.off(); activeClassChatRef = null; }
             currentClassId = null;
             currentSchoolNum = null;
             teachersUnlocked = false;
-            try { localStorage.removeItem('bekobod_selected_school_v1'); } catch (e) {}
+            localStorage.removeItem('bekobod_selected_school_v1');
             updateTopLeftSettingsButton();
             document.getElementById('mainHeaderTitle').innerText = 'Toshkent viloyati, Bekobod shahar 1-19 maktablar';
             document.getElementById('classView').classList.remove('active');
@@ -5920,50 +5719,6 @@
             updateMyOnlinePresence();
         }, 10000);
 
-        // ==========================================
-        // IPHONE SAFARI BFCACHE (pageshow) VA KLAVIATURA MOSLASHUVI
-        // ==========================================
-        window.addEventListener('pageshow', (event) => {
-            const uid = readPersistedOneTimeId();
-            if (uid) persistOneTimeIdEverywhere(uid);
-            const nameVal = getSavedFullName();
-            if (nameVal) {
-                safeStorageSet(USER_FULLNAME_KEY, nameVal);
-                setBackupCookie(USER_FULLNAME_KEY, nameVal);
-            }
-            const schoolVal = safeStorageGet('bekobod_user_school_v1') || getBackupCookie('bekobod_user_school_v1');
-            if (schoolVal) {
-                safeStorageSet('bekobod_user_school_v1', schoolVal);
-                setBackupCookie('bekobod_user_school_v1', schoolVal);
-            }
-            updateMyOnlinePresence();
-            updateUserIdBadge();
-            if (event.persisted) {
-                loadSharedDataFromGitHub().then(() => {
-                    if (currentClassId) {
-                        renderChatMessages();
-                        renderMediaGallery();
-                        renderNews();
-                    }
-                    updateRedDotsUI();
-                }).catch(() => {});
-            }
-        });
-
-        if (window.visualViewport) {
-            window.visualViewport.addEventListener('resize', () => {
-                const activeEl = document.activeElement;
-                if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'SELECT')) {
-                    setTimeout(() => {
-                        try {
-                            activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-                        } catch (e) {}
-                    }, 80);
-                }
-            });
-        }
-
-
         function pushAllToGitHub(delayMs = 350) {
             const cfg = getAutoRepoConfig();
             if (!cfg.token) return Promise.resolve();
@@ -6510,76 +6265,10 @@
         animateParticles();
 
         (async function initApp() {
-            const urlParams = getUrlStateParams();
-            let persistedId = readPersistedOneTimeId();
-            if (!persistedId) {
-                persistedId = await readIdFromIndexedDB();
-            }
-
-            if (!getSavedFullName()) {
-                const cName = getBackupCookie(USER_FULLNAME_KEY);
-                if (cName) safeStorageSet(USER_FULLNAME_KEY, cName);
-            }
-            if (!safeStorageGet('bekobod_user_school_v1')) {
-                const cSchool = getBackupCookie('bekobod_user_school_v1');
-                if (cSchool) safeStorageSet('bekobod_user_school_v1', cSchool);
-            }
-
-            if (fbDb) {
-                try {
-                    if (persistedId) {
-                        const snap = await Promise.race([
-                            fbDb.ref('users/' + persistedId).once('value'),
-                            new Promise(r => setTimeout(() => r(null), 2200))
-                        ]);
-                        const rec = snap && snap.val ? snap.val() : null;
-                        if (rec && rec.fullName) {
-                            persistOneTimeIdEverywhere(persistedId);
-                            safeStorageSet(USER_FULLNAME_KEY, rec.fullName);
-                            setBackupCookie(USER_FULLNAME_KEY, rec.fullName);
-                            if (rec.classId) safeStorageSet('bekobod_user_class_v1', rec.classId);
-                            if (rec.school) {
-                                safeStorageSet('bekobod_user_school_v1', String(rec.school));
-                                setBackupCookie('bekobod_user_school_v1', String(rec.school));
-                            }
-                            applyUserPermissionsLocally(rec);
-                        }
-                    } else {
-                        const devFp = getDeviceFingerprint();
-                        if (devFp) {
-                            const fpSnap = await Promise.race([
-                                fbDb.ref('users').orderByChild('deviceFp').equalTo(devFp).limitToFirst(1).once('value'),
-                                new Promise(r => setTimeout(() => r(null), 2200))
-                            ]);
-                            const fpVal = fpSnap && fpSnap.val ? fpSnap.val() : null;
-                            if (fpVal && typeof fpVal === 'object') {
-                                const foundRec = Object.values(fpVal)[0];
-                                if (foundRec && foundRec.id && foundRec.fullName) {
-                                    persistedId = String(foundRec.id);
-                                    persistOneTimeIdEverywhere(persistedId);
-                                    safeStorageSet(USER_FULLNAME_KEY, foundRec.fullName);
-                                    setBackupCookie(USER_FULLNAME_KEY, foundRec.fullName);
-                                    if (foundRec.classId) safeStorageSet('bekobod_user_class_v1', foundRec.classId);
-                                    if (foundRec.school) {
-                                        safeStorageSet('bekobod_user_school_v1', String(foundRec.school));
-                                        setBackupCookie('bekobod_user_school_v1', String(foundRec.school));
-                                    }
-                                    applyUserPermissionsLocally(foundRec);
-                                }
-                            }
-                        }
-                    }
-                } catch (e) {}
-            }
-
+            const persistedId = readPersistedOneTimeId();
             if (persistedId) {
                 persistOneTimeIdEverywhere(persistedId);
             }
-
-            if (urlParams.school && !getUserAllowedSchool()) {
-                window._pendingSchoolNum = Number(urlParams.school) || null;
-            }
-
             updateTopLeftSettingsButton();
             renderSchoolsGrid();
             updateUserIdBadge();
@@ -6593,22 +6282,12 @@
             updateMyOnlinePresence();
             updateRedDotsUI();
 
-            const lockedSchool = getUserAllowedSchool();
+            const lockedSchool = localStorage.getItem('bekobod_user_school_v1');
             if (!getSavedFullName() && !isAdminUser()) {
-                openFullNameModal(urlParams.cls || null);
+                openFullNameModal(null);
             } else if (!isAdminUser() && lockedSchool && lockedSchool !== 'ALL') {
-                const targetOwnSchool = Number(lockedSchool);
-                selectSchool(targetOwnSchool);
-                if (urlParams.cls && CLASS_IDS.includes(urlParams.cls)) {
-                    showClassPasswordModal(urlParams.cls);
-                }
-            } else if (urlParams.school && canUserAccessSchool(Number(urlParams.school))) {
-                selectSchool(Number(urlParams.school));
-                if (urlParams.cls && CLASS_IDS.includes(urlParams.cls)) {
-                    if (isAdminUser()) openClassWorkspace(urlParams.cls);
-                    else showClassPasswordModal(urlParams.cls);
-                }
-            } else if (currentSchoolNum && canUserAccessSchool(currentSchoolNum)) {
+                selectSchool(Number(lockedSchool));
+            } else if (currentSchoolNum) {
                 selectSchool(currentSchoolNum);
             } else {
                 goSchools();
