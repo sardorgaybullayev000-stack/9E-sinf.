@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -221,6 +220,7 @@
         }
 
         .class-tile {
+            position: relative;
             background: linear-gradient(145deg, #ffffff, #eff6ff);
             border: 2px solid #bfdbfe;
             border-radius: 16px;
@@ -1106,6 +1106,26 @@
             transform: scale(0.97);
         }
 
+        .nav-dot-btn {
+            position: relative;
+        }
+        .unread-red-dot {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #ef4444;
+            border: 2px solid #05070d;
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.95);
+            display: none;
+            z-index: 5;
+        }
+        .unread-red-dot.active {
+            display: block;
+        }
+
         @media (min-width: 680px) {
             .stats { grid-template-columns: repeat(3, 1fr); }
             .schedule-grid, .student-list, .media-grid, .form-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1165,14 +1185,17 @@
                 <!-- Chap chekka -->
                 <div class="side-column">
                     <div class="class-tile" onclick="selectClass('9A')">
+                        <span class="unread-red-dot" id="dot-tile-9A"></span>
                         <span class="c-name">9-A</span>
                         <span class="c-sub">🔒 Kod bilan kirish</span>
                     </div>
                     <div class="class-tile" onclick="selectClass('9B')">
+                        <span class="unread-red-dot" id="dot-tile-9B"></span>
                         <span class="c-name">9-B</span>
                         <span class="c-sub">🔒 Kod bilan kirish</span>
                     </div>
                     <div class="class-tile" onclick="selectClass('9E')">
+                        <span class="unread-red-dot" id="dot-tile-9E"></span>
                         <span class="c-name">9-E</span>
                         <span class="c-sub">🔒 Kod bilan kirish</span>
                     </div>
@@ -1180,14 +1203,17 @@
                 <!-- O'ng chekka -->
                 <div class="side-column">
                     <div class="class-tile" onclick="selectClass('9H')">
+                        <span class="unread-red-dot" id="dot-tile-9H"></span>
                         <span class="c-name">9-H</span>
                         <span class="c-sub">🔒 Kod bilan kirish</span>
                     </div>
                     <div class="class-tile" onclick="selectClass('9G')">
+                        <span class="unread-red-dot" id="dot-tile-9G"></span>
                         <span class="c-name">9-G</span>
                         <span class="c-sub">🔒 Kod bilan kirish</span>
                     </div>
                     <div class="class-tile" onclick="selectClass('9F')">
+                        <span class="unread-red-dot" id="dot-tile-9F"></span>
                         <span class="c-name">9-F</span>
                         <span class="c-sub">🔒 Kod bilan kirish</span>
                     </div>
@@ -1210,11 +1236,11 @@
 
         <nav>
             <button class="active" id="nav-about" onclick="showTab('about', this)">Sinf haqida</button>
-            <button id="nav-chat" onclick="showTab('chat', this)">💬 Sinf chat</button>
-            <button id="nav-gallery" onclick="showTab('gallery', this)">📸 Rasm/Video</button>
-            <button id="nav-schedule" onclick="showTab('schedule', this)">Dars jadvali</button>
-            <button id="nav-students" onclick="showTab('students', this)">O‘quvchilar</button>
-            <button id="nav-news" onclick="showTab('news', this)">E’lonlar</button>
+            <button class="nav-dot-btn" id="nav-chat" onclick="showTab('chat', this)">💬 Sinf chat<span class="unread-red-dot" id="dot-class-chat"></span></button>
+            <button class="nav-dot-btn" id="nav-gallery" onclick="showTab('gallery', this)">📸 Rasm/Video<span class="unread-red-dot" id="dot-class-gallery"></span></button>
+            <button class="nav-dot-btn" id="nav-schedule" onclick="showTab('schedule', this)">Dars jadvali<span class="unread-red-dot" id="dot-class-schedule"></span></button>
+            <button class="nav-dot-btn" id="nav-students" onclick="showTab('students', this)">O‘quvchilar<span class="unread-red-dot" id="dot-class-students"></span></button>
+            <button class="nav-dot-btn" id="nav-news" onclick="showTab('news', this)">E’lonlar<span class="unread-red-dot" id="dot-class-news"></span></button>
         </nav>
 
         <div class="container">
@@ -1412,8 +1438,8 @@
             </div>
             <nav style="margin-top:10px;">
                 <button class="active" id="t-nav-list" onclick="showTeacherTab('t-list-sec', this)">👩‍🏫 Ustozlar ro‘yxati</button>
-                <button id="t-nav-news" onclick="showTeacherTab('t-news-sec', this)">📢 Ustozlar e’lonlari</button>
-                <button id="t-nav-chat" onclick="showTeacherTab('t-chat-sec', this)">💬 Ustozlar chati</button>
+                <button class="nav-dot-btn" id="t-nav-news" onclick="showTeacherTab('t-news-sec', this)">📢 Ustozlar e’lonlari<span class="unread-red-dot" id="dot-teacher-news"></span></button>
+                <button class="nav-dot-btn" id="t-nav-chat" onclick="showTeacherTab('t-chat-sec', this)">💬 Ustozlar chati<span class="unread-red-dot" id="dot-teacher-chat"></span></button>
             </nav>
         </div>
 
@@ -1507,46 +1533,30 @@
         © 2026 | Toshkent viloyati, Bekobod shahar 1-19 maktablar — Yaratuvchi: Gaybullayev Sardor
     </footer>
 
-    <!-- ISM VA FAMILIYA + MAKTAB SO'RASH MODALI (MAJBURIY) -->
+    <!-- ISM, FAMILIYA VA QAYSI SINfda O'QISHI MODALI -->
     <div class="modal-overlay" id="fullNameModal" style="z-index:3000; background:rgba(5, 7, 13, 0.92); backdrop-filter:blur(12px);">
         <div class="modal-box" style="max-width:380px; text-align:left;">
             <h3 style="text-align:center;">👤 Ma’lumotlaringizni kiriting</h3>
-            <p style="text-align:center;">Ism, familiya va qaysi maktabda o‘qishingizni tanlang. Tanlangan maktab biriktiriladi!</p>
+            <p style="text-align:center;">Ism, familiya va qaysi sinfda o‘qishingizni kiriting — tizim sizga avtomatik ID beradi.</p>
             <label style="display:block; font-size:0.82rem; font-weight:600; color:#cbd5e1; margin-bottom:4px;">Ism:</label>
-            <input type="text" id="userFirstNameInput" placeholder="Ism" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:10px;" onkeydown="if(event.key==='Enter') document.getElementById('userLastNameInput').focus()">
+            <input type="text" id="userFirstNameInput" placeholder="Ismingiz" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:10px;" onkeydown="if(event.key==='Enter') document.getElementById('userLastNameInput').focus()">
             <label style="display:block; font-size:0.82rem; font-weight:600; color:#cbd5e1; margin-bottom:4px;">Familiya:</label>
-            <input type="text" id="userLastNameInput" placeholder="Familiya" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:10px;" onkeydown="if(event.key==='Enter') document.getElementById('userSchoolSelect').focus()">
-            <label style="display:block; font-size:0.82rem; font-weight:600; color:#cbd5e1; margin-bottom:4px;">Qaysi maktabda o‘qiysiz?</label>
-            <select id="userSchoolSelect" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:10px;">
-                <option value="">-- Maktabni tanlang (1–19) --</option>
-                <option value="1">1-maktab</option>
-                <option value="2">2-maktab</option>
-                <option value="3">3-maktab</option>
-                <option value="4">4-maktab</option>
-                <option value="5">5-maktab</option>
-                <option value="6">6-maktab</option>
-                <option value="7">7-maktab</option>
-                <option value="8">8-maktab</option>
-                <option value="9">9-maktab</option>
-                <option value="10">10-maktab</option>
-                <option value="11">11-maktab</option>
-                <option value="12">12-maktab</option>
-                <option value="13">13-maktab</option>
-                <option value="14">14-maktab</option>
-                <option value="15">15-maktab</option>
-                <option value="16">16-maktab</option>
-                <option value="17">17-maktab</option>
-                <option value="18">18-maktab</option>
-                <option value="19">19-maktab</option>
+            <input type="text" id="userLastNameInput" placeholder="Familiyangiz" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:10px;" onkeydown="if(event.key==='Enter') document.getElementById('userClassSelect').focus()">
+            <div style="color:#ef4444; font-size:0.82rem; font-weight:800; margin-bottom:4px;">iltimos oqiydigan maktabingizni kiriting</div>
+            <label style="display:block; font-size:0.82rem; font-weight:600; color:#93c5fd; margin-bottom:4px;">Qaysi sinfda o‘qiysiz?</label>
+            <select id="userClassSelect" style="text-align:left; letter-spacing:normal; font-size:0.95rem; margin-bottom:12px;">
+                <option value="">-- Sinfni tanlang --</option>
+                <option value="9A">9-A sinf</option>
+                <option value="9B">9-B sinf</option>
+                <option value="9E">9-E sinf</option>
+                <option value="9H">9-H sinf</option>
+                <option value="9G">9-G sinf</option>
+                <option value="9F">9-F sinf</option>
             </select>
-            <label style="display:block; font-size:0.82rem; font-weight:600; color:#93c5fd; margin-bottom:4px;">MK (Maktab / Kundalik) ID yoki login:</label>
-            <input type="text" id="userMkIdInput" placeholder="Masalan: mk_5_sardor yoki 123456" style="text-align:left; letter-spacing:normal; font-size:0.92rem; margin-bottom:10px;">
-            <label style="display:block; font-size:0.82rem; font-weight:600; color:#fde047; margin-bottom:4px;">📱 Telefon raqami (Saytda onlayn bo‘lmaganda SMS kelishi uchun):</label>
-            <input type="tel" id="userPhoneInput" placeholder="+998 90 123 45 67" style="text-align:left; letter-spacing:normal; font-size:0.92rem; margin-bottom:10px;">
 
-            <div class="modal-error" id="fullNameError" style="text-align:center;">❌ Iltimos, ism, familiya va maktabni tanlang!</div>
+            <div class="modal-error" id="fullNameError" style="text-align:center;">❌ Iltimos, ism, familiya va sinfni tanlang!</div>
             <div class="modal-actions">
-                <button type="button" class="btn-confirm" style="width:100%;" onclick="saveUserFullName()">Saqlash va davom etish</button>
+                <button type="button" class="btn-confirm" style="width:100%;" onclick="saveUserFullName()">Saqlash va ID olish</button>
             </div>
             <hr style="border:none; border-top:1px solid rgba(148,163,184,0.2); margin:14px 0 10px;">
             <button type="button" onclick="toggleAdminLoginBox()" style="width:100%; background:rgba(250,204,21,0.14); color:#fde047; border:1px solid rgba(250,204,21,0.45); padding:9px; border-radius:10px; font-weight:700; font-size:0.86rem; cursor:pointer;">
@@ -1831,6 +1841,7 @@
                 if (currentClassId === classId) {
                     renderChatMessages();
                 }
+                updateRedDotsUI();
             });
         }
 
@@ -1853,6 +1864,7 @@
                 teacherChatMessages = list;
                 localStorage.setItem('maktab5_teacher_chat_v1', JSON.stringify(teacherChatMessages));
                 renderTeacherChatMessages();
+                updateRedDotsUI();
             });
         }
 
@@ -2056,6 +2068,72 @@
         const REGISTERED_USERS_KEY = 'bekobod_registered_users_v1';
         const USER_FULLNAME_KEY = 'maktab5_user_fullname_v1';
         const REGISTERED_NAMES_KEY = 'maktab5_registered_names_v1';
+        const ONE_TIME_ID_LOCK_KEY = 'bekobod_one_time_id_locked_v1';
+
+        function setBackupCookie(name, val) {
+            try {
+                document.cookie = `${name}=${encodeURIComponent(val)}; max-age=315360000; path=/; SameSite=Lax`;
+            } catch (e) {}
+        }
+
+        function getBackupCookie(name) {
+            try {
+                const match = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()\[\]\\/+^])/g, '\\$1') + '=([^;]*)'));
+                return match ? decodeURIComponent(match[1]) : '';
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function persistOneTimeIdEverywhere(uid) {
+            if (!uid) return;
+            try { localStorage.setItem(USER_ID_KEY, uid); } catch (e) {}
+            try { localStorage.setItem(ONE_TIME_ID_LOCK_KEY, uid); } catch (e) {}
+            try { sessionStorage.setItem(USER_ID_KEY, uid); } catch (e) {}
+            setBackupCookie(USER_ID_KEY, uid);
+            try {
+                window.name = 'BEKOBOD_UID:' + uid;
+            } catch (e) {}
+        }
+
+        function readPersistedOneTimeId() {
+            const fromLocal = (localStorage.getItem(USER_ID_KEY) || '').trim();
+            if (fromLocal) { persistOneTimeIdEverywhere(fromLocal); return fromLocal; }
+            const fromLock = (localStorage.getItem(ONE_TIME_ID_LOCK_KEY) || '').trim();
+            if (fromLock) { persistOneTimeIdEverywhere(fromLock); return fromLock; }
+            const fromSession = (sessionStorage.getItem(USER_ID_KEY) || '').trim();
+            if (fromSession) { persistOneTimeIdEverywhere(fromSession); return fromSession; }
+            const fromCookie = (getBackupCookie(USER_ID_KEY) || '').trim();
+            if (fromCookie) { persistOneTimeIdEverywhere(fromCookie); return fromCookie; }
+            try {
+                if (window.name && window.name.startsWith('BEKOBOD_UID:')) {
+                    const fromWin = window.name.replace('BEKOBOD_UID:', '').trim();
+                    if (fromWin) { persistOneTimeIdEverywhere(fromWin); return fromWin; }
+                }
+            } catch (e) {}
+            return '';
+        }
+
+        function getDeviceFingerprint() {
+            try {
+                const raw = [
+                    navigator.userAgent || '',
+                    navigator.language || '',
+                    screen.width + 'x' + screen.height,
+                    screen.colorDepth || '',
+                    Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+                    navigator.hardwareConcurrency || ''
+                ].join('|');
+                let hash = 2166136261;
+                for (let i = 0; i < raw.length; i++) {
+                    hash ^= raw.charCodeAt(i);
+                    hash += (hash << 1) + (hash << 4) + (hash << 7) + (hash << 8) + (hash << 24);
+                }
+                return 'FP-' + (hash >>> 0).toString(36).toUpperCase();
+            } catch (e) {
+                return '';
+            }
+        }
 
         let registeredUsersMap = JSON.parse(localStorage.getItem(REGISTERED_USERS_KEY) || '{}');
         let registeredFullNames = JSON.parse(localStorage.getItem(REGISTERED_NAMES_KEY) || '[]');
@@ -2066,15 +2144,25 @@
         }
 
         function generateUniqueUserId() {
+            const usedIds = new Set(Object.keys(registeredUsersMap || {}));
+            usedIds.add('100001');
             let candidate = '';
+            let guard = 0;
             do {
-                candidate = String(Math.floor(100000 + Math.random() * 900000));
-            } while (registeredUsersMap[candidate]);
+                const randPart = Math.floor(100000 + Math.random() * 899999);
+                const timeSuffix = String(Date.now()).slice(-2);
+                candidate = guard < 40
+                    ? String(randPart)
+                    : String(Math.floor(1000 + Math.random() * 8999)) + timeSuffix;
+                guard += 1;
+            } while (usedIds.has(candidate) && guard < 200);
+            registeredUsersMap[candidate] = registeredUsersMap[candidate] || { id: candidate, reservedAt: Date.now() };
+            saveRegisteredUsersMap();
             return candidate;
         }
 
         function getMyUserId() {
-            return (localStorage.getItem(USER_ID_KEY) || '').trim();
+            return readPersistedOneTimeId();
         }
 
         function updateUserIdBadge() {
@@ -2181,7 +2269,7 @@
                 let uid = getMyUserId();
                 if (!uid) {
                     uid = '100001';
-                    localStorage.setItem(USER_ID_KEY, uid);
+                    persistOneTimeIdEverywhere(uid);
                 }
                 const fName = getSavedFullName() || 'Gaybullayev Sardor (Admin)';
                 localStorage.setItem(USER_FULLNAME_KEY, fName);
@@ -2233,14 +2321,14 @@
         }
 
         function openFullNameModal(afterClassId = null) {
-            if (getSavedFullName() && localStorage.getItem('bekobod_user_school_v1')) return;
+            if (getSavedFullName() && localStorage.getItem('bekobod_user_class_v1')) return;
             if (afterClassId) pendingClassId = afterClassId;
             document.getElementById('userFirstNameInput').value = '';
             document.getElementById('userLastNameInput').value = '';
-            const selEl = document.getElementById('userSchoolSelect');
-            if (selEl) selEl.value = window._pendingSchoolNum ? String(window._pendingSchoolNum) : '';
+            const clsEl = document.getElementById('userClassSelect');
+            if (clsEl) clsEl.value = afterClassId && CLASS_IDS.includes(afterClassId) ? afterClassId : '';
             const errEl = document.getElementById('fullNameError');
-            errEl.innerText = '❌ Iltimos, ism, familiya va maktabni tanlang!';
+            errEl.innerText = '❌ Iltimos, ism, familiya va sinfni tanlang!';
             errEl.style.display = 'none';
             document.getElementById('fullNameModal').classList.add('active');
             setTimeout(() => document.getElementById('userFirstNameInput').focus(), 100);
@@ -2249,7 +2337,7 @@
         async function saveUserFullName() {
             const first = (document.getElementById('userFirstNameInput').value || '').trim().replace(/\s+/g, ' ');
             const last = (document.getElementById('userLastNameInput').value || '').trim().replace(/\s+/g, ' ');
-            const schoolVal = document.getElementById('userSchoolSelect') ? document.getElementById('userSchoolSelect').value : '';
+            const classVal = document.getElementById('userClassSelect') ? document.getElementById('userClassSelect').value : '';
             const errEl = document.getElementById('fullNameError');
 
             if (!first || !last) {
@@ -2257,8 +2345,8 @@
                 errEl.style.display = 'block';
                 return;
             }
-            if (!schoolVal) {
-                errEl.innerText = '❌ Iltimos, qaysi maktabda o‘qishingizni tanlang!';
+            if (!classVal) {
+                errEl.innerText = '❌ Iltimos, qaysi sinfda o‘qishingizni tanlang!';
                 errEl.style.display = 'block';
                 return;
             }
@@ -2267,12 +2355,13 @@
 
             const fullName = `${first} ${last}`;
             if (!getSavedFullName() && isFullNameAlreadyTaken(fullName)) {
-                errEl.innerText = '❌ Bu ism va familiya avval kiritilgan! Boshqa qayta qabul qilinmaydi.';
+                errEl.innerText = '❌ Bu ism va familiya avval kiritilgan!';
                 errEl.style.display = 'block';
                 return;
             }
 
             let uid = getMyUserId();
+            const devFp = getDeviceFingerprint();
             if (!uid) {
                 if (fbDb) {
                     try {
@@ -2284,8 +2373,16 @@
                         }
                     } catch (e) {}
                 }
-                uid = generateUniqueUserId();
-                localStorage.setItem(USER_ID_KEY, uid);
+                // Agar shu qurilmaga avval ID berilgan bo'lsa, o'sha bir martalik ID ni tiklaydi
+                const existingByDevice = Object.values(registeredUsersMap).find(
+                    u => u && u.id && devFp && u.deviceFp === devFp
+                );
+                if (existingByDevice) {
+                    uid = String(existingByDevice.id);
+                } else {
+                    uid = generateUniqueUserId();
+                }
+                persistOneTimeIdEverywhere(uid);
             }
 
             if (!registeredFullNames.some(n => normalizeFullName(n) === normalizeFullName(fullName))) {
@@ -2293,37 +2390,32 @@
                 localStorage.setItem(REGISTERED_NAMES_KEY, JSON.stringify(registeredFullNames));
             }
             localStorage.setItem(USER_FULLNAME_KEY, fullName);
+            localStorage.setItem('bekobod_user_class_v1', classVal);
+            const schoolVal = String(window._pendingSchoolNum || currentSchoolNum || localStorage.getItem('bekobod_user_school_v1') || '5');
             localStorage.setItem('bekobod_user_school_v1', schoolVal);
 
-            const mkIdVal = (document.getElementById('userMkIdInput') ? document.getElementById('userMkIdInput').value : '').trim();
-            const phoneVal = (document.getElementById('userPhoneInput') ? document.getElementById('userPhoneInput').value : '').trim();
-            if (mkIdVal) localStorage.setItem('bekobod_user_mk_id_v1', mkIdVal);
-            if (phoneVal) localStorage.setItem('bekobod_user_phone_v1', phoneVal);
-            localStorage.setItem('bekobod_mk_connected_v1', 'true');
-            if ('Notification' in window && Notification.permission === 'default') {
-                Notification.requestPermission().catch(() => {});
-            }
-
+            const existingUserData = registeredUsersMap[uid] || {};
             const rec = {
+                ...existingUserData,
                 id: uid,
                 fullName,
-                school: String(schoolVal),
-                allowedSchool: String(schoolVal),
-                mkId: mkIdVal || `MK-${schoolVal}-${uid}`,
-                phone: phoneVal || '',
-                mkConnected: true,
-                isAdmin: false,
-                createdAt: Date.now()
+                classId: classVal,
+                school: schoolVal,
+                allowedSchool: existingUserData.allowedSchool || schoolVal,
+                isAdmin: Boolean(existingUserData.isAdmin),
+                deviceFp: devFp,
+                oneTimeIssued: true,
+                createdAt: existingUserData.createdAt || Date.now()
             };
             syncUserRecordToCloud(rec);
             attachMyUserListener();
             updateUserIdBadge();
 
             document.getElementById('fullNameModal').classList.remove('active');
-            showSyncToast(`✅ Xush kelibsiz, ${fullName}! Sizning ID: ${uid}`, "ok");
+            showSyncToast(`✅ Xush kelibsiz, ${fullName} (${CLASS_DISPLAY_NAMES[classVal] || classVal})! Sizning ID: ${uid}`, "ok");
             pushAllToGitHub();
 
-            const chosenSchool = Number(window._pendingSchoolNum || schoolVal);
+            const chosenSchool = Number(window._pendingSchoolNum || 0);
             window._pendingSchoolNum = null;
             if (chosenSchool) {
                 selectSchool(chosenSchool);
@@ -2453,6 +2545,7 @@
             renderNews();
 
             showTab('about', document.getElementById('nav-about'));
+            updateRedDotsUI();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -2674,11 +2767,170 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+
+        // ==========================================
+        // HAR BIR ODAMGA NOYOB ID + QIZIL NUQTA (YANGI XABAR / E'LON)
+        // ==========================================
+        const SEEN_STATE_KEY = 'bekobod_seen_state_v1';
+        let seenState = JSON.parse(localStorage.getItem(SEEN_STATE_KEY) || '{}');
+
+        function saveSeenState() {
+            try {
+                localStorage.setItem(SEEN_STATE_KEY, JSON.stringify(seenState));
+            } catch (e) {}
+        }
+
+        function getClassSeenKey(classId) {
+            return `s_${currentSchoolNum || 5}_c_${classId || 'NONE'}`;
+        }
+
+        function getChatLatestSig(msgs) {
+            if (!Array.isArray(msgs) || !msgs.length) return '';
+            const last = msgs[msgs.length - 1];
+            return String(last.id || last.ts || `${last.sender || ''}|${last.time || ''}|${last.text || ''}`);
+        }
+
+        function getNewsLatestSig(items) {
+            const valid = (Array.isArray(items) ? items : []).filter(n => !isNewsExpired(n));
+            if (!valid.length) return '';
+            return valid.map(n => `${n.date || ''}|${n.title || ''}|${n.text || ''}|${n.expiresAt || ''}`).join('||');
+        }
+
+        function getMediaLatestSig(items) {
+            const arr = Array.isArray(items) ? items : [];
+            if (!arr.length) return '';
+            return `${arr.length}:${arr[0].name || ''}:${arr[0].createdAt || ''}`;
+        }
+
+        function getScheduleLatestSig(sched) {
+            if (!Array.isArray(sched) || !sched.length) return '';
+            return JSON.stringify(sched);
+        }
+
+        function getStudentsLatestSig(studs) {
+            if (!Array.isArray(studs) || !studs.length) return '';
+            return JSON.stringify(studs);
+        }
+
+        function getClassUnreadFlags(cid, ignoreActiveTab = false) {
+            const cData = allClassesStore[cid];
+            if (!cData) {
+                return { chat: false, news: false, gallery: false, schedule: false, students: false, any: false };
+            }
+            const ck = getClassSeenKey(cid);
+            const s = seenState[ck] || {};
+
+            const isThisClassOpen = (!ignoreActiveTab && currentClassId === cid && document.getElementById('classView')?.classList.contains('active'));
+            const chatActive = isThisClassOpen && document.getElementById('chat')?.classList.contains('active');
+            const newsActive = isThisClassOpen && document.getElementById('news')?.classList.contains('active');
+            const galActive = isThisClassOpen && document.getElementById('gallery')?.classList.contains('active');
+            const schedActive = isThisClassOpen && document.getElementById('schedule')?.classList.contains('active');
+            const studActive = isThisClassOpen && document.getElementById('students')?.classList.contains('active');
+
+            const curChatSig = getChatLatestSig(cData.chatMessages);
+            const curNewsSig = getNewsLatestSig(cData.newsItems);
+            const curGalSig = getMediaLatestSig(cData.mediaItems);
+            const curSchedSig = getScheduleLatestSig(cData.scheduleData);
+            const curStudSig = getStudentsLatestSig(cData.students);
+
+            if (chatActive && curChatSig) s.chat = curChatSig;
+            if (newsActive && curNewsSig) s.news = curNewsSig;
+            if (galActive && curGalSig) s.gallery = curGalSig;
+            if (schedActive && curSchedSig) s.schedule = curSchedSig;
+            if (studActive && curStudSig) s.students = curStudSig;
+            seenState[ck] = s;
+
+            const chat = Boolean(curChatSig && curChatSig !== (s.chat || ''));
+            const news = Boolean(curNewsSig && curNewsSig !== (s.news || ''));
+            const gallery = Boolean(curGalSig && curGalSig !== (s.gallery || ''));
+            const schedule = Boolean(curSchedSig && curSchedSig !== (s.schedule || ''));
+            const students = Boolean(curStudSig && curStudSig !== (s.students || ''));
+
+            return {
+                chat,
+                news,
+                gallery,
+                schedule,
+                students,
+                any: Boolean(chat || news || gallery || schedule || students)
+            };
+        }
+
+        function markTabSeen(tabId) {
+            if (currentClassId) {
+                const cData = getCurrentClassData();
+                const ck = getClassSeenKey(currentClassId);
+                if (!seenState[ck]) seenState[ck] = {};
+                if (tabId === 'chat') seenState[ck].chat = getChatLatestSig(cData.chatMessages);
+                if (tabId === 'news') seenState[ck].news = getNewsLatestSig(cData.newsItems);
+                if (tabId === 'gallery') seenState[ck].gallery = getMediaLatestSig(cData.mediaItems);
+                if (tabId === 'schedule') seenState[ck].schedule = getScheduleLatestSig(cData.scheduleData);
+                if (tabId === 'students') seenState[ck].students = getStudentsLatestSig(cData.students);
+                saveSeenState();
+            }
+            updateRedDotsUI();
+        }
+
+        function markTeacherTabSeen(secId) {
+            const tk = `s_${currentSchoolNum || 5}_teachers`;
+            if (!seenState[tk]) seenState[tk] = {};
+            if (secId === 't-news-sec') seenState[tk].news = getNewsLatestSig(teacherNewsData);
+            if (secId === 't-chat-sec') seenState[tk].chat = getChatLatestSig(teacherChatMessages);
+            saveSeenState();
+            updateRedDotsUI();
+        }
+
+        function setDotActive(dotId, isActive) {
+            const el = document.getElementById(dotId);
+            if (!el) return;
+            if (isActive) el.classList.add('active');
+            else el.classList.remove('active');
+        }
+
+        function updateRedDotsUI() {
+            if (currentClassId) {
+                const flags = getClassUnreadFlags(currentClassId, false);
+                setDotActive('dot-class-chat', flags.chat);
+                setDotActive('dot-class-news', flags.news);
+                setDotActive('dot-class-gallery', flags.gallery);
+                setDotActive('dot-class-schedule', flags.schedule);
+                setDotActive('dot-class-students', flags.students);
+            } else {
+                setDotActive('dot-class-chat', false);
+                setDotActive('dot-class-news', false);
+                setDotActive('dot-class-gallery', false);
+                setDotActive('dot-class-schedule', false);
+                setDotActive('dot-class-students', false);
+            }
+
+            CLASS_IDS.forEach(cid => {
+                const cFlags = getClassUnreadFlags(cid, true);
+                setDotActive(`dot-tile-${cid}`, cFlags.any);
+            });
+            saveSeenState();
+
+            const tk = `s_${currentSchoolNum || 5}_teachers`;
+            const ts = seenState[tk] || {};
+            const tNewsActive = document.getElementById('t-news-sec')?.classList.contains('active');
+            const tChatActive = document.getElementById('t-chat-sec')?.classList.contains('active');
+            const curTNewsSig = getNewsLatestSig(teacherNewsData);
+            const curTChatSig = getChatLatestSig(teacherChatMessages);
+
+            if (tNewsActive && curTNewsSig) ts.news = curTNewsSig;
+            if (tChatActive && curTChatSig) ts.chat = curTChatSig;
+            seenState[tk] = ts;
+            saveSeenState();
+
+            setDotActive('dot-teacher-news', Boolean(!tNewsActive && curTNewsSig && curTNewsSig !== (ts.news || '')));
+            setDotActive('dot-teacher-chat', Boolean(!tChatActive && curTChatSig && curTChatSig !== (ts.chat || '')));
+        }
+
         function showTab(tabId, btn) {
             document.querySelectorAll('#classView .section').forEach(sec => sec.classList.remove('active'));
             document.querySelectorAll('#classView nav button').forEach(b => b.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
             if (btn) btn.classList.add('active');
+            markTabSeen(tabId);
             const mainBackBtn = document.getElementById('classMainBackBtn');
             const mainBackBar = document.getElementById('classMainBackBar');
             if (mainBackBtn && mainBackBar) {
@@ -3401,6 +3653,7 @@ function sendChatMessage() {
             }
             saveAllClassesStore();
             renderMediaGallery();
+            updateRedDotsUI();
             event.target.value = '';
             await pushAllToGitHub();
         }
@@ -3714,6 +3967,7 @@ function renderNews() {
                 titleInput.value = '';
                 textInput.value = '';
                 renderNews();
+                updateRedDotsUI();
                 pushAllToGitHub();
                 showSyncToast(`✅ E’lon ${hours} soatga joylandi!`, "ok");
             }
@@ -3758,6 +4012,7 @@ function renderNews() {
             document.getElementById(secId).classList.add('active');
             if (btn) btn.classList.add('active');
             if (secId === 't-chat-sec') renderTeacherChatMessages();
+            markTeacherTabSeen(secId);
         }
 
         const TEACHERS_SECTION_PASS = "0101";
@@ -4637,15 +4892,16 @@ function renderNews() {
         }
 
         const _existingUser = getSavedFullName();
+        const _existingClass = localStorage.getItem('bekobod_user_class_v1');
         const _existingSchool = localStorage.getItem('bekobod_user_school_v1');
-        if (!_existingUser || !_existingSchool) {
+        if (!_existingUser || (!_existingClass && !isAdminUser())) {
             openFullNameModal(null);
         } else {
             let _existingId = getMyUserId();
             if (!_existingId) {
                 _existingId = isAdminUser() ? '100001' : generateUniqueUserId();
-                localStorage.setItem(USER_ID_KEY, _existingId);
             }
+            persistOneTimeIdEverywhere(_existingId);
             if (!registeredUsersMap[_existingId]) {
                 syncUserRecordToCloud({
                     id: _existingId,
@@ -4673,7 +4929,8 @@ function renderNews() {
             }
         });
         pruneExpiredAnnouncements();
-        setInterval(pruneExpiredAnnouncements, 30000);
+        updateRedDotsUI();
+        setInterval(() => { pruneExpiredAnnouncements(); updateRedDotsUI(); }, 8000);
         document.addEventListener('visibilitychange', async () => {
             if (!document.hidden && currentClassId) {
                 await loadSharedDataFromGitHub();
