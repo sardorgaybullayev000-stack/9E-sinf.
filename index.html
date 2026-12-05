@@ -3419,10 +3419,15 @@
                         }
                     } catch (e) {}
                 }
+                const existingByDevice = devFp ? Object.values(registeredUsersMap).find(
+                    u => u && u.id && u.deviceFp === devFp
+                ) : null;
                 const existingByName = Object.values(registeredUsersMap).find(
                     u => u && u.id && normalizeFullName(u.fullName) === normalizeFullName(fullName)
                 );
-                if (existingByName) {
+                if (existingByDevice) {
+                    uid = String(existingByDevice.id);
+                } else if (existingByName) {
                     uid = String(existingByName.id);
                 } else {
                     uid = generateUniqueUserId();
@@ -3435,9 +3440,12 @@
                 safeStorageSet(REGISTERED_NAMES_KEY, JSON.stringify(registeredFullNames));
             }
             safeStorageSet(USER_FULLNAME_KEY, fullName);
+            setBackupCookie(USER_FULLNAME_KEY, fullName);
             safeStorageSet('bekobod_user_class_v1', classVal);
+            setBackupCookie('bekobod_user_class_v1', classVal);
             const schoolVal = String(selectedSchoolVal);
             safeStorageSet('bekobod_user_school_v1', schoolVal);
+            setBackupCookie('bekobod_user_school_v1', schoolVal);
 
             const existingUserData = registeredUsersMap[uid] || {};
             const rec = {
@@ -3586,6 +3594,7 @@
             renderStudents();
             renderNews();
 
+            syncUrlStateHash(currentSchoolNum, classId);
             showTab('about', document.getElementById('nav-about'));
             updateClassTilesLockUI();
             updateRedDotsUI();
@@ -3732,12 +3741,72 @@
             if (subEl) subEl.innerText = `Toshkent viloyati, Bekobod shahar ${schoolNum}-sonli umumta’lim maktabi`;
         }
 
-        function getUserAllowedSchool() {
+        
+        // ==========================================
+        // TELEGRAM / SAFARI / BROWSER BIR XIL ISHLASHI VA QAT'IY MAKTAB QULFI
+        // ==========================================
+        function getUrlStateParams() {
+            const state = { school: '', cls: '', uid: '' };
+            try {
+                const sp = new URLSearchParams(window.location.search || '');
+                if (sp.get('school')) state.school = sp.get('school').trim();
+                if (sp.get('class')) state.cls = sp.get('class').trim().toUpperCase();
+                if (sp.get('uid')) state.uid = sp.get('uid').trim();
+            } catch (e) {}
+            try {
+                const rawHash = (window.location.hash || '').replace(/^#/, '');
+                if (rawHash) {
+                    const hp = new URLSearchParams(rawHash);
+                    if (!state.school && hp.get('school')) state.school = hp.get('school').trim();
+                    if (!state.cls && hp.get('class')) state.cls = hp.get('class').trim().toUpperCase();
+                    if (!state.uid && hp.get('uid')) state.uid = hp.get('uid').trim();
+                }
+            } catch (e) {}
+            return state;
+        }
+
+        function syncUrlStateHash(schoolNum, classId) {
+            try {
+                if (!window.history || !window.history.replaceState) return;
+                const params = new URLSearchParams();
+                const sVal = schoolNum || getUserAllowedSchool() || currentSchoolNum || '';
+                if (sVal && sVal !== 'ALL') params.set('school', String(sVal));
+                if (classId) params.set('class', String(classId));
+                const newHash = params.toString() ? ('#' + params.toString()) : '';
+                if (window.location.hash !== newHash) {
+                    window.history.replaceState(null, '', window.location.pathname + window.location.search + newHash);
+                }
+            } catch (e) {}
+        }
+
+        function getStrictUserRecord() {
             const uid = getMyUserId();
-            const rec = uid ? registeredUsersMap[uid] : null;
-            if (rec && rec.allowedSchool) return String(rec.allowedSchool);
-            if (rec && rec.school) return String(rec.school);
-            return String(safeStorageGet('bekobod_user_school_v1') || '');
+            if (uid && registeredUsersMap[uid]) return registeredUsersMap[uid];
+            const fp = getDeviceFingerprint();
+            if (fp) {
+                const byFp = Object.values(registeredUsersMap || {}).find(u => u && u.deviceFp === fp && u.id);
+                if (byFp) return byFp;
+            }
+            return null;
+        }
+
+        function getUserAllowedSchool() {
+            const rec = getStrictUserRecord();
+            if (rec) {
+                if (rec.isAdmin) return String(rec.allowedSchool || 'ALL');
+                if (rec.school && rec.school !== 'ALL') {
+                    safeStorageSet('bekobod_user_school_v1', String(rec.school));
+                    setBackupCookie('bekobod_user_school_v1', String(rec.school));
+                    return String(rec.school);
+                }
+                if (rec.allowedSchool && rec.allowedSchool !== 'ALL') {
+                    safeStorageSet('bekobod_user_school_v1', String(rec.allowedSchool));
+                    setBackupCookie('bekobod_user_school_v1', String(rec.allowedSchool));
+                    return String(rec.allowedSchool);
+                }
+            }
+            const stored = String(safeStorageGet('bekobod_user_school_v1') || getBackupCookie('bekobod_user_school_v1') || '').trim();
+            return stored;
         }
 
         function canUserAccessSchool(schoolNum) {
@@ -3779,6 +3848,7 @@
             document.getElementById('classView').classList.remove('active');
             document.getElementById('teachersView').classList.remove('active');
             document.getElementById('homeView').style.display = 'block';
+            syncUrlStateHash(schoolNum, null);
             renderSchoolClassTiles();
             updateFloatingBackVisibility();
             updateClassTilesLockUI();
@@ -3937,6 +4007,7 @@
                 selectSchool(Number(allowedSchool));
                 return;
             }
+            syncUrlStateHash(null, null);
             if (activeClassChatRef) { activeClassChatRef.off(); activeClassChatRef = null; }
             currentClassId = null;
             currentSchoolNum = null;
@@ -6395,28 +6466,76 @@
         animateParticles();
 
         (async function initApp() {
+            const urlParams = getUrlStateParams();
             let persistedId = readPersistedOneTimeId();
             if (!persistedId) {
                 persistedId = await readIdFromIndexedDB();
             }
-            if (persistedId) {
-                persistOneTimeIdEverywhere(persistedId);
-                if (fbDb && !getSavedFullName()) {
-                    try {
+
+            if (!getSavedFullName()) {
+                const cName = getBackupCookie(USER_FULLNAME_KEY);
+                if (cName) safeStorageSet(USER_FULLNAME_KEY, cName);
+            }
+            if (!safeStorageGet('bekobod_user_school_v1')) {
+                const cSchool = getBackupCookie('bekobod_user_school_v1');
+                if (cSchool) safeStorageSet('bekobod_user_school_v1', cSchool);
+            }
+
+            if (fbDb) {
+                try {
+                    if (persistedId) {
                         const snap = await Promise.race([
                             fbDb.ref('users/' + persistedId).once('value'),
-                            new Promise(r => setTimeout(() => r(null), 2000))
+                            new Promise(r => setTimeout(() => r(null), 2200))
                         ]);
                         const rec = snap && snap.val ? snap.val() : null;
                         if (rec && rec.fullName) {
+                            persistOneTimeIdEverywhere(persistedId);
                             safeStorageSet(USER_FULLNAME_KEY, rec.fullName);
+                            setBackupCookie(USER_FULLNAME_KEY, rec.fullName);
                             if (rec.classId) safeStorageSet('bekobod_user_class_v1', rec.classId);
-                            if (rec.school) safeStorageSet('bekobod_user_school_v1', String(rec.school));
+                            if (rec.school) {
+                                safeStorageSet('bekobod_user_school_v1', String(rec.school));
+                                setBackupCookie('bekobod_user_school_v1', String(rec.school));
+                            }
                             applyUserPermissionsLocally(rec);
                         }
-                    } catch (e) {}
-                }
+                    } else {
+                        const devFp = getDeviceFingerprint();
+                        if (devFp) {
+                            const fpSnap = await Promise.race([
+                                fbDb.ref('users').orderByChild('deviceFp').equalTo(devFp).limitToFirst(1).once('value'),
+                                new Promise(r => setTimeout(() => r(null), 2200))
+                            ]);
+                            const fpVal = fpSnap && fpSnap.val ? fpSnap.val() : null;
+                            if (fpVal && typeof fpVal === 'object') {
+                                const foundRec = Object.values(fpVal)[0];
+                                if (foundRec && foundRec.id && foundRec.fullName) {
+                                    persistedId = String(foundRec.id);
+                                    persistOneTimeIdEverywhere(persistedId);
+                                    safeStorageSet(USER_FULLNAME_KEY, foundRec.fullName);
+                                    setBackupCookie(USER_FULLNAME_KEY, foundRec.fullName);
+                                    if (foundRec.classId) safeStorageSet('bekobod_user_class_v1', foundRec.classId);
+                                    if (foundRec.school) {
+                                        safeStorageSet('bekobod_user_school_v1', String(foundRec.school));
+                                        setBackupCookie('bekobod_user_school_v1', String(foundRec.school));
+                                    }
+                                    applyUserPermissionsLocally(foundRec);
+                                }
+                            }
+                        }
+                    }
+                } catch (e) {}
             }
+
+            if (persistedId) {
+                persistOneTimeIdEverywhere(persistedId);
+            }
+
+            if (urlParams.school && !getUserAllowedSchool()) {
+                window._pendingSchoolNum = Number(urlParams.school) || null;
+            }
+
             updateTopLeftSettingsButton();
             renderSchoolsGrid();
             updateUserIdBadge();
@@ -6432,9 +6551,19 @@
 
             const lockedSchool = getUserAllowedSchool();
             if (!getSavedFullName() && !isAdminUser()) {
-                openFullNameModal(null);
+                openFullNameModal(urlParams.cls || null);
             } else if (!isAdminUser() && lockedSchool && lockedSchool !== 'ALL') {
-                selectSchool(Number(lockedSchool));
+                const targetOwnSchool = Number(lockedSchool);
+                selectSchool(targetOwnSchool);
+                if (urlParams.cls && CLASS_IDS.includes(urlParams.cls)) {
+                    showClassPasswordModal(urlParams.cls);
+                }
+            } else if (urlParams.school && canUserAccessSchool(Number(urlParams.school))) {
+                selectSchool(Number(urlParams.school));
+                if (urlParams.cls && CLASS_IDS.includes(urlParams.cls)) {
+                    if (isAdminUser()) openClassWorkspace(urlParams.cls);
+                    else showClassPasswordModal(urlParams.cls);
+                }
             } else if (currentSchoolNum && canUserAccessSchool(currentSchoolNum)) {
                 selectSchool(currentSchoolNum);
             } else {
