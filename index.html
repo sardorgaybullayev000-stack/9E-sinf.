@@ -1126,6 +1126,13 @@
             display: block;
         }
 
+        .admin-only-control {
+            display: none !important;
+        }
+        body.is-admin-mode .admin-only-control {
+            display: inline-flex !important;
+        }
+
         @media (min-width: 680px) {
             .stats { grid-template-columns: repeat(3, 1fr); }
             .schedule-grid, .student-list, .media-grid, .form-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1140,6 +1147,7 @@
 <body>
     <button type="button" id="floatingLeftBackBtn" onclick="goBackUniversal()" style="display:none; position:fixed; top:calc(8px + env(safe-area-inset-top)); left:10px; z-index:3500; background:linear-gradient(135deg, rgba(15,23,42,0.94), rgba(30,58,138,0.94)); border:1.5px solid rgba(96,165,250,0.8); color:#e0f2fe; padding:5px 11px; border-radius:14px; font-size:0.78rem; font-weight:800; letter-spacing:0.2px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.45); backdrop-filter:blur(8px); align-items:center; gap:4px;">⬅️ Orqaga qaytish</button>
     <div id="myUserIdBadge" onclick="copyMyUserId()" title="ID nusxalash uchun bosing" style="display:none; position:fixed; top:calc(8px + env(safe-area-inset-top)); right:10px; z-index:2500; background:linear-gradient(135deg, rgba(15,23,42,0.94), rgba(30,58,138,0.94)); border:1.5px solid rgba(253,224,71,0.8); color:#fde047; padding:5px 11px; border-radius:14px; font-size:0.78rem; font-weight:800; letter-spacing:0.4px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.45); backdrop-filter:blur(8px);">🆔 ID: ------</div>
+    <div id="adminPresenceStatsBadge" onclick="refreshAdminPresenceStats()" title="Faqat adminlar uchun: saytdagi jami va online foydalanuvchilar" style="display:none; position:fixed; top:calc(38px + env(safe-area-inset-top)); right:10px; z-index:2500; background:linear-gradient(135deg, rgba(15,23,42,0.94), rgba(20,83,45,0.92)); border:1.5px solid rgba(74,222,128,0.75); color:#ecfdf5; padding:4px 10px; border-radius:12px; font-size:0.73rem; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.45); backdrop-filter:blur(8px);">👥 Jami: 0 • 🟢 Online: 0</div>
 
 
     <div id="ambient-glow"></div>
@@ -1160,8 +1168,11 @@
     <!-- 0. MAKTABLAR TANLASH EKRANI (1 DAN 19 GACHA) -->
     <div id="schoolView" class="home-wrapper">
         <div class="home-card">
-            <div style="display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-bottom:10px;">
-                <span style="font-size:0.78rem; color:#94a3b8; font-weight:600;">1–19 maktablar</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+                <span id="schoolsCountLabel" style="font-size:0.78rem; color:#94a3b8; font-weight:600;">1–19 maktablar</span>
+                <button type="button" id="addSchoolMainBtn" class="action-btn admin-only-control" onclick="openManageSchoolsAuthModal()" style="background:linear-gradient(135deg, #2563eb, #0284c7); border:1.5px solid rgba(147,197,253,0.7); padding:8px 14px; border-radius:12px; font-size:0.84rem; font-weight:800; box-shadow:0 4px 14px rgba(37,99,235,0.35);">
+                    ➕ Maktab qo‘shish
+                </button>
             </div>
             <div class="home-title">🏫 Maktabingizni tanlang (1–19 maktablar)</div>
             <div id="schoolsGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(125px, 1fr)); gap:10px;"></div>
@@ -1173,7 +1184,9 @@
         <div class="home-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
                 <button type="button" class="back-btn" onclick="goSchools()">⬅️ Orqaga qaytish</button>
-                <span style="font-size:0.78rem; color:#94a3b8; font-weight:600;">Bekobod shahar</span>
+                <button type="button" id="addClassMainBtn" class="action-btn admin-only-control" onclick="openManageClassesAuthModal()" style="background:linear-gradient(135deg, #2563eb, #0284c7); border:1.5px solid rgba(147,197,253,0.7); padding:8px 14px; border-radius:12px; font-size:0.84rem; font-weight:800; box-shadow:0 4px 14px rgba(37,99,235,0.35);">
+                    ➕ Sinf qo‘shish
+                </button>
             </div>
             <div id="selectedSchoolHero" style="background:linear-gradient(135deg, rgba(37,99,235,0.28), rgba(14,165,233,0.16)); border:1.5px solid rgba(96,165,250,0.55); border-radius:18px; padding:18px 14px; text-align:center; margin-bottom:16px; box-shadow:0 8px 24px rgba(37,99,235,0.22);">
                 <div style="font-size:0.78rem; font-weight:700; color:#93c5fd; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:4px;">Tanlangan maktab</div>
@@ -1181,7 +1194,7 @@
                 <div id="selectedSchoolSubTitle" style="font-size:0.84rem; color:#cbd5e1; margin-top:4px; font-weight:600;">Toshkent viloyati, Bekobod shahar</div>
             </div>
             <div class="home-title">📚 Sinfingizni tanlang</div>
-            <div class="classes-two-sides">
+            <div class="classes-two-sides" id="classesTwoSidesGrid">
                 <!-- Chap chekka -->
                 <div class="side-column">
                     <div class="class-tile" onclick="selectClass('9A')">
@@ -1783,6 +1796,104 @@
         </div>
     </div>
 
+        <!-- SINF QO'SHISH / O'CHIRISH PAROL MODALI (sardor2011) -->
+    <div class="modal-overlay" id="manageClassesAuthModal">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+                <button type="button" class="del-btn" onclick="closeManageClassesAuthModal()" title="Yopish" style="width:32px; height:32px; min-width:32px; font-size:1.1rem; border-radius:10px;">✕</button>
+            </div>
+            <h3>🔐 Sinf qo‘shish bo‘limi</h3>
+            <p>Ushbu bo‘limga kirish uchun maxsus parolni kiriting:</p>
+            <input type="password" id="manageClassesAuthInput" placeholder="Parolni yozing..." onkeydown="if(event.key==='Enter') verifyManageClassesAuth()">
+            <div class="modal-error" id="manageClassesAuthError">❌ Parol noto‘g‘ri! Qaytadan urinib ko‘ring.</div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeManageClassesAuthModal()">Bekor qilish</button>
+                <button class="btn-confirm" onclick="verifyManageClassesAuth()">Kirish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQAT SINF QO'SHISH VA SINF O'CHIRISH OYNASI -->
+    <div class="modal-overlay" id="manageClassesPanelModal">
+        <div class="modal-box db-modal-box">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+                <button type="button" class="del-btn" onclick="closeManageClassesPanelModal()" title="Yopish" style="width:32px; height:32px; min-width:32px; font-size:1.1rem; border-radius:10px;">✕</button>
+            </div>
+            <h3 style="text-align:center;" id="manageClassesPanelTitle">🏫 Sinflarni boshqarish</h3>
+            <p style="text-align:center;">Faqat sinf qo‘shish va sinf o‘chirish</p>
+
+            <!-- 1. SINF QO'SHISH -->
+            <div style="background:rgba(30,58,138,0.28); padding:12px; border-radius:12px; border:1px solid rgba(96,165,250,0.35); margin-bottom:12px;">
+                <h4 style="font-size:0.95rem; color:#4ade80; margin-bottom:8px;">➕ Sinf qo‘shish</h4>
+                <label style="color:#cbd5e1;">Sinf nomi (masalan: 10-A, 11-B, 9-D):</label>
+                <input type="text" id="newClassNameInput" placeholder="Masalan: 10-A" style="margin-bottom:8px; text-transform:uppercase;">
+                <label style="color:#cbd5e1;">Sinf kirish paroli (masalan: A2011):</label>
+                <input type="text" id="newClassPassInput" placeholder="Masalan: A2011" style="margin-bottom:8px; text-transform:uppercase;">
+                <button type="button" class="action-btn save-btn" style="width:100%; justify-content:center;" onclick="addNewClassToCurrentSchool()">
+                    ➕ Sinf qo‘shish
+                </button>
+            </div>
+
+            <!-- 2. SINF O'CHIRISH -->
+            <div style="background:rgba(127,29,29,0.24); padding:12px; border-radius:12px; border:1px solid rgba(248,113,113,0.35); margin-bottom:10px;">
+                <h4 style="font-size:0.95rem; color:#fca5a5; margin-bottom:8px;">🗑️ Sinf o‘chirish</h4>
+                <div id="manageClassesDeleteList" style="display:flex; flex-direction:column; gap:6px; max-height:240px; overflow-y:auto;"></div>
+            </div>
+
+            <div class="modal-actions" style="margin-top:8px;">
+                <button class="btn-cancel" style="width:100%;" onclick="closeManageClassesPanelModal()">Yopish</button>
+            </div>
+        </div>
+    </div>
+
+        <!-- MAKTAB QO'SHISH / O'CHIRISH PAROL MODALI (sardor2011) -->
+    <div class="modal-overlay" id="manageSchoolsAuthModal">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+                <button type="button" class="del-btn" onclick="closeManageSchoolsAuthModal()" title="Yopish" style="width:32px; height:32px; min-width:32px; font-size:1.1rem; border-radius:10px;">✕</button>
+            </div>
+            <h3>🔐 Maktab qo‘shish bo‘limi</h3>
+            <p>Ushbu bo‘limga kirish uchun maxsus parolni kiriting:</p>
+            <input type="password" id="manageSchoolsAuthInput" placeholder="Parolni yozing..." onkeydown="if(event.key==='Enter') verifyManageSchoolsAuth()">
+            <div class="modal-error" id="manageSchoolsAuthError">❌ Parol noto‘g‘ri! Qaytadan urinib ko‘ring.</div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeManageSchoolsAuthModal()">Bekor qilish</button>
+                <button class="btn-confirm" onclick="verifyManageSchoolsAuth()">Kirish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQAT MAKTAB QO'SHISH VA MAKTAB O'CHIRISH OYNASI -->
+    <div class="modal-overlay" id="manageSchoolsPanelModal">
+        <div class="modal-box db-modal-box">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+                <button type="button" class="del-btn" onclick="closeManageSchoolsPanelModal()" title="Yopish" style="width:32px; height:32px; min-width:32px; font-size:1.1rem; border-radius:10px;">✕</button>
+            </div>
+            <h3 style="text-align:center;">🏫 Maktablarni boshqarish</h3>
+            <p style="text-align:center;">Faqat maktab qo‘shish va maktab o‘chirish</p>
+
+            <!-- 1. MAKTAB QO'SHISH -->
+            <div style="background:rgba(30,58,138,0.28); padding:12px; border-radius:12px; border:1px solid rgba(96,165,250,0.35); margin-bottom:12px;">
+                <h4 style="font-size:0.95rem; color:#4ade80; margin-bottom:8px;">➕ Maktab qo‘shish</h4>
+                <label style="color:#cbd5e1;">Maktab raqami (masalan: 20, 21, 25):</label>
+                <input type="number" id="newSchoolNumInput" min="1" max="500" placeholder="Masalan: 20" style="margin-bottom:8px;">
+                <button type="button" class="action-btn save-btn" style="width:100%; justify-content:center;" onclick="addNewSchoolToList()">
+                    ➕ Maktab qo‘shish
+                </button>
+            </div>
+
+            <!-- 2. MAKTAB O'CHIRISH -->
+            <div style="background:rgba(127,29,29,0.24); padding:12px; border-radius:12px; border:1px solid rgba(248,113,113,0.35); margin-bottom:10px;">
+                <h4 style="font-size:0.95rem; color:#fca5a5; margin-bottom:8px;">🗑️ Maktab o‘chirish</h4>
+                <div id="manageSchoolsDeleteList" style="display:flex; flex-direction:column; gap:6px; max-height:240px; overflow-y:auto;"></div>
+            </div>
+
+            <div class="modal-actions" style="margin-top:8px;">
+                <button class="btn-cancel" style="width:100%;" onclick="closeManageSchoolsPanelModal()">Yopish</button>
+            </div>
+        </div>
+    </div>
+
     <div class="sync-toast" id="syncToast"></div>
 
     <script>
@@ -1869,9 +1980,9 @@
         }
 
         // ==========================================
-        // 1. HAR BIR SINF UCHUN ALOHIDA PAROL VA BAZA
+        // 1. HAR BIR MAKTAB VA SINF UCHUN DINAMIK RO'YXAT, PAROL VA BAZA
         // ==========================================
-        const CLASS_IDS = ['9A', '9B', '9E', '9H', '9G', '9F'];
+        const DEFAULT_CLASS_IDS = ['9A', '9B', '9E', '9H', '9G', '9F'];
 
         const DEFAULT_CLASS_PASSWORDS = {
             '9A': 'A2011',
@@ -1882,7 +1993,7 @@
             '9F': 'F2011'
         };
 
-        const CLASS_DISPLAY_NAMES = {
+        const DEFAULT_CLASS_DISPLAY_NAMES = {
             '9A': '9-"A" sinf',
             '9B': '9-"B" sinf',
             '9E': '9-"E" sinf',
@@ -1891,13 +2002,235 @@
             '9F': '9-"F" sinf'
         };
 
+        let schoolClassesMap = JSON.parse(localStorage.getItem('bekobod_school_classes_map_v1') || '{}');
+        let CLASS_DISPLAY_NAMES = JSON.parse(localStorage.getItem('bekobod_class_display_names_v1') || 'null') || { ...DEFAULT_CLASS_DISPLAY_NAMES };
+        let CLASS_IDS = [...DEFAULT_CLASS_IDS];
+
+        function formatShortClassBadge(cid) {
+            const disp = CLASS_DISPLAY_NAMES[cid];
+            if (disp) {
+                const m = disp.match(/^(\d+)\s*-\s*"?([^"\s]+)"?/);
+                if (m) return `${m[1]}-${m[2]}`;
+                return disp.replace(/\s*sinf$/i, '');
+            }
+            const m2 = String(cid).match(/^(\d+)([A-ZА-ЯЁ0-9]+)$/i);
+            return m2 ? `${m2[1]}-${m2[2].toUpperCase()}` : String(cid);
+        }
+
+        function getActiveSchoolClassIds(schoolNum) {
+            const sKey = String(schoolNum || currentSchoolNum || 5);
+            if (!Array.isArray(schoolClassesMap[sKey])) {
+                schoolClassesMap[sKey] = [...DEFAULT_CLASS_IDS];
+                saveSchoolClassesMap();
+            }
+            CLASS_IDS = [...schoolClassesMap[sKey]];
+            return CLASS_IDS;
+        }
+
+        function saveSchoolClassesMap() {
+            try {
+                localStorage.setItem('bekobod_school_classes_map_v1', JSON.stringify(schoolClassesMap));
+                localStorage.setItem('bekobod_class_display_names_v1', JSON.stringify(CLASS_DISPLAY_NAMES));
+            } catch (e) {}
+        }
+
         let classPasswords = JSON.parse(localStorage.getItem('maktab5_class_passwords_v1')) || { ...DEFAULT_CLASS_PASSWORDS };
         CLASS_IDS.forEach(id => {
-            if (!classPasswords[id]) classPasswords[id] = DEFAULT_CLASS_PASSWORDS[id];
+            if (!classPasswords[id]) classPasswords[id] = DEFAULT_CLASS_PASSWORDS[id] || (id.replace(/[^A-Z]/gi, '').slice(0, 1).toUpperCase() + '2011');
         });
 
         function saveClassPasswords() {
             localStorage.setItem('maktab5_class_passwords_v1', JSON.stringify(classPasswords));
+        }
+
+        function renderSchoolClassTiles() {
+            const grid = document.getElementById('classesTwoSidesGrid');
+            if (!grid) return;
+            const ids = getActiveSchoolClassIds(currentSchoolNum);
+            const unlocked = isAdminUser();
+            const subLabel = unlocked ? '🔓 Qulfsiz kirish' : '🔒 Kod bilan kirish';
+
+            const leftCol = document.createElement('div');
+            leftCol.className = 'side-column';
+            const rightCol = document.createElement('div');
+            rightCol.className = 'side-column';
+
+            const half = Math.ceil(ids.length / 2);
+            ids.forEach((cid, idx) => {
+                const tile = document.createElement('div');
+                tile.className = 'class-tile';
+                tile.onclick = () => selectClass(cid);
+                tile.innerHTML = `
+                    <span class="unread-red-dot" id="dot-tile-${escapeHtml(cid)}"></span>
+                    <span class="c-name">${escapeHtml(formatShortClassBadge(cid))}</span>
+                    <span class="c-sub">${subLabel}</span>
+                `;
+                if (idx < half) leftCol.appendChild(tile);
+                else rightCol.appendChild(tile);
+            });
+
+            grid.innerHTML = '';
+            grid.appendChild(leftCol);
+            grid.appendChild(rightCol);
+
+            // Barcha sinflar tanlov ro'yxatlarini ham yangilash
+            syncDynamicClassSelects();
+            updateRedDotsUI();
+        }
+
+        function syncDynamicClassSelects() {
+            const ids = getActiveSchoolClassIds(currentSchoolNum);
+            const userSel = document.getElementById('userClassSelect');
+            if (userSel) {
+                const prevVal = userSel.value;
+                userSel.innerHTML = '<option value="">-- Sinfni tanlang --</option>' +
+                    ids.map(cid => `<option value="${escapeHtml(cid)}">${escapeHtml(CLASS_DISPLAY_NAMES[cid] || (formatShortClassBadge(cid) + ' sinf'))}</option>`).join('');
+                if (ids.includes(prevVal)) userSel.value = prevVal;
+            }
+            const setSel = document.getElementById('settingsClassSelect');
+            if (setSel) {
+                const prevS = setSel.value;
+                setSel.innerHTML = ids.map(cid => `<option value="${escapeHtml(cid)}">${escapeHtml(CLASS_DISPLAY_NAMES[cid] || (formatShortClassBadge(cid) + ' sinf'))}</option>`).join('');
+                if (ids.includes(prevS)) setSel.value = prevS;
+            }
+            const tSel = document.getElementById('tNewsTargetSelect');
+            if (tSel) {
+                const prevT = tSel.value;
+                tSel.innerHTML = `
+                    <option value="TEACHERS_ONLY">👩‍🏫 Faqat ustozlarga</option>
+                    <option value="ALL_CLASSES">🏫 Butun sinfga (Barcha sinflarga)</option>
+                ` + ids.map(cid => `<option value="${escapeHtml(cid)}">${escapeHtml(formatShortClassBadge(cid))} sinfga</option>`).join('');
+                if (prevT) tSel.value = prevT;
+            }
+        }
+
+        // ==========================================
+        // SINF QO'SHISH VA O'CHIRISH BOSHQARUVI (PAROL: sardor2011)
+        // ==========================================
+        const MANAGE_CLASSES_PASS = 'sardor2011';
+
+        function openManageClassesAuthModal() {
+            if (!isAdminUser()) {
+                showSyncToast("⛔ Bu bo‘lim faqat administratorlar uchun!", "err");
+                return;
+            }
+            openManageClassesPanelModal();
+        }
+
+        function closeManageClassesAuthModal() {
+            document.getElementById('manageClassesAuthModal').classList.remove('active');
+        }
+
+        function verifyManageClassesAuth() {
+            const entered = (document.getElementById('manageClassesAuthInput').value || '').trim();
+            if (entered === MANAGE_CLASSES_PASS) {
+                closeManageClassesAuthModal();
+                openManageClassesPanelModal();
+            } else {
+                document.getElementById('manageClassesAuthError').style.display = 'block';
+            }
+        }
+
+        function openManageClassesPanelModal() {
+            const sNum = currentSchoolNum || 5;
+            document.getElementById('manageClassesPanelTitle').innerText = `🏫 ${sNum}-maktab — Sinf qo‘shish / o‘chirish`;
+            document.getElementById('newClassNameInput').value = '';
+            document.getElementById('newClassPassInput').value = '';
+            renderManageClassesDeleteList();
+            document.getElementById('manageClassesPanelModal').classList.add('active');
+        }
+
+        function closeManageClassesPanelModal() {
+            document.getElementById('manageClassesPanelModal').classList.remove('active');
+        }
+
+        function renderManageClassesDeleteList() {
+            const box = document.getElementById('manageClassesDeleteList');
+            if (!box) return;
+            const ids = getActiveSchoolClassIds(currentSchoolNum);
+            box.innerHTML = '';
+            if (!ids.length) {
+                box.innerHTML = '<div style="color:#94a3b8; font-size:0.84rem; text-align:center;">Hozircha sinflar yo‘q.</div>';
+                return;
+            }
+            ids.forEach(cid => {
+                const label = CLASS_DISPLAY_NAMES[cid] || `${formatShortClassBadge(cid)} sinf`;
+                const pass = classPasswords[cid] || '';
+                const row = document.createElement('div');
+                row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px; background:rgba(15,23,42,0.88); padding:8px 10px; border-radius:10px; border:1px solid rgba(148,163,184,0.22); color:#f1f5f9;';
+                row.innerHTML = `
+                    <div>
+                        <div style="font-weight:700; font-size:0.9rem;">🎓 ${escapeHtml(label)}</div>
+                        <div style="font-size:0.75rem; color:#93c5fd;">🔑 Kod: ${escapeHtml(pass)}</div>
+                    </div>
+                    <button type="button" class="action-btn" style="background:#dc2626; padding:6px 11px; min-height:32px; font-size:0.8rem;" onclick="deleteClassFromCurrentSchool('${escapeHtml(cid)}')">
+                        🗑️ O‘chirish
+                    </button>
+                `;
+                box.appendChild(row);
+            });
+        }
+
+        function addNewClassToCurrentSchool() {
+            const nameRaw = (document.getElementById('newClassNameInput').value || '').trim().toUpperCase();
+            const passRaw = (document.getElementById('newClassPassInput').value || '').trim().toUpperCase();
+            if (!nameRaw) {
+                showSyncToast("❌ Sinf nomini kiriting (masalan: 10-A)!", "err");
+                return;
+            }
+            const cleanId = nameRaw.replace(/[^A-ZА-ЯЁ0-9]/gi, '').toUpperCase();
+            if (!cleanId) {
+                showSyncToast("❌ Sinf nomi noto‘g‘ri!", "err");
+                return;
+            }
+            const m = nameRaw.match(/^(\d+)\s*[-–—]?\s*([A-ZА-ЯЁ0-9]+)$/i);
+            const displayName = m ? `${m[1]}-"${m[2].toUpperCase()}" sinf` : `${nameRaw} sinf`;
+            const finalPass = passRaw || (cleanId.replace(/[^A-Z]/gi, '').slice(-1) || 'K') + '2011';
+
+            const sKey = String(currentSchoolNum || 5);
+            const ids = getActiveSchoolClassIds(sKey);
+            if (ids.includes(cleanId)) {
+                showSyncToast(`⚠️ ${displayName} allaqachon mavjud!`, "err");
+                return;
+            }
+
+            ids.push(cleanId);
+            schoolClassesMap[sKey] = ids;
+            CLASS_IDS = [...ids];
+            CLASS_DISPLAY_NAMES[cleanId] = displayName;
+            classPasswords[cleanId] = finalPass;
+
+            if (!allClassesStore[cleanId]) {
+                allClassesStore[cleanId] = createDefaultClassData(cleanId);
+            }
+
+            saveSchoolClassesMap();
+            saveClassPasswords();
+            saveAllClassesStore();
+
+            document.getElementById('newClassNameInput').value = '';
+            document.getElementById('newClassPassInput').value = '';
+            renderManageClassesDeleteList();
+            renderSchoolClassTiles();
+            pushAllToGitHub();
+            showSyncToast(`✅ ${displayName} qo‘shildi (Kod: ${finalPass})!`, "ok");
+        }
+
+        function deleteClassFromCurrentSchool(cid) {
+            const sKey = String(currentSchoolNum || 5);
+            const ids = getActiveSchoolClassIds(sKey);
+            if (ids.length <= 1) {
+                showSyncToast("⚠️ Kamida 1 ta sinf qolishi kerak!", "err");
+                return;
+            }
+            const label = CLASS_DISPLAY_NAMES[cid] || cid;
+            schoolClassesMap[sKey] = ids.filter(id => id !== cid);
+            CLASS_IDS = [...schoolClassesMap[sKey]];
+            saveSchoolClassesMap();
+            renderManageClassesDeleteList();
+            renderSchoolClassTiles();
+            pushAllToGitHub();
+            showSyncToast(`🗑️ ${label} o‘chirildi!`, "ok");
         }
 
         function deepClone(obj) {
@@ -1905,7 +2238,7 @@
         }
 
         function createDefaultClassData(classId) {
-            const cName = CLASS_DISPLAY_NAMES[classId];
+            const cName = CLASS_DISPLAY_NAMES[classId] || (formatShortClassBadge(classId) + ' sinf');
             const is9E = classId === '9E';
             return {
                 aboutData: {
@@ -2035,16 +2368,67 @@
         });
         const _fallbackAll = JSON.parse(localStorage.getItem('maktab5_all_classes_v1') || '{}');
         let allClassesStore = normalizeAllClassesStore(Object.keys(_loadedPerClass).length ? _loadedPerClass : _fallbackAll);
+
+        function getActiveSchoolId() {
+            const s = currentSchoolNum || Number(localStorage.getItem('bekobod_selected_school_v1')) || Number(localStorage.getItem('bekobod_user_school_v1')) || 5;
+            return String(s === 'ALL' ? 5 : s);
+        }
+
+        function getSchoolStoreKey(baseKey, schoolId = null) {
+            const sid = String(schoolId || getActiveSchoolId());
+            return `${baseKey}__school_${sid}`;
+        }
+
+        let schoolStoresMap = JSON.parse(localStorage.getItem('bekobod_school_stores_map_v1') || '{}');
+
+        function saveSchoolStoresMap() {
+            try {
+                localStorage.setItem('bekobod_school_stores_map_v1', JSON.stringify(schoolStoresMap));
+            } catch (e) {}
+        }
+
+        function ensureSchoolBucket(schoolId) {
+            const sid = String(schoolId || getActiveSchoolId());
+            if (!schoolStoresMap[sid]) {
+                schoolStoresMap[sid] = {
+                    allClassesStore: normalizeAllClassesStore({}),
+                    teacherNewsData: (sid === '5' && Array.isArray(teacherNewsData) && teacherNewsData.length) ? deepClone(teacherNewsData) : [],
+                    teacherChatMessages: (sid === '5' && Array.isArray(teacherChatMessages)) ? deepClone(teacherChatMessages) : []
+                };
+            } else {
+                schoolStoresMap[sid].allClassesStore = normalizeAllClassesStore(schoolStoresMap[sid].allClassesStore || {});
+                if (!Array.isArray(schoolStoresMap[sid].teacherNewsData)) schoolStoresMap[sid].teacherNewsData = [];
+                if (!Array.isArray(schoolStoresMap[sid].teacherChatMessages)) schoolStoresMap[sid].teacherChatMessages = [];
+            }
+            return schoolStoresMap[sid];
+        }
+
+        function syncActiveSchoolBucketToGlobals(schoolId = null) {
+            const sid = String(schoolId || getActiveSchoolId());
+            const bucket = ensureSchoolBucket(sid);
+            allClassesStore = normalizeAllClassesStore(bucket.allClassesStore);
+            teacherNewsData = deepClone(bucket.teacherNewsData);
+            teacherChatMessages = deepClone(bucket.teacherChatMessages);
+            bucket.allClassesStore = deepClone(allClassesStore);
+            saveSchoolStoresMap();
+        }
+
         saveAllClassesStore();
 
         function saveAllClassesStore() {
             try {
+                const sid = getActiveSchoolId();
+                const bucket = ensureSchoolBucket(sid);
+                bucket.allClassesStore = deepClone(allClassesStore);
+                bucket.teacherNewsData = deepClone(teacherNewsData);
+                bucket.teacherChatMessages = deepClone(teacherChatMessages);
+                saveSchoolStoresMap();
                 CLASS_IDS.forEach(id => {
                     if (allClassesStore[id]) {
-                        localStorage.setItem(`maktab5_class_${id}_v1`, JSON.stringify(allClassesStore[id]));
+                        localStorage.setItem(`maktab5_class_${id}_v1__school_${sid}`, JSON.stringify(allClassesStore[id]));
                     }
                 });
-                localStorage.setItem('maktab5_all_classes_v1', JSON.stringify(allClassesStore));
+                localStorage.setItem(`maktab5_all_classes_v1__school_${sid}`, JSON.stringify(allClassesStore));
             } catch (e) {}
         }
 
@@ -2165,7 +2549,101 @@
             return readPersistedOneTimeId();
         }
 
+        function updateAdminButtonsVisibility() {
+            const adminFlag = isAdminUser();
+            if (document.body) {
+                document.body.classList.toggle('is-admin-mode', adminFlag);
+            }
+            ['addSchoolMainBtn', 'addClassMainBtn'].forEach(btnId => {
+                const el = document.getElementById(btnId);
+                if (el) {
+                    el.style.setProperty('display', adminFlag ? 'inline-flex' : 'none', 'important');
+                }
+            });
+        }
+
+        
+        let _adminUsersListenerAttached = false;
+
+        function computeAdminPresenceCounts() {
+            const uid = getMyUserId();
+            const now = Date.now();
+            const mergedMap = { ...(registeredUsersMap || {}) };
+            if (uid) {
+                const prev = mergedMap[uid] || {};
+                mergedMap[uid] = {
+                    ...prev,
+                    id: uid,
+                    fullName: getSavedFullName() || prev.fullName || 'Admin',
+                    onlineOnSite: !document.hidden && document.visibilityState === 'visible',
+                    lastSeen: now
+                };
+            }
+            const usersArr = Object.values(mergedMap).filter(u => u && (u.id || u.fullName));
+            const totalCount = usersArr.length;
+            const onlineCount = usersArr.filter(u => {
+                if (uid && String(u.id) === String(uid)) {
+                    return !document.hidden && document.visibilityState === 'visible';
+                }
+                if (typeof u.lastSeen === 'number') {
+                    return (now - Number(u.lastSeen)) < 35000 && u.onlineOnSite !== false;
+                }
+                return Boolean(u.onlineOnSite);
+            }).length;
+            return { totalCount, onlineCount };
+        }
+
+        function updateAdminPresenceStatsUI() {
+            const statsEl = document.getElementById('adminPresenceStatsBadge');
+            if (!statsEl) return;
+            if (!isAdminUser()) {
+                statsEl.style.setProperty('display', 'none', 'important');
+                return;
+            }
+            const { totalCount, onlineCount } = computeAdminPresenceCounts();
+            statsEl.style.setProperty('display', 'inline-flex', 'important');
+            statsEl.style.alignItems = 'center';
+            statsEl.style.gap = '4px';
+            statsEl.innerText = `👥 Jami: ${totalCount} • 🟢 Online: ${onlineCount}`;
+        }
+
+        function attachAdminUsersRealtimeListener() {
+            if (!fbDb || _adminUsersListenerAttached) return;
+            _adminUsersListenerAttached = true;
+            fbDb.ref('users').on('value', (snap) => {
+                const val = snap.val();
+                if (val && typeof val === 'object') {
+                    registeredUsersMap = { ...registeredUsersMap, ...val };
+                    saveRegisteredUsersMap();
+                }
+                updateAdminPresenceStatsUI();
+            });
+        }
+
+        async function refreshAdminPresenceStats() {
+            if (!isAdminUser()) return;
+            if (fbDb) {
+                try {
+                    const snap = await fbDb.ref('users').once('value');
+                    const val = snap.val();
+                    if (val && typeof val === 'object') {
+                        registeredUsersMap = { ...registeredUsersMap, ...val };
+                        saveRegisteredUsersMap();
+                    }
+                } catch (e) {}
+            } else {
+                await loadSharedDataFromGitHub();
+            }
+            updateAdminPresenceStatsUI();
+            const { totalCount, onlineCount } = computeAdminPresenceCounts();
+            showSyncToast(`👑 Saytda jami: ${totalCount} ta • 🟢 Online: ${onlineCount} ta`, "ok");
+        }
+
         function updateUserIdBadge() {
+            updateAdminButtonsVisibility();
+        updateAdminPresenceStatsUI();
+            updateAdminPresenceStatsUI();
+            if (isAdminUser()) attachAdminUsersRealtimeListener();
             const badge = document.getElementById('myUserIdBadge');
             if (!badge) return;
             const uid = getMyUserId();
@@ -2190,6 +2668,19 @@
             const unlocked = isAdminUser();
             document.querySelectorAll('#homeView .class-tile .c-sub').forEach(el => {
                 el.innerText = unlocked ? '🔓 Qulfsiz kirish' : '🔒 Kod bilan kirish';
+            });
+            const editPairs = [
+                ['editAboutBtn', '✏️ Ma’lumotlarni tahrirlash', '🔒 Ma’lumotlarni tahrirlash'],
+                ['editScheduleBtn', '✏️ Jadvalni tahrirlash', '🔒 Jadvalni tahrirlash'],
+                ['editStudentsBtn', '✏️ Ismlarni tahrirlash', '🔒 Ismlarni tahrirlash'],
+                ['editNewsBtn', '✏️ E’lonlarni tahrirlash', '🔒 E’lonlarni tahrirlash'],
+                ['editTeachersBtn', '✏️ Tahrirlash', '🔒 Tahrirlash']
+            ];
+            editPairs.forEach(([id, adminTxt, userTxt]) => {
+                const btn = document.getElementById(id);
+                if (btn && !btn.classList.contains('save-btn')) {
+                    btn.innerHTML = unlocked ? adminTxt : userTxt;
+                }
             });
         }
 
@@ -2473,7 +2964,11 @@
             const modalIds = [
                 'classPassModal',
                 'teachersPassModal',
-                'editAuthModal'
+                'editAuthModal',
+                'manageClassesAuthModal',
+                'manageClassesPanelModal',
+                'manageSchoolsAuthModal',
+                'manageSchoolsPanelModal'
             ];
             return modalIds.some(id => {
                 const el = document.getElementById(id);
@@ -2545,18 +3040,35 @@
             renderNews();
 
             showTab('about', document.getElementById('nav-about'));
+            updateClassTilesLockUI();
             updateRedDotsUI();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         let currentSchoolNum = Number(localStorage.getItem('bekobod_selected_school_v1')) || null;
 
+        function getSchoolsList() {
+            if (Array.isArray(appMainSettings.schoolsList) && appMainSettings.schoolsList.length) {
+                return [...appMainSettings.schoolsList].map(Number).filter(n => n > 0).sort((a, b) => a - b);
+            }
+            const maxSchools = (appMainSettings && appMainSettings.totalSchools) || 19;
+            const list = [];
+            for (let i = 1; i <= maxSchools; i++) list.push(i);
+            appMainSettings.schoolsList = list;
+            saveAppMainSettings();
+            return list;
+        }
+
         function renderSchoolsGrid() {
             const grid = document.getElementById('schoolsGrid');
             if (!grid) return;
             grid.innerHTML = '';
-            const maxSchools = (appMainSettings && appMainSettings.totalSchools) || 19;
-            for (let num = 1; num <= maxSchools; num++) {
+            const schools = getSchoolsList();
+            const countLbl = document.getElementById('schoolsCountLabel');
+            if (countLbl) {
+                countLbl.innerText = schools.length ? `${schools[0]}–${schools[schools.length - 1]} maktablar (${schools.length} ta)` : 'Maktablar';
+            }
+            schools.forEach(num => {
                 const tile = document.createElement('div');
                 tile.className = 'class-tile';
                 tile.style.minHeight = '72px';
@@ -2570,7 +3082,102 @@
                     <span class="c-sub">${isOtherLocked ? '🔒 Ruxsat yo‘q' : '🏫 Kirish'}</span>
                 `;
                 grid.appendChild(tile);
+            });
+        }
+
+        // ==========================================
+        // MAKTAB QO'SHISH VA O'CHIRISH BOSHQARUVI (PAROL: sardor2011)
+        // ==========================================
+        function openManageSchoolsAuthModal() {
+            if (!isAdminUser()) {
+                showSyncToast("⛔ Bu bo‘lim faqat administratorlar uchun!", "err");
+                return;
             }
+            openManageSchoolsPanelModal();
+        }
+
+        function closeManageSchoolsAuthModal() {
+            document.getElementById('manageSchoolsAuthModal').classList.remove('active');
+        }
+
+        function verifyManageSchoolsAuth() {
+            const entered = (document.getElementById('manageSchoolsAuthInput').value || '').trim();
+            if (entered === MANAGE_CLASSES_PASS) {
+                closeManageSchoolsAuthModal();
+                openManageSchoolsPanelModal();
+            } else {
+                document.getElementById('manageSchoolsAuthError').style.display = 'block';
+            }
+        }
+
+        function openManageSchoolsPanelModal() {
+            document.getElementById('newSchoolNumInput').value = '';
+            renderManageSchoolsDeleteList();
+            document.getElementById('manageSchoolsPanelModal').classList.add('active');
+        }
+
+        function closeManageSchoolsPanelModal() {
+            document.getElementById('manageSchoolsPanelModal').classList.remove('active');
+        }
+
+        function renderManageSchoolsDeleteList() {
+            const box = document.getElementById('manageSchoolsDeleteList');
+            if (!box) return;
+            const schools = getSchoolsList();
+            box.innerHTML = '';
+            if (!schools.length) {
+                box.innerHTML = '<div style="color:#94a3b8; font-size:0.84rem; text-align:center;">Hozircha maktablar yo‘q.</div>';
+                return;
+            }
+            schools.forEach(num => {
+                const row = document.createElement('div');
+                row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px; background:rgba(15,23,42,0.88); padding:8px 10px; border-radius:10px; border:1px solid rgba(148,163,184,0.22); color:#f1f5f9;';
+                row.innerHTML = `
+                    <div style="font-weight:700; font-size:0.9rem;">🏫 ${num}-maktab</div>
+                    <button type="button" class="action-btn" style="background:#dc2626; padding:6px 11px; min-height:32px; font-size:0.8rem;" onclick="deleteSchoolFromList(${num})">
+                        🗑️ O‘chirish
+                    </button>
+                `;
+                box.appendChild(row);
+            });
+        }
+
+        function addNewSchoolToList() {
+            const num = parseInt(document.getElementById('newSchoolNumInput').value, 10);
+            if (!num || num < 1 || num > 500) {
+                showSyncToast("❌ Maktab raqamini kiriting (masalan: 20)!", "err");
+                return;
+            }
+            const schools = getSchoolsList();
+            if (schools.includes(num)) {
+                showSyncToast(`⚠️ ${num}-maktab allaqachon mavjud!`, "err");
+                return;
+            }
+            schools.push(num);
+            schools.sort((a, b) => a - b);
+            appMainSettings.schoolsList = schools;
+            appMainSettings.totalSchools = Math.max(...schools);
+            saveAppMainSettings();
+            document.getElementById('newSchoolNumInput').value = '';
+            renderManageSchoolsDeleteList();
+            renderSchoolsGrid();
+            pushAllToGitHub();
+            showSyncToast(`✅ ${num}-maktab qo‘shildi!`, "ok");
+        }
+
+        function deleteSchoolFromList(num) {
+            const schools = getSchoolsList();
+            if (schools.length <= 1) {
+                showSyncToast("⚠️ Kamida 1 ta maktab qolishi kerak!", "err");
+                return;
+            }
+            appMainSettings.schoolsList = schools.filter(n => n !== num);
+            appMainSettings.totalSchools = Math.max(...appMainSettings.schoolsList);
+            saveAppMainSettings();
+            renderManageSchoolsDeleteList();
+            renderSchoolsGrid();
+            pushAllToGitHub();
+            showSyncToast(`🗑️ ${num}-maktab o‘chirildi!`, "ok");
         }
 
         function updateSelectedSchoolHero(schoolNum) {
@@ -2593,6 +3200,14 @@
             }
             currentSchoolNum = schoolNum;
             localStorage.setItem('bekobod_selected_school_v1', String(schoolNum));
+            syncActiveSchoolBucketToGlobals(schoolNum);
+            if (teacherChatRef) {
+                teacherChatRef.off();
+                teacherChatRef = null;
+            }
+            if (teachersUnlocked || isAdminUser()) {
+                attachTeacherChatListener();
+            }
             updateTopLeftSettingsButton();
             updateSelectedSchoolHero(schoolNum);
             document.getElementById('mainHeaderTitle').innerText = `Bekobod shahar ${schoolNum}-maktab (9, 10, 11-SINF)`;
@@ -2600,6 +3215,7 @@
             document.getElementById('classView').classList.remove('active');
             document.getElementById('teachersView').classList.remove('active');
             document.getElementById('homeView').style.display = 'block';
+            renderSchoolClassTiles();
             updateFloatingBackVisibility();
             updateClassTilesLockUI();
             renderSmsAlertLogBox();
@@ -2649,6 +3265,7 @@
                 btn.innerHTML = '🔒 Tahrirlash';
                 btn.classList.remove('save-btn');
                 renderTeachers();
+            updateClassTilesLockUI();
                 return true;
             }
             if (isTeacherNewsEditing) {
@@ -2687,6 +3304,22 @@
             }
             if (document.getElementById('teachersPassModal').classList.contains('active')) {
                 closeTeachersPassModal();
+                return;
+            }
+            if (document.getElementById('manageClassesPanelModal').classList.contains('active')) {
+                closeManageClassesPanelModal();
+                return;
+            }
+            if (document.getElementById('manageClassesAuthModal').classList.contains('active')) {
+                closeManageClassesAuthModal();
+                return;
+            }
+            if (document.getElementById('manageSchoolsPanelModal').classList.contains('active')) {
+                closeManageSchoolsPanelModal();
+                return;
+            }
+            if (document.getElementById('manageSchoolsAuthModal').classList.contains('active')) {
+                closeManageSchoolsAuthModal();
                 return;
             }
 
@@ -2762,6 +3395,7 @@
             document.getElementById('classView').classList.remove('active');
             document.getElementById('teachersView').classList.remove('active');
             document.getElementById('homeView').style.display = 'block';
+            renderSchoolClassTiles();
             updateFloatingBackVisibility();
             updateClassTilesLockUI();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2988,6 +3622,10 @@
         }
 
         function openClassSettingsModal() {
+            if (isAdminUser()) {
+                showClassSettingsPanelModal();
+                return;
+            }
             pendingSettingsTarget = 'class';
             document.getElementById('settingsAuthInput').value = '';
             document.getElementById('settingsAuthError').style.display = 'none';
@@ -3057,6 +3695,9 @@
                 showSyncToast("❌ Maktablar soni 1 dan 50 gacha bo‘lsin!", "err");
                 return;
             }
+            const list = [];
+            for (let i = 1; i <= val; i++) list.push(i);
+            appMainSettings.schoolsList = list;
             appMainSettings.totalSchools = val;
             saveAppMainSettings();
             renderSchoolsGrid();
@@ -3236,13 +3877,15 @@
             const newPassNorm = normalizeCode(newPassRaw);
             const currentPass = normalizeCode(classPasswords[targetClass]);
 
-            if (!oldPass) {
-                showSettingsMsg("❌ Avval sinfning eski parolini kiriting!", false);
-                return;
-            }
-            if (oldPass !== currentPass) {
-                showSettingsMsg("❌ Eski parol noto‘g‘ri! Parol almashtirilmadi.", false);
-                return;
+            if (!isAdminUser()) {
+                if (!oldPass) {
+                    showSettingsMsg("❌ Avval sinfning eski parolini kiriting!", false);
+                    return;
+                }
+                if (oldPass !== currentPass) {
+                    showSettingsMsg("❌ Eski parol noto‘g‘ri! Parol almashtirilmadi.", false);
+                    return;
+                }
             }
             if (!newPassNorm || newPassNorm.length < 3) {
                 showSettingsMsg("❌ Yangi parol kamida 3 ta belgidan iborat bo‘lsin!", false);
@@ -4159,35 +4802,44 @@ function renderNews() {
                 return;
             }
 
-            const payloadItem = { date, title, text, durationHours: hours, expiresAt };
+            const activeSchoolForAlert = currentSchoolNum || Number(localStorage.getItem('bekobod_user_school_v1')) || 5;
+            const sid = String(activeSchoolForAlert);
+            const bucket = ensureSchoolBucket(sid);
+            const targetSchoolClasses = Array.isArray(schoolClassesMap[sid]) && schoolClassesMap[sid].length
+                ? schoolClassesMap[sid]
+                : [...DEFAULT_CLASS_IDS];
+            const payloadItem = { date, title, text, durationHours: hours, expiresAt, schoolId: Number(activeSchoolForAlert) };
 
             if (target === 'ALL_CLASSES') {
-                CLASS_IDS.forEach(cid => {
-                    if (!allClassesStore[cid]) allClassesStore[cid] = createDefaultClassData(cid);
-                    if (!Array.isArray(allClassesStore[cid].newsItems)) allClassesStore[cid].newsItems = [];
-                    allClassesStore[cid].newsItems.unshift({
+                targetSchoolClasses.forEach(cid => {
+                    if (!bucket.allClassesStore[cid]) bucket.allClassesStore[cid] = createDefaultClassData(cid);
+                    if (!Array.isArray(bucket.allClassesStore[cid].newsItems)) bucket.allClassesStore[cid].newsItems = [];
+                    bucket.allClassesStore[cid].newsItems.unshift({
                         ...payloadItem,
                         title: `📢 ${title}`
                     });
                 });
+                allClassesStore = normalizeAllClassesStore(bucket.allClassesStore);
                 saveAllClassesStore();
-                showSyncToast(`✅ E’lon ${hours} soatga butun sinflarga yuborildi!`, "ok");
-            } else if (CLASS_IDS.includes(target)) {
-                if (!allClassesStore[target]) allClassesStore[target] = createDefaultClassData(target);
-                if (!Array.isArray(allClassesStore[target].newsItems)) allClassesStore[target].newsItems = [];
-                allClassesStore[target].newsItems.unshift({
+                showSyncToast(`✅ E’lon faqat ${activeSchoolForAlert}-maktab sinflariga (${hours} soatga) yuborildi!`, "ok");
+            } else if (targetSchoolClasses.includes(target) || CLASS_IDS.includes(target)) {
+                if (!bucket.allClassesStore[target]) bucket.allClassesStore[target] = createDefaultClassData(target);
+                if (!Array.isArray(bucket.allClassesStore[target].newsItems)) bucket.allClassesStore[target].newsItems = [];
+                bucket.allClassesStore[target].newsItems.unshift({
                     ...payloadItem,
                     title: `📢 ${title}`
                 });
+                allClassesStore = normalizeAllClassesStore(bucket.allClassesStore);
                 saveAllClassesStore();
-                showSyncToast(`✅ E’lon ${hours} soatga ${CLASS_DISPLAY_NAMES[target]}ga yuborildi!`, "ok");
+                showSyncToast(`✅ E’lon faqat ${activeSchoolForAlert}-maktab ${CLASS_DISPLAY_NAMES[target] || target}ga (${hours} soatga) yuborildi!`, "ok");
             } else {
-                teacherNewsData.unshift(payloadItem);
-                localStorage.setItem('maktab5_teacher_news_v1', JSON.stringify(teacherNewsData));
-                showSyncToast(`✅ Ustozlar e’loniga ${hours} soatga qo‘shildi!`, "ok");
+                bucket.teacherNewsData.unshift(payloadItem);
+                teacherNewsData = deepClone(bucket.teacherNewsData);
+                localStorage.setItem(`maktab5_teacher_news_v1__school_${sid}`, JSON.stringify(teacherNewsData));
+                saveSchoolStoresMap();
+                showSyncToast(`✅ E’lon faqat ${activeSchoolForAlert}-maktab ustozlariga (${hours} soatga) yuborildi!`, "ok");
             }
 
-            const activeSchoolForAlert = currentSchoolNum || Number(localStorage.getItem('bekobod_user_school_v1')) || 5;
             dispatchTeacherAnnouncementAlerts(activeSchoolForAlert, target, title, text, date);
 
             dIn.value = '';
@@ -4425,8 +5077,13 @@ function renderNews() {
             if (!cfg.token) return Promise.resolve();
 
             _githubPushChain = _githubPushChain.then(async () => {
+                saveAllClassesStore();
                 const payload = {
                     allClassesStore,
+                    schoolStoresMap,
+                    schoolsList: getSchoolsList(),
+                    schoolClassesMap,
+                    CLASS_DISPLAY_NAMES,
                     classPasswords,
                     teachersListData,
                     teacherNewsData,
@@ -4549,7 +5206,10 @@ function renderNews() {
         document.addEventListener('visibilitychange', updateMyOnlinePresence);
         window.addEventListener('focus', updateMyOnlinePresence);
         window.addEventListener('blur', updateMyOnlinePresence);
-        setInterval(updateMyOnlinePresence, 15000);
+        setInterval(() => {
+            updateMyOnlinePresence();
+            updateAdminPresenceStatsUI();
+        }, 10000);
 
         function saveMyMkAndPhoneFromSettings() {
             const mkVal = (document.getElementById('settingsMyMkInput') ? document.getElementById('settingsMyMkInput').value : '').trim();
@@ -4742,6 +5402,44 @@ function renderNews() {
                     if (!res || !res.ok) return;
                     data = await res.json();
                 }
+                if (data.schoolStoresMap && typeof data.schoolStoresMap === 'object') {
+                    Object.keys(data.schoolStoresMap).forEach(sKey => {
+                        const remoteB = data.schoolStoresMap[sKey];
+                        if (!remoteB || typeof remoteB !== 'object') return;
+                        const localB = ensureSchoolBucket(sKey);
+                        const rNews = Array.isArray(remoteB.teacherNewsData) ? remoteB.teacherNewsData : [];
+                        const lNews = Array.isArray(localB.teacherNewsData) ? localB.teacherNewsData : [];
+                        const seenN = new Set();
+                        const mergedN = [];
+                        [...rNews, ...lNews].forEach(n => {
+                            if (!n || isNewsExpired(n)) return;
+                            const k = `${n.date || ''}|${n.title || ''}|${n.text || ''}|${n.expiresAt || ''}`;
+                            if (!seenN.has(k)) { seenN.add(k); mergedN.push(n); }
+                        });
+                        localB.teacherNewsData = mergedN;
+
+                        if (remoteB.allClassesStore && typeof remoteB.allClassesStore === 'object') {
+                            Object.keys(remoteB.allClassesStore).forEach(cid => {
+                                const rCls = remoteB.allClassesStore[cid];
+                                if (!rCls) return;
+                                if (!localB.allClassesStore[cid]) localB.allClassesStore[cid] = createDefaultClassData(cid);
+                                const rCNews = Array.isArray(rCls.newsItems) ? rCls.newsItems : [];
+                                const lCNews = Array.isArray(localB.allClassesStore[cid].newsItems) ? localB.allClassesStore[cid].newsItems : [];
+                                const seenCN = new Set();
+                                const mergedCN = [];
+                                [...rCNews, ...lCNews].forEach(n => {
+                                    if (!n || isNewsExpired(n)) return;
+                                    const k = `${n.date || ''}|${n.title || ''}|${n.text || ''}|${n.expiresAt || ''}`;
+                                    if (!seenCN.has(k)) { seenCN.add(k); mergedCN.push(n); }
+                                });
+                                localB.allClassesStore[cid].newsItems = mergedCN;
+                            });
+                        }
+                    });
+                    saveSchoolStoresMap();
+                    syncActiveSchoolBucketToGlobals(getActiveSchoolId());
+                }
+
                 if (data.allClassesStore) {
                     const prevStore = deepClone(allClassesStore);
                     const nextStore = normalizeAllClassesStore(data.allClassesStore);
@@ -4776,6 +5474,20 @@ function renderNews() {
                     });
                     allClassesStore = nextStore;
                     saveAllClassesStore();
+                }
+                if (Array.isArray(data.schoolsList) && data.schoolsList.length) {
+                    appMainSettings.schoolsList = data.schoolsList.map(Number).filter(n => n > 0).sort((a, b) => a - b);
+                    appMainSettings.totalSchools = Math.max(...appMainSettings.schoolsList);
+                    saveAppMainSettings();
+                    renderSchoolsGrid();
+                }
+                if (data.schoolClassesMap && typeof data.schoolClassesMap === 'object') {
+                    schoolClassesMap = { ...schoolClassesMap, ...data.schoolClassesMap };
+                    saveSchoolClassesMap();
+                }
+                if (data.CLASS_DISPLAY_NAMES && typeof data.CLASS_DISPLAY_NAMES === 'object') {
+                    CLASS_DISPLAY_NAMES = { ...DEFAULT_CLASS_DISPLAY_NAMES, ...data.CLASS_DISPLAY_NAMES };
+                    saveSchoolClassesMap();
                 }
                 if (data.classPasswords) {
                     classPasswords = { ...DEFAULT_CLASS_PASSWORDS, ...data.classPasswords };
@@ -4945,6 +5657,7 @@ function renderNews() {
             });
         }
         updateMyOnlinePresence();
+        updateAdminButtonsVisibility();
         renderSchoolsGrid();
         updateFloatingBackVisibility();
         animateParticles();
