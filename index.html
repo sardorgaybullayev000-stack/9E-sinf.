@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -90,7 +89,7 @@
             animation: gradientBG 12s ease infinite;
             color: white;
             text-align: center;
-            padding: 10px 12px 16px;
+            padding: calc(8px + env(safe-area-inset-top)) 12px 16px;
             border-bottom-left-radius: 18px;
             border-bottom-right-radius: 18px;
             box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
@@ -109,13 +108,12 @@
             gap: 6px;
             max-width: 960px;
             margin: 0 auto 6px;
-            padding-left: 0;
-            padding-right: 0;
+            padding-left: 132px;
+            padding-right: 112px;
         }
 
         .top-pill-btn {
             background: rgba(255, 255, 255, 0.2);
-            -webkit-backdrop-filter: blur(8px);
             backdrop-filter: blur(8px);
             color: #ffffff;
             text-decoration: none;
@@ -140,7 +138,6 @@
         .school-badge {
             display: inline-block;
             background: rgba(255, 255, 255, 0.18);
-            -webkit-backdrop-filter: blur(6px);
             backdrop-filter: blur(6px);
             padding: 3px 10px;
             border-radius: 14px;
@@ -192,7 +189,6 @@
 
         .home-card {
             background: var(--card);
-            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
             border-radius: 20px;
             padding: 18px 16px;
@@ -389,7 +385,6 @@
 
         .card {
             background: var(--card);
-            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
             padding: 16px;
             border-radius: 16px;
@@ -773,7 +768,6 @@
             position: fixed;
             inset: 0;
             background: rgba(15, 23, 42, 0.65);
-            -webkit-backdrop-filter: blur(4px);
             backdrop-filter: blur(4px);
             display: none;
             align-items: center;
@@ -1203,144 +1197,6 @@
                 padding-right: 12px !important;
             }
         }
-    
-        html {
-            height: -webkit-fill-available;
-            -webkit-text-size-adjust: 100%;
-        }
-
-        body {
-            min-height: 100vh;
-            min-height: 100dvh;
-            min-height: -webkit-fill-available;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        button, input, select, textarea, .class-tile, .top-pill-btn, .back-btn, .chat-back-btn, .action-btn {
-            touch-action: manipulation;
-            -webkit-appearance: none;
-        }
-
-        select {
-            -webkit-appearance: menulist;
-            appearance: menulist;
-        }
-
-        /* iOS Safari avtomatik zoom bo'lmasligi uchun kamida 16px */
-        @media screen and (max-width: 768px) {
-            input[type="text"],
-            input[type="password"],
-            input[type="number"],
-            textarea,
-            select {
-                font-size: 16px !important;
-            }
-        }
-
-        .chat-messages-box,
-        .db-modal-box,
-        #teachersView,
-        #adminApplicationsListBox,
-        #manageClassesDeleteList,
-        #manageSchoolsDeleteList {
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .modal-overlay {
-            min-height: 100vh;
-            min-height: 100dvh;
-            padding-top: max(14px, env(safe-area-inset-top));
-            padding-bottom: max(14px, env(safe-area-inset-bottom));
-            padding-left: max(14px, env(safe-area-inset-left));
-            padding-right: max(14px, env(safe-area-inset-right));
-        }
-
-        .db-modal-box {
-            max-height: 85dvh;
-        }
-
-        /* Tepa status va tezkor tugmalar paneli (iPhone notch/Dynamic Island bilan to'qnashmaydi) */
-        .top-status-strip {
-            position: sticky;
-            top: 0;
-            z-index: 2500;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 6px;
-            padding: calc(6px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left));
-            background: rgba(5, 7, 13, 0.88);
-            -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-        }
-
-        .top-status-left, .top-status-right {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .status-chip-btn {
-            background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,58,138,0.92));
-            border: 1px solid rgba(96,165,250,0.65);
-            color: #e0f2fe;
-            padding: 5px 10px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        }
-
-        .status-chip-id {
-            background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,58,138,0.92));
-            border: 1px solid rgba(253,224,71,0.75);
-            color: #fde047;
-            padding: 5px 10px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .status-chip-online {
-            background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(20,83,45,0.9));
-            border: 1px solid rgba(74,222,128,0.7);
-            color: #ecfdf5;
-            padding: 5px 10px;
-            border-radius: 12px;
-            font-size: 0.73rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        #teachersView {
-            height: 100vh;
-            height: 100dvh;
-            padding-bottom: calc(44px + env(safe-area-inset-bottom)) !important;
-        }
-
-        .teachers-sticky-bar {
-            background: linear-gradient(135deg, #0f172a, #1e3a8a);
-            padding: calc(10px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
-            border-bottom: 1px solid rgba(96,165,250,0.3);
-            position: sticky;
-            top: 0;
-            z-index: 20;
-        }
-
     </style>
 
     <!-- Firebase SDK (Realtime Database) -->
@@ -1348,15 +1204,10 @@
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 </head>
 <body>
-    <div class="top-status-strip">
-        <div class="top-status-left">
-            <button type="button" id="floatingLeftBackBtn" class="status-chip-btn" onclick="goBackUniversal()" style="display:none;">⬅️ Orqaga qaytish</button>
-            <button type="button" id="adminApplicationsCornerBtn" class="status-chip-btn" onclick="openAdminApplicationsModal()" title="Faqat adminlar uchun: kelib tushgan murojaatlar" style="display:none; background:linear-gradient(135deg, rgba(15,23,42,0.95), rgba(146,64,14,0.94)); border-color:rgba(253,224,71,0.85); color:#fef08a;">📋 Murojaatlar <span id="adminAppsCountBadge" style="background:#ef4444; color:#ffffff; border-radius:10px; padding:1px 6px; font-size:0.7rem; font-weight:800;">0</span></button>
-        </div>
-        <div class="top-status-right">
-            <div id="myUserIdBadge" class="status-chip-id" onclick="copyMyUserId()" title="ID nusxalash uchun bosing" style="display:none;">🆔 ID: ------</div>
-</div>
-    </div>
+    <button type="button" id="adminApplicationsCornerBtn" onclick="openAdminApplicationsModal()" title="Faqat adminlar uchun: kelib tushgan murojaatlar" style="display:none; position:fixed; top:calc(8px + env(safe-area-inset-top)); left:10px; z-index:2600; background:linear-gradient(135deg, rgba(15,23,42,0.95), rgba(146,64,14,0.94)); border:1.5px solid rgba(253,224,71,0.85); color:#fef08a; padding:5px 11px; border-radius:14px; font-size:0.78rem; font-weight:800; letter-spacing:0.2px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.45); backdrop-filter:blur(8px); align-items:center; gap:5px;">📋 Murojaatlar <span id="adminAppsCountBadge" style="background:#ef4444; color:#ffffff; border-radius:10px; padding:1px 6px; font-size:0.7rem; font-weight:800;">0</span></button>
+    <button type="button" id="floatingLeftBackBtn" onclick="goBackUniversal()" style="display:none; position:fixed; top:calc(8px + env(safe-area-inset-top)); left:10px; z-index:3500; background:linear-gradient(135deg, rgba(15,23,42,0.94), rgba(30,58,138,0.94)); border:1.5px solid rgba(96,165,250,0.8); color:#e0f2fe; padding:5px 11px; border-radius:14px; font-size:0.78rem; font-weight:800; letter-spacing:0.2px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.45); backdrop-filter:blur(8px); align-items:center; gap:4px;">⬅️ Orqaga qaytish</button>
+    <div id="myUserIdBadge" onclick="copyMyUserId()" title="ID nusxalash uchun bosing" style="display:none; position:fixed; top:calc(8px + env(safe-area-inset-top)); right:10px; z-index:2500; background:linear-gradient(135deg, rgba(15,23,42,0.94), rgba(30,58,138,0.94)); border:1.5px solid rgba(253,224,71,0.8); color:#fde047; padding:5px 11px; border-radius:14px; font-size:0.78rem; font-weight:800; letter-spacing:0.4px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.45); backdrop-filter:blur(8px);">🆔 ID: ------</div>
+    <div id="adminPresenceStatsBadge" onclick="refreshAdminPresenceStats()" title="Saytdagi jami va online foydalanuvchilar (yangilash uchun bosing)" style="display:inline-flex; position:fixed; top:calc(38px + env(safe-area-inset-top)); right:10px; z-index:2500; background:linear-gradient(135deg, rgba(15,23,42,0.94), rgba(20,83,45,0.92)); border:1.5px solid rgba(74,222,128,0.75); color:#ecfdf5; padding:4px 10px; border-radius:12px; font-size:0.73rem; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.45); backdrop-filter:blur(8px); align-items:center; gap:4px;">👥 Jami: 1 • 🟢 Online: 1</div>
 
     <div id="ambient-glow"></div>
     <canvas id="particles-canvas"></canvas>
@@ -1378,7 +1229,7 @@
         <div class="home-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
                 <span id="schoolsCountLabel" style="font-size:0.78rem; color:#94a3b8; font-weight:600;">1–19 maktablar</span>
-                <button type="button" id="addSchoolMainBtn" class="action-btn admin-only-control" onclick="openManageSchoolsAuthModal()" style="background:linear-gradient(135deg, #2563eb, #0284c7); border:1.5px solid rgba(147,197,253,0.7); padding:8px 14px; border-radius:12px; font-size:0.84rem; font-weight:800; box-shadow:0 4px 14px rgba(37,99,235,0.35);">
+                <button type="button" id="addSchoolMainBtn" class="action-btn" onclick="openManageSchoolsAuthModal()" style="background:linear-gradient(135deg, #2563eb, #0284c7); border:1.5px solid rgba(147,197,253,0.7); padding:8px 14px; border-radius:12px; font-size:0.84rem; font-weight:800; box-shadow:0 4px 14px rgba(37,99,235,0.35);">
                     ➕ Maktab qo‘shish
                 </button>
             </div>
@@ -1643,7 +1494,7 @@
 
     <!-- 3. USTOZLAR UCHUN ALOHIDA OYNA -->
     <div id="teachersView" style="position:fixed; inset:0; z-index:900; background:#05070d; overflow-y:auto; padding-bottom:40px;">
-        <div class="teachers-sticky-bar">
+        <div style="background:linear-gradient(135deg, #0f172a, #1e3a8a); padding:calc(12px + env(safe-area-inset-top)) 124px 12px 140px; border-bottom:1px solid rgba(96,165,250,0.3); position:sticky; top:0; z-index:20;">
             <div style="max-width:960px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <div style="display:flex; gap:6px; align-items:center;">
                     <button type="button" class="back-btn" onclick="openClassSettingsModal()">⚙️ Sinflar sozlamalari</button>
@@ -1749,8 +1600,7 @@
     </footer>
 
     <!-- ISM, FAMILIYA VA SINF MODALI -->
-    <div class="modal-overlay" id="fullNameModal" style="z-index:3000; background:rgba(5, 7, 13, 0.92); -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);">
+    <div class="modal-overlay" id="fullNameModal" style="z-index:3000; background:rgba(5, 7, 13, 0.92); backdrop-filter:blur(12px);">
         <div class="modal-box" style="max-width:380px; text-align:left;">
             <h3 style="text-align:center;">👤 Ma’lumotlaringizni kiriting</h3>
             <p style="text-align:center;">Ism, familiya va qaysi sinfda o‘qishingizni kiriting — tizim sizga avtomatik ID beradi.</p>
@@ -2266,13 +2116,15 @@
 
             const half = Math.ceil(ids.length / 2);
             ids.forEach((cid, idx) => {
+                const expelled = isCurrentUserExpelledFromClass(cid);
                 const tile = document.createElement('div');
                 tile.className = 'class-tile';
+                if (expelled) tile.style.opacity = '0.42';
                 tile.onclick = () => selectClass(cid);
                 tile.innerHTML = `
                     <span class="unread-red-dot" id="dot-tile-${escapeHtml(cid)}"></span>
                     <span class="c-name">${escapeHtml(formatShortClassBadge(cid))}</span>
-                    <span class="c-sub">${subLabel}</span>
+                    <span class="c-sub">${expelled ? '⛔ Sinfdan chetlatilgan' : subLabel}</span>
                 `;
                 if (idx < half) leftCol.appendChild(tile);
                 else rightCol.appendChild(tile);
@@ -2399,14 +2251,15 @@
                 return;
             }
 
-            clearClassDeletedMark(sKey, cleanId);
             ids.push(cleanId);
             schoolClassesMap[sKey] = ids;
             CLASS_IDS = [...ids];
             CLASS_DISPLAY_NAMES[cleanId] = displayName;
             classPasswords[cleanId] = finalPass;
 
-            allClassesStore[cleanId] = createDefaultClassData(cleanId);
+            if (!allClassesStore[cleanId]) {
+                allClassesStore[cleanId] = createDefaultClassData(cleanId);
+            }
 
             saveSchoolClassesMap();
             saveClassPasswords();
@@ -2430,13 +2283,11 @@
             const label = CLASS_DISPLAY_NAMES[cid] || cid;
             schoolClassesMap[sKey] = ids.filter(id => id !== cid);
             CLASS_IDS = [...schoolClassesMap[sKey]];
-            markClassDeletedPermanently(sKey, cid);
             saveSchoolClassesMap();
-            saveAllClassesStore();
             renderManageClassesDeleteList();
             renderSchoolClassTiles();
-            pushAllToGitHub(0);
-            showSyncToast(`🗑️ ${label} butunlay o‘chirildi!`, "ok");
+            pushAllToGitHub();
+            showSyncToast(`🗑️ ${label} o‘chirildi!`, "ok");
         }
 
         function deepClone(obj) {
@@ -2614,256 +2465,6 @@
             saveSchoolStoresMap();
         }
 
-        const DELETED_ITEMS_KEY = 'bekobod_permanently_deleted_v1';
-        let permanentlyDeleted = JSON.parse(localStorage.getItem(DELETED_ITEMS_KEY) || 'null') || {
-            schools: [],
-            classes: {},
-            students: {},
-            news: {},
-            teacherNews: [],
-            teachers: [],
-            media: {},
-            lessons: {}
-        };
-
-        function ensureDeletedRegistryShape() {
-            if (!permanentlyDeleted || typeof permanentlyDeleted !== 'object') {
-                permanentlyDeleted = {};
-            }
-            if (!Array.isArray(permanentlyDeleted.schools)) permanentlyDeleted.schools = [];
-            if (!permanentlyDeleted.classes || typeof permanentlyDeleted.classes !== 'object') permanentlyDeleted.classes = {};
-            if (!permanentlyDeleted.students || typeof permanentlyDeleted.students !== 'object') permanentlyDeleted.students = {};
-            if (!permanentlyDeleted.news || typeof permanentlyDeleted.news !== 'object') permanentlyDeleted.news = {};
-            if (!Array.isArray(permanentlyDeleted.teacherNews)) permanentlyDeleted.teacherNews = [];
-            if (!Array.isArray(permanentlyDeleted.teachers)) permanentlyDeleted.teachers = [];
-            if (!permanentlyDeleted.media || typeof permanentlyDeleted.media !== 'object') permanentlyDeleted.media = {};
-            if (!permanentlyDeleted.lessons || typeof permanentlyDeleted.lessons !== 'object') permanentlyDeleted.lessons = {};
-        }
-
-        function savePermanentlyDeleted() {
-            ensureDeletedRegistryShape();
-            try {
-                localStorage.setItem(DELETED_ITEMS_KEY, JSON.stringify(permanentlyDeleted));
-            } catch (e) {}
-            if (fbDb) {
-                fbDb.ref('permanently_deleted').set(permanentlyDeleted).catch(() => {});
-            }
-        }
-
-        function markSchoolDeletedPermanently(schoolNum) {
-            ensureDeletedRegistryShape();
-            const n = Number(schoolNum);
-            if (!permanentlyDeleted.schools.includes(n)) {
-                permanentlyDeleted.schools.push(n);
-            }
-            const sKey = String(n);
-            delete schoolStoresMap[sKey];
-            delete schoolClassesMap[sKey];
-            saveSchoolStoresMap();
-            saveSchoolClassesMap();
-            savePermanentlyDeleted();
-            if (fbDb) {
-                fbDb.ref('chats/school_' + n).remove().catch(() => {});
-            }
-        }
-
-        function clearSchoolDeletedMark(schoolNum) {
-            ensureDeletedRegistryShape();
-            const n = Number(schoolNum);
-            permanentlyDeleted.schools = permanentlyDeleted.schools.filter(x => Number(x) !== n);
-            savePermanentlyDeleted();
-        }
-
-        function markClassDeletedPermanently(schoolNum, cid) {
-            ensureDeletedRegistryShape();
-            const sKey = String(schoolNum || 5);
-            if (!Array.isArray(permanentlyDeleted.classes[sKey])) permanentlyDeleted.classes[sKey] = [];
-            if (!permanentlyDeleted.classes[sKey].includes(cid)) {
-                permanentlyDeleted.classes[sKey].push(cid);
-            }
-            if (schoolStoresMap[sKey] && schoolStoresMap[sKey].allClassesStore) {
-                delete schoolStoresMap[sKey].allClassesStore[cid];
-            }
-            if (allClassesStore[cid]) {
-                delete allClassesStore[cid];
-            }
-            try {
-                localStorage.removeItem(`maktab5_class_${cid}_v1`);
-                localStorage.removeItem(`maktab5_class_${cid}_v1__school_${sKey}`);
-            } catch (e) {}
-            savePermanentlyDeleted();
-            if (fbDb) {
-                fbDb.ref('chats/school_' + sKey + '/classes/' + cid).remove().catch(() => {});
-            }
-        }
-
-        function clearClassDeletedMark(schoolNum, cid) {
-            ensureDeletedRegistryShape();
-            const sKey = String(schoolNum || 5);
-            if (Array.isArray(permanentlyDeleted.classes[sKey])) {
-                permanentlyDeleted.classes[sKey] = permanentlyDeleted.classes[sKey].filter(x => x !== cid);
-            }
-            savePermanentlyDeleted();
-        }
-
-        function getClassScopedKey(classId) {
-            return `${getActiveSchoolId()}::${classId || currentClassId || 'default'}`;
-        }
-
-        function studentSignature(name) {
-            return String(name || '').trim().toLowerCase();
-        }
-
-        function newsSignature(item) {
-            if (!item) return '';
-            return `${String(item.date || '').trim()}|${String(item.title || '').trim()}|${String(item.text || '').trim()}`;
-        }
-
-        function teacherSignature(t) {
-            if (!t) return '';
-            return `${String(t.name || '').trim().toLowerCase()}|${String(t.subject || '').trim().toLowerCase()}`;
-        }
-
-        function mediaSignature(m) {
-            if (!m) return '';
-            return `${String(m.type || '')}|${String(m.name || '')}|${String(m.createdAt || '')}|${String(m.src || '').slice(0, 64)}`;
-        }
-
-        function markStudentDeleted(classId, studentName) {
-            ensureDeletedRegistryShape();
-            const key = getClassScopedKey(classId);
-            if (!Array.isArray(permanentlyDeleted.students[key])) permanentlyDeleted.students[key] = [];
-            const sig = studentSignature(studentName);
-            if (sig && !permanentlyDeleted.students[key].includes(sig)) {
-                permanentlyDeleted.students[key].push(sig);
-            }
-            savePermanentlyDeleted();
-        }
-
-        function clearStudentDeletedMark(classId, studentName) {
-            ensureDeletedRegistryShape();
-            const key = getClassScopedKey(classId);
-            const sig = studentSignature(studentName);
-            if (Array.isArray(permanentlyDeleted.students[key])) {
-                permanentlyDeleted.students[key] = permanentlyDeleted.students[key].filter(x => x !== sig);
-                savePermanentlyDeleted();
-            }
-        }
-
-        function markNewsDeleted(classId, item) {
-            ensureDeletedRegistryShape();
-            const key = getClassScopedKey(classId);
-            if (!Array.isArray(permanentlyDeleted.news[key])) permanentlyDeleted.news[key] = [];
-            const sig = newsSignature(item);
-            if (sig && !permanentlyDeleted.news[key].includes(sig)) {
-                permanentlyDeleted.news[key].push(sig);
-            }
-            savePermanentlyDeleted();
-        }
-
-        function clearNewsDeletedMark(classId, item) {
-            ensureDeletedRegistryShape();
-            const key = getClassScopedKey(classId);
-            const sig = newsSignature(item);
-            if (Array.isArray(permanentlyDeleted.news[key])) {
-                permanentlyDeleted.news[key] = permanentlyDeleted.news[key].filter(x => x !== sig);
-                savePermanentlyDeleted();
-            }
-        }
-
-        function markTeacherNewsDeleted(item) {
-            ensureDeletedRegistryShape();
-            const sig = newsSignature(item);
-            if (sig && !permanentlyDeleted.teacherNews.includes(sig)) {
-                permanentlyDeleted.teacherNews.push(sig);
-                savePermanentlyDeleted();
-            }
-        }
-
-        function clearTeacherNewsDeletedMark(item) {
-            ensureDeletedRegistryShape();
-            const sig = newsSignature(item);
-            permanentlyDeleted.teacherNews = permanentlyDeleted.teacherNews.filter(x => x !== sig);
-            savePermanentlyDeleted();
-        }
-
-        function markTeacherDeleted(teacherObj) {
-            ensureDeletedRegistryShape();
-            const sig = teacherSignature(teacherObj);
-            if (sig && !permanentlyDeleted.teachers.includes(sig)) {
-                permanentlyDeleted.teachers.push(sig);
-                savePermanentlyDeleted();
-            }
-        }
-
-        function clearTeacherDeletedMark(teacherObj) {
-            ensureDeletedRegistryShape();
-            const sig = teacherSignature(teacherObj);
-            permanentlyDeleted.teachers = permanentlyDeleted.teachers.filter(x => x !== sig);
-            savePermanentlyDeleted();
-        }
-
-        function markMediaDeleted(classId, mediaObj) {
-            ensureDeletedRegistryShape();
-            const key = getClassScopedKey(classId);
-            if (!Array.isArray(permanentlyDeleted.media[key])) permanentlyDeleted.media[key] = [];
-            const sig = mediaSignature(mediaObj);
-            if (sig && !permanentlyDeleted.media[key].includes(sig)) {
-                permanentlyDeleted.media[key].push(sig);
-            }
-            savePermanentlyDeleted();
-        }
-
-        function markLessonDeleted(classId, dayName, lessonObj) {
-            ensureDeletedRegistryShape();
-            const key = getClassScopedKey(classId);
-            if (!permanentlyDeleted.lessons[key]) permanentlyDeleted.lessons[key] = [];
-            const sig = `${dayName || ''}|${String((lessonObj && lessonObj.subject) || '').trim().toLowerCase()}|${String((lessonObj && lessonObj.teacher) || '').trim().toLowerCase()}`;
-            if (!permanentlyDeleted.lessons[key].includes(sig)) {
-                permanentlyDeleted.lessons[key].push(sig);
-            }
-            savePermanentlyDeleted();
-        }
-
-        function clearLessonDeletedMark(classId, dayName, lessonObj) {
-            ensureDeletedRegistryShape();
-            const key = getClassScopedKey(classId);
-            if (!Array.isArray(permanentlyDeleted.lessons[key])) return;
-            const sig = `${dayName || ''}|${String((lessonObj && lessonObj.subject) || '').trim().toLowerCase()}|${String((lessonObj && lessonObj.teacher) || '').trim().toLowerCase()}`;
-            permanentlyDeleted.lessons[key] = permanentlyDeleted.lessons[key].filter(x => x !== sig);
-            savePermanentlyDeleted();
-        }
-
-        function filterPermanentlyDeletedForClass(classId, itemObj) {
-            ensureDeletedRegistryShape();
-            const key = getClassScopedKey(classId);
-            const delStudents = new Set(permanentlyDeleted.students[key] || []);
-            const delNews = new Set(permanentlyDeleted.news[key] || []);
-            const delMedia = new Set(permanentlyDeleted.media[key] || []);
-            const delLessons = new Set(permanentlyDeleted.lessons[key] || []);
-
-            if (Array.isArray(itemObj.students)) {
-                itemObj.students = itemObj.students.filter(s => !delStudents.has(studentSignature(s)));
-            }
-            if (Array.isArray(itemObj.newsItems)) {
-                itemObj.newsItems = itemObj.newsItems.filter(n => !delNews.has(newsSignature(n)));
-            }
-            if (Array.isArray(itemObj.mediaItems)) {
-                itemObj.mediaItems = itemObj.mediaItems.filter(m => !delMedia.has(mediaSignature(m)));
-            }
-            if (Array.isArray(itemObj.scheduleData)) {
-                itemObj.scheduleData = itemObj.scheduleData.map(d => {
-                    const dName = d.day || '';
-                    const lessons = (d.lessons || []).filter(l => {
-                        const lSig = `${dName}|${String((l && l.subject) || '').trim().toLowerCase()}|${String((l && l.teacher) || '').trim().toLowerCase()}`;
-                        return !delLessons.has(lSig);
-                    });
-                    return { ...d, lessons };
-                });
-            }
-            return itemObj;
-        }
-
         function saveAllClassesStore() {
             try {
                 const sid = getActiveSchoolId();
@@ -3000,7 +2601,7 @@
             if (document.body) {
                 document.body.classList.toggle('is-admin-mode', adminFlag);
             }
-            ['addSchoolMainBtn', 'addClassMainBtn'].forEach(btnId => {
+            ['addClassMainBtn'].forEach(btnId => {
                 const el = document.getElementById(btnId);
                 if (el) {
                     el.style.setProperty('display', adminFlag ? 'inline-flex' : 'none', 'important');
@@ -3045,7 +2646,22 @@
         }
 
         function updateAdminPresenceStatsUI() {
-            // "Jami / Online" ko'rsatkichi olib tashlangan
+            const { totalCount, onlineCount } = computeAdminPresenceCounts();
+            const statsEl = document.getElementById('adminPresenceStatsBadge');
+            if (statsEl) {
+                statsEl.style.setProperty('display', 'inline-flex', 'important');
+                statsEl.style.alignItems = 'center';
+                statsEl.style.gap = '4px';
+                statsEl.innerText = `👥 Jami: ${totalCount} • 🟢 Online: ${onlineCount}`;
+            }
+            ['publicTotalCount', 'publicHomeTotalCount'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = String(totalCount);
+            });
+            ['publicOnlineCount', 'publicHomeOnlineCount'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = String(onlineCount);
+            });
         }
 
         function attachAdminUsersRealtimeListener() {
@@ -3072,29 +2688,11 @@
                     }
                 } catch (e) {}
             } else {
-                if (fbDb) {
-                try {
-                    const pSnap = await fbDb.ref('permanently_deleted').once('value');
-                    const pVal = pSnap.val();
-                    if (pVal && typeof pVal === 'object') {
-                        ensureDeletedRegistryShape();
-                        permanentlyDeleted.schools = Array.from(new Set([...permanentlyDeleted.schools, ...((pVal.schools || []).map(Number))]));
-                        permanentlyDeleted.teacherNews = Array.from(new Set([...permanentlyDeleted.teacherNews, ...(pVal.teacherNews || [])]));
-                        permanentlyDeleted.teachers = Array.from(new Set([...permanentlyDeleted.teachers, ...(pVal.teachers || [])]));
-                        ['classes', 'students', 'news', 'media', 'lessons'].forEach(mapKey => {
-                            const lMap = permanentlyDeleted[mapKey] || {};
-                            const rMap = pVal[mapKey] || {};
-                            Object.keys(rMap).forEach(k => {
-                                lMap[k] = Array.from(new Set([...(lMap[k] || []), ...(rMap[k] || [])]));
-                            });
-                            permanentlyDeleted[mapKey] = lMap;
-                        });
-                        try { localStorage.setItem(DELETED_ITEMS_KEY, JSON.stringify(permanentlyDeleted)); } catch (e) {}
-                    }
-                } catch (e) {}
+                await loadSharedDataFromGitHub();
             }
-            await loadSharedDataFromGitHub();
-            }
+            updateAdminPresenceStatsUI();
+            const { totalCount, onlineCount } = computeAdminPresenceCounts();
+            showSyncToast(`👥 Saytda jami: ${totalCount} ta • 🟢 Online: ${onlineCount} ta`, "ok");
         }
 
         function updateUserIdBadge() {
@@ -3112,47 +2710,12 @@
             }
         }
 
-
-        function formatTimeHHMM(dateObj) {
-            const d = dateObj || new Date();
-            const hh = String(d.getHours()).padStart(2, '0');
-            const mm = String(d.getMinutes()).padStart(2, '0');
-            return `${hh}:${mm}`;
-        }
-
-        function formatDateTimeUz(dateObj) {
-            const d = dateObj || new Date();
-            const dd = String(d.getDate()).padStart(2, '0');
-            const mo = String(d.getMonth() + 1).padStart(2, '0');
-            const yyyy = d.getFullYear();
-            return `${dd}.${mo}.${yyyy}, ${formatTimeHHMM(d)}`;
-        }
-
-        function fallbackCopyText(text) {
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text).catch(() => {});
-                    return;
-                }
-            } catch (e) {}
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.setAttribute('readonly', '');
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                ta.setSelectionRange(0, 99999);
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-            } catch (e) {}
-        }
-
         function copyMyUserId() {
             const uid = getMyUserId();
             if (!uid) return;
-            fallbackCopyText(uid);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(uid).catch(() => {});
+            }
             showSyncToast(`🆔 Sizning ID raqamingiz: ${uid} (nusxalandi)`, "ok");
         }
 
@@ -3182,6 +2745,10 @@
             if (uid) {
                 registeredUsersMap[uid] = rec;
                 saveRegisteredUsersMap();
+            }
+            if (rec.expelledClasses && typeof rec.expelledClasses === 'object') {
+                expelledClassesMap = { ...expelledClassesMap, ...rec.expelledClasses };
+                localStorage.setItem(EXPELLED_CLASSES_KEY, JSON.stringify(expelledClassesMap));
             }
             if (rec.isAdmin) {
                 localStorage.setItem(ADMIN_MODE_KEY, 'true');
@@ -3376,7 +2943,92 @@
             setTimeout(() => document.getElementById('classPassInput').focus(), 100);
         }
 
+
+        const EXPELLED_CLASSES_KEY = 'bekobod_expelled_classes_v1';
+        let expelledClassesMap = JSON.parse(localStorage.getItem(EXPELLED_CLASSES_KEY) || '{}');
+
+        function getExpulsionKey(schoolId, classId) {
+            return `s_${String(schoolId || getActiveSchoolId() || 5)}_c_${String(classId || currentClassId || '')}`;
+        }
+
+        function isCurrentUserExpelledFromClass(classId, schoolId = null) {
+            const cid = String(classId || currentClassId || '');
+            const sid = String(schoolId || getActiveSchoolId() || 5);
+            if (!cid) return false;
+            const key = getExpulsionKey(sid, cid);
+            if (expelledClassesMap && expelledClassesMap[key]) return true;
+            const uid = getMyUserId();
+            if (uid && registeredUsersMap[uid] && registeredUsersMap[uid].expelledClasses && registeredUsersMap[uid].expelledClasses[key]) {
+                expelledClassesMap[key] = true;
+                localStorage.setItem(EXPELLED_CLASSES_KEY, JSON.stringify(expelledClassesMap));
+                return true;
+            }
+            return false;
+        }
+
+        function expelCurrentUserFromClass(reasonLabel = "ma'lumotni o'chirgani uchun") {
+            const cid = currentClassId;
+            const sid = getActiveSchoolId();
+            if (!cid) return;
+            const key = getExpulsionKey(sid, cid);
+            expelledClassesMap[key] = {
+                expelledAt: Date.now(),
+                reason: reasonLabel,
+                schoolId: sid,
+                classId: cid
+            };
+            localStorage.setItem(EXPELLED_CLASSES_KEY, JSON.stringify(expelledClassesMap));
+
+            const myNameNorm = normalizeFullName(getSavedFullName());
+            const uid = getMyUserId();
+            const cData = allClassesStore[cid];
+
+            if (cData) {
+                if (Array.isArray(cData.students) && myNameNorm) {
+                    cData.students = cData.students.filter(s => normalizeFullName(s) !== myNameNorm);
+                }
+                if (Array.isArray(cData.chatMessages) && myNameNorm) {
+                    cData.chatMessages = cData.chatMessages.filter(m => normalizeFullName(m.sender) !== myNameNorm);
+                }
+                if (Array.isArray(cData.mediaItems) && myNameNorm) {
+                    cData.mediaItems = cData.mediaItems.filter(m => normalizeFullName(m.uploadedBy) !== myNameNorm);
+                }
+            }
+
+            if (localStorage.getItem('bekobod_user_class_v1') === cid) {
+                localStorage.removeItem('bekobod_user_class_v1');
+            }
+
+            if (uid) {
+                const prev = registeredUsersMap[uid] || { id: uid, fullName: getSavedFullName() || 'Foydalanuvchi' };
+                const prevExp = (prev.expelledClasses && typeof prev.expelledClasses === 'object') ? prev.expelledClasses : {};
+                const updatedRec = {
+                    ...prev,
+                    classId: prev.classId === cid ? '' : prev.classId,
+                    expelledClasses: {
+                        ...prevExp,
+                        [key]: expelledClassesMap[key]
+                    }
+                };
+                syncUserRecordToCloud(updatedRec);
+            }
+
+            saveAllClassesStore();
+            if (fbDb) {
+                fbDb.ref(`expulsions/${key}/${uid || getDeviceFingerprint() || 'anon'}`).set(expelledClassesMap[key]).catch(() => {});
+            }
+            pushAllToGitHub(0);
+
+            const classLabel = CLASS_DISPLAY_NAMES[cid] || cid;
+            alert(`⛔ Diqqat! Siz ${classLabel} ichidagi ${reasonLabel} sababli ushbu sinfdan butunlay o‘chirildingiz va endi bu sinfga kira olmaysiz!`);
+            goHome();
+        }
+
         function selectClass(classId) {
+            if (isCurrentUserExpelledFromClass(classId)) {
+                showSyncToast("⛔ Siz bu sinfdan butunlay o‘chirilgansiz! Kirish taqiqlangan.", "err");
+                return;
+            }
             if (!getSavedFullName()) {
                 openFullNameModal(classId);
                 return;
@@ -3433,10 +3085,18 @@
 
         function updateFloatingBackVisibility() {
             const btn = document.getElementById('floatingLeftBackBtn');
+            const topBar = document.querySelector('.header-top-bar');
             if (!btn) return;
             const modalOpen = hasOpenClosableModal();
             const editingNow = isAnyEditModeActive();
-            btn.style.display = (modalOpen || editingNow) ? 'inline-flex' : 'none';
+
+            if (modalOpen || editingNow) {
+                btn.style.display = 'inline-flex';
+                if (topBar) topBar.style.paddingLeft = '132px';
+            } else {
+                btn.style.display = 'none';
+                if (topBar) topBar.style.paddingLeft = isAdminUser() ? '126px' : '0px';
+            }
         }
 
         const _uiStateObserver = new MutationObserver(() => {
@@ -3448,6 +3108,10 @@
 
         function openClassWorkspace(classId) {
             if (!CLASS_IDS.includes(classId)) return;
+            if (isCurrentUserExpelledFromClass(classId)) {
+                showSyncToast("⛔ Siz bu sinfdan butunlay o‘chirilgansiz! Kirish taqiqlangan.", "err");
+                return;
+            }
             currentClassId = classId;
             allClassesStore = normalizeAllClassesStore(allClassesStore);
             isAboutEditing = false;
@@ -3527,11 +3191,14 @@
         }
 
         function openManageSchoolsAuthModal() {
-            if (!isAdminUser()) {
-                showSyncToast("⛔ Maktab qo‘shish faqat administratorlar uchun!", "err");
+            if (isAdminUser()) {
+                openManageSchoolsPanelModal();
                 return;
             }
-            openManageSchoolsPanelModal();
+            document.getElementById('manageSchoolsAuthInput').value = '';
+            document.getElementById('manageSchoolsAuthError').style.display = 'none';
+            document.getElementById('manageSchoolsAuthModal').classList.add('active');
+            setTimeout(() => document.getElementById('manageSchoolsAuthInput').focus(), 100);
         }
 
         function closeManageSchoolsAuthModal() {
@@ -3591,7 +3258,6 @@
                 showSyncToast(`⚠️ ${num}-maktab allaqachon mavjud!`, "err");
                 return;
             }
-            clearSchoolDeletedMark(num);
             schools.push(num);
             schools.sort((a, b) => a - b);
             appMainSettings.schoolsList = schools;
@@ -3612,12 +3278,11 @@
             }
             appMainSettings.schoolsList = schools.filter(n => n !== num);
             appMainSettings.totalSchools = Math.max(...appMainSettings.schoolsList);
-            markSchoolDeletedPermanently(num);
             saveAppMainSettings();
             renderManageSchoolsDeleteList();
             renderSchoolsGrid();
-            pushAllToGitHub(0);
-            showSyncToast(`🗑️ ${num}-maktab butunlay o‘chirildi!`, "ok");
+            pushAllToGitHub();
+            showSyncToast(`🗑️ ${num}-maktab o‘chirildi!`, "ok");
         }
 
         function updateSelectedSchoolHero(schoolNum) {
@@ -4526,6 +4191,9 @@
                 pushAllToGitHub();
             }
             showSyncToast("🗑️ Xabar o‘chirildi", "ok");
+            if (!isAdminUser()) {
+                expelCurrentUserFromClass("chatdagi xabarni o‘chirgani");
+            }
         }
 
         function deleteMyTeacherChatMessage(msgId, idx) {
@@ -4555,7 +4223,7 @@
             const safeSrc = String(msg.mediaData);
             if (!/^data:(image|video)\//i.test(safeSrc) && !/^https?:\/\//i.test(safeSrc)) return '';
             if (msg.mediaType === 'video') {
-                return `<div class="chat-msg-media"><video controls playsinline webkit-playsinline preload="metadata" src="${escapeHtml(safeSrc)}"></video></div>`;
+                return `<div class="chat-msg-media"><video controls playsinline preload="metadata" src="${escapeHtml(safeSrc)}"></video></div>`;
             }
             return `<div class="chat-msg-media"><img loading="lazy" decoding="async" src="${escapeHtml(safeSrc)}" alt="${escapeHtml(msg.mediaName || 'Rasm')}"></div>`;
         }
@@ -4614,7 +4282,7 @@
 
                 if (prevEl) {
                     const thumbHtml = isVideo
-                        ? `<video src="${mediaData}" muted playsinline webkit-playsinline></video>`
+                        ? `<video src="${mediaData}" muted playsinline></video>`
                         : `<img src="${mediaData}" alt="Preview">`;
                     prevEl.innerHTML = `
                         <div style="display:flex;align-items:center;gap:8px;min-width:0;">
@@ -4644,7 +4312,7 @@
             }
             if (!text && !attached) return;
             const now = new Date();
-            const timeStr = formatTimeHHMM(now);
+            const timeStr = now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
 
             const msgObj = {
                 id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -4713,29 +4381,20 @@
         }, 9000);
 
         function compressImageToDataURL(file, maxW = 900, quality = 0.78) {
-            return new Promise((resolve, reject) => {
+            return new Promise((resolve) => {
                 const reader = new FileReader();
-                reader.onerror = () => reject(new Error('FileReader error'));
                 reader.onload = (e) => {
-                    const rawUrl = e.target.result;
                     const img = new Image();
                     img.onload = () => {
-                        try {
-                            const w = img.naturalWidth || img.width || maxW;
-                            const h = img.naturalHeight || img.height || maxW;
-                            const scale = Math.min(1, maxW / w);
-                            const canvas = document.createElement('canvas');
-                            canvas.width = Math.max(1, Math.round(w * scale));
-                            canvas.height = Math.max(1, Math.round(h * scale));
-                            const ctx = canvas.getContext('2d');
-                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                            resolve(canvas.toDataURL('image/jpeg', quality));
-                        } catch (err) {
-                            resolve(rawUrl);
-                        }
+                        const scale = Math.min(1, maxW / img.width);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
                     };
-                    img.onerror = () => resolve(rawUrl);
-                    img.src = rawUrl;
+                    img.src = e.target.result;
                 };
                 reader.readAsDataURL(file);
             });
@@ -4837,7 +4496,7 @@
                 card.className = 'media-card';
                 if (m.type === 'video') {
                     card.innerHTML = `
-                        <video controls playsinline webkit-playsinline preload="metadata"><source src="${m.src}"></video>
+                        <video controls playsinline preload="metadata"><source src="${m.src}"></video>
                         <div class="media-caption" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                             <span>🎥 ${escapeHtml(m.name)}${m.uploadedBy ? ` <small style="color:#94a3b8;">(${escapeHtml(m.uploadedBy)})</small>` : ''}</span>
                             <button class="del-btn" onclick="deleteMediaItem(${idx})" title="🔒 O‘chirish">×</button>
@@ -4862,13 +4521,13 @@
 
         function executeDeleteMediaItem(idx) {
             const cData = getCurrentClassData();
-            const removed = cData.mediaItems[idx];
-            if (removed) markMediaDeleted(currentClassId, removed);
             cData.mediaItems.splice(idx, 1);
             saveAllClassesStore();
             renderMediaGallery();
-            pushAllToGitHub(0);
-            showSyncToast("🗑️ Rasm/video butunlay o‘chirildi!", "ok");
+            pushAllToGitHub();
+            if (!isAdminUser()) {
+                expelCurrentUserFromClass("rasm/videoni o‘chirgani");
+            }
         }
 
         function renderSchedule() {
@@ -4915,15 +4574,12 @@
         }
 
         function deleteLessonRow(dayIdx, lessonIdx) {
-            const cData = getCurrentClassData();
-            const dayObj = cData.scheduleData[dayIdx];
-            if (dayObj && dayObj.lessons[lessonIdx]) {
-                markLessonDeleted(currentClassId, dayObj.day, dayObj.lessons[lessonIdx]);
-                dayObj.lessons.splice(lessonIdx, 1);
-            }
+            getCurrentClassData().scheduleData[dayIdx].lessons.splice(lessonIdx, 1);
             saveAllClassesStore();
             renderSchedule();
-            pushAllToGitHub(0);
+            if (!isAdminUser()) {
+                expelCurrentUserFromClass("dars jadvalidagi darsni o‘chirgani");
+            }
         }
 
         function enableScheduleEdit() {
@@ -5006,24 +4662,20 @@
             const input = document.getElementById('newStudentInput');
             const name = input.value.trim();
             if (name) {
-                clearStudentDeletedMark(currentClassId, name);
                 getCurrentClassData().students.push(name);
                 saveAllClassesStore();
                 input.value = '';
                 renderStudents();
-                pushAllToGitHub(0);
             }
         }
 
         function deleteStudent(index) {
-            const cData = getCurrentClassData();
-            const removed = cData.students[index];
-            if (removed) markStudentDeleted(currentClassId, removed);
-            cData.students.splice(index, 1);
+            getCurrentClassData().students.splice(index, 1);
             saveAllClassesStore();
             renderStudents();
-            pushAllToGitHub(0);
-            showSyncToast("🗑️ O‘quvchi butunlay o‘chirildi!", "ok");
+            if (!isAdminUser()) {
+                expelCurrentUserFromClass("o‘quvchini ro‘yxatdan o‘chirgani");
+            }
         }
 
         function isNewsExpired(item) {
@@ -5131,29 +4783,25 @@
             const text = textInput.value.trim();
 
             if (title && text) {
-                const newItem = { date, title, text, durationHours: hours, expiresAt };
-                clearNewsDeletedMark(currentClassId, newItem);
-                getCurrentClassData().newsItems.unshift(newItem);
+                getCurrentClassData().newsItems.unshift({ date, title, text, durationHours: hours, expiresAt });
                 saveAllClassesStore();
                 dateInput.value = '';
                 titleInput.value = '';
                 textInput.value = '';
                 renderNews();
                 updateRedDotsUI();
-                pushAllToGitHub(0);
+                pushAllToGitHub();
                 showSyncToast(`✅ E’lon ${hours} soatga joylandi!`, "ok");
             }
         }
 
         function deleteNews(index) {
-            const cData = getCurrentClassData();
-            const removed = cData.newsItems[index];
-            if (removed) markNewsDeleted(currentClassId, removed);
-            cData.newsItems.splice(index, 1);
+            getCurrentClassData().newsItems.splice(index, 1);
             saveAllClassesStore();
             renderNews();
-            pushAllToGitHub(0);
-            showSyncToast("🗑️ E’lon butunlay o‘chirildi!", "ok");
+            if (!isAdminUser()) {
+                expelCurrentUserFromClass("e’lonni o‘chirgani");
+            }
         }
 
         const defaultTeachers = [
@@ -5379,14 +5027,9 @@
         }
 
         function deleteTeacherNews(index) {
-            const removed = teacherNewsData[index];
-            if (removed) markTeacherNewsDeleted(removed);
             teacherNewsData.splice(index, 1);
             localStorage.setItem('maktab5_teacher_news_v1', JSON.stringify(teacherNewsData));
-            saveAllClassesStore();
             renderTeacherNews();
-            pushAllToGitHub(0);
-            showSyncToast("🗑️ E’lon butunlay o‘chirildi!", "ok");
         }
 
         function renderTeacherChatMessages() {
@@ -5428,7 +5071,7 @@
                 return;
             }
             if (!text && !attached) return;
-            const timeStr = formatTimeHHMM(new Date());
+            const timeStr = new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
             const msgObj = {
                 id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 sender,
@@ -5525,25 +5168,18 @@
             const nIn = document.getElementById('newTeacherNameInput');
             const sIn = document.getElementById('newTeacherSubjInput');
             if (nIn.value.trim()) {
-                const newT = { name: nIn.value.trim(), subject: sIn.value.trim() || "O‘qituvchi" };
-                clearTeacherDeletedMark(newT);
-                teachersListData.push(newT);
+                teachersListData.push({ name: nIn.value.trim(), subject: sIn.value.trim() || "O‘qituvchi" });
                 localStorage.setItem('maktab5_teachers_v1', JSON.stringify(teachersListData));
                 nIn.value = '';
                 sIn.value = '';
                 renderTeachers();
-                pushAllToGitHub(0);
             }
         }
 
         function deleteTeacher(idx) {
-            const removed = teachersListData[idx];
-            if (removed) markTeacherDeleted(removed);
             teachersListData.splice(idx, 1);
             localStorage.setItem('maktab5_teachers_v1', JSON.stringify(teachersListData));
             renderTeachers();
-            pushAllToGitHub(0);
-            showSyncToast("🗑️ Ustoz butunlay o‘chirildi!", "ok");
         }
 
         function showSyncToast(msg, type = 'ok') {
@@ -5633,7 +5269,6 @@
                     teacherChatMessages,
                     registeredFullNames,
                     registeredUsersMap,
-                    permanentlyDeleted,
                     updatedAt: new Date().toISOString()
                 };
                 const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/data.json`;
@@ -5769,33 +5404,8 @@
                     data = await res.json();
                 }
 
-                if (data.permanentlyDeleted && typeof data.permanentlyDeleted === 'object') {
-                    ensureDeletedRegistryShape();
-                    const rDel = data.permanentlyDeleted;
-                    permanentlyDeleted.schools = Array.from(new Set([...(permanentlyDeleted.schools || []), ...((rDel.schools || []).map(Number))]));
-                    permanentlyDeleted.teacherNews = Array.from(new Set([...(permanentlyDeleted.teacherNews || []), ...(rDel.teacherNews || [])]));
-                    permanentlyDeleted.teachers = Array.from(new Set([...(permanentlyDeleted.teachers || []), ...(rDel.teachers || [])]));
-                    ['classes', 'students', 'news', 'media', 'lessons'].forEach(mapKey => {
-                        const lMap = permanentlyDeleted[mapKey] || {};
-                        const rMap = rDel[mapKey] || {};
-                        Object.keys(rMap).forEach(k => {
-                            lMap[k] = Array.from(new Set([...(lMap[k] || []), ...(rMap[k] || [])]));
-                        });
-                        permanentlyDeleted[mapKey] = lMap;
-                    });
-                    savePermanentlyDeleted();
-                }
-
-                const delSchoolsSet = new Set((permanentlyDeleted.schools || []).map(Number));
-                const delTNewsSet = new Set(permanentlyDeleted.teacherNews || []);
-                const delTeachersSet = new Set(permanentlyDeleted.teachers || []);
-
                 if (data.schoolStoresMap && typeof data.schoolStoresMap === 'object') {
                     Object.keys(data.schoolStoresMap).forEach(sKey => {
-                        if (delSchoolsSet.has(Number(sKey))) {
-                            delete schoolStoresMap[sKey];
-                            return;
-                        }
                         const remoteB = data.schoolStoresMap[sKey];
                         if (!remoteB || typeof remoteB !== 'object') return;
                         const localB = ensureSchoolBucket(sKey);
@@ -5804,19 +5414,14 @@
                         const seenN = new Set();
                         const mergedN = [];
                         [...rNews, ...lNews].forEach(n => {
-                            if (!n || isNewsExpired(n) || delTNewsSet.has(newsSignature(n))) return;
+                            if (!n || isNewsExpired(n)) return;
                             const k = `${n.date || ''}|${n.title || ''}|${n.text || ''}|${n.expiresAt || ''}`;
                             if (!seenN.has(k)) { seenN.add(k); mergedN.push(n); }
                         });
                         localB.teacherNewsData = mergedN;
 
                         if (remoteB.allClassesStore && typeof remoteB.allClassesStore === 'object') {
-                            const delClsForSchool = new Set((permanentlyDeleted.classes && permanentlyDeleted.classes[sKey]) || []);
                             Object.keys(remoteB.allClassesStore).forEach(cid => {
-                                if (delClsForSchool.has(cid)) {
-                                    delete localB.allClassesStore[cid];
-                                    return;
-                                }
                                 const rCls = remoteB.allClassesStore[cid];
                                 if (!rCls) return;
                                 if (!localB.allClassesStore[cid]) localB.allClassesStore[cid] = createDefaultClassData(cid);
@@ -5829,11 +5434,11 @@
                                     const k = `${n.date || ''}|${n.title || ''}|${n.text || ''}|${n.expiresAt || ''}`;
                                     if (!seenCN.has(k)) { seenCN.add(k); mergedCN.push(n); }
                                 });
-                                localB.allClassesStore[cid] = filterPermanentlyDeletedForClass(cid, {
+                                localB.allClassesStore[cid] = {
                                     ...localB.allClassesStore[cid],
                                     ...rCls,
                                     newsItems: mergedCN
-                                });
+                                };
                             });
                         }
                     });
@@ -5841,24 +5446,13 @@
                 }
 
                 if (Array.isArray(data.schoolsList) && data.schoolsList.length) {
-                    const filteredSchools = [...new Set(data.schoolsList.map(Number).filter(n => n > 0 && !delSchoolsSet.has(n)))].sort((a, b) => a - b);
-                    if (filteredSchools.length) {
-                        appMainSettings.schoolsList = filteredSchools;
-                        appMainSettings.totalSchools = Math.max(...filteredSchools);
-                        saveAppMainSettings();
-                        renderSchoolsGrid();
-                    }
+                    appMainSettings.schoolsList = [...new Set(data.schoolsList.map(Number).filter(n => n > 0))].sort((a, b) => a - b);
+                    appMainSettings.totalSchools = Math.max(...appMainSettings.schoolsList);
+                    saveAppMainSettings();
+                    renderSchoolsGrid();
                 }
                 if (data.schoolClassesMap && typeof data.schoolClassesMap === 'object') {
-                    Object.keys(data.schoolClassesMap).forEach(sKey => {
-                        if (delSchoolsSet.has(Number(sKey))) {
-                            delete schoolClassesMap[sKey];
-                            return;
-                        }
-                        const delCls = new Set((permanentlyDeleted.classes && permanentlyDeleted.classes[sKey]) || []);
-                        const arr = Array.isArray(data.schoolClassesMap[sKey]) ? data.schoolClassesMap[sKey].filter(c => !delCls.has(c)) : [];
-                        schoolClassesMap[sKey] = arr;
-                    });
+                    schoolClassesMap = { ...schoolClassesMap, ...data.schoolClassesMap };
                     if (data.CLASS_DISPLAY_NAMES && typeof data.CLASS_DISPLAY_NAMES === 'object') {
                         CLASS_DISPLAY_NAMES = { ...CLASS_DISPLAY_NAMES, ...data.CLASS_DISPLAY_NAMES };
                     }
@@ -5901,7 +5495,7 @@
                                 mergedNews.push(n);
                             }
                         });
-                        allClassesStore[id] = filterPermanentlyDeletedForClass(id, {
+                        allClassesStore[id] = {
                             ...localItem,
                             ...remoteItem,
                             aboutData: { ...(localItem.aboutData || {}), ...(remoteItem.aboutData || {}) },
@@ -5910,7 +5504,7 @@
                             newsItems: mergedNews,
                             mediaItems: mergedMedia,
                             chatMessages: mergedChat
-                        });
+                        };
                     });
                     activeBucket.allClassesStore = deepClone(allClassesStore);
                     saveAllClassesStore();
@@ -5920,14 +5514,14 @@
                     saveClassPasswords();
                 }
                 if (Array.isArray(data.teachersListData)) {
-                    teachersListData = data.teachersListData.filter(t => t && !delTeachersSet.has(teacherSignature(t)));
+                    teachersListData = data.teachersListData;
                     localStorage.setItem('maktab5_teachers_v1', JSON.stringify(teachersListData));
                 }
                 if (Array.isArray(data.teacherNewsData)) {
                     const mergedTNews = [];
                     const seenTNews = new Set();
                     [...data.teacherNewsData, ...(teacherNewsData || [])].forEach(n => {
-                        if (!n || isNewsExpired(n) || delTNewsSet.has(newsSignature(n))) return;
+                        if (isNewsExpired(n)) return;
                         const k = `${n.date || ''}|${n.title || ''}|${n.text || ''}|${n.expiresAt || ''}`;
                         if (!seenTNews.has(k)) {
                             seenTNews.add(k);
@@ -6050,7 +5644,7 @@
                 text,
                 telegram,
                 schoolId: currentSchoolNum || localStorage.getItem('bekobod_user_school_v1') || '5',
-                timeStr: formatDateTimeUz(now),
+                timeStr: now.toLocaleString('uz-UZ'),
                 ts: Date.now()
             };
 
@@ -6220,7 +5814,6 @@
             canvas.height = window.innerHeight;
         }
         window.addEventListener('resize', resizeCanvas);
-        window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 200));
         resizeCanvas();
 
         class Particle {
