@@ -1145,6 +1145,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 </head>
 <body>
+    <button type="button" id="adminApplicationsCornerBtn" onclick="openAdminApplicationsModal()" title="Faqat adminlar uchun: kelib tushgan arizalar" style="display:none; position:fixed; top:calc(8px + env(safe-area-inset-top)); left:10px; z-index:2600; background:linear-gradient(135deg, rgba(15,23,42,0.95), rgba(146,64,14,0.94)); border:1.5px solid rgba(253,224,71,0.85); color:#fef08a; padding:5px 11px; border-radius:14px; font-size:0.78rem; font-weight:800; letter-spacing:0.2px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.45); backdrop-filter:blur(8px); align-items:center; gap:5px;">📋 Arizalar <span id="adminAppsCountBadge" style="background:#ef4444; color:#ffffff; border-radius:10px; padding:1px 6px; font-size:0.7rem; font-weight:800;">0</span></button>
     <button type="button" id="floatingLeftBackBtn" onclick="goBackUniversal()" style="display:none; position:fixed; top:calc(8px + env(safe-area-inset-top)); left:10px; z-index:3500; background:linear-gradient(135deg, rgba(15,23,42,0.94), rgba(30,58,138,0.94)); border:1.5px solid rgba(96,165,250,0.8); color:#e0f2fe; padding:5px 11px; border-radius:14px; font-size:0.78rem; font-weight:800; letter-spacing:0.2px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.45); backdrop-filter:blur(8px); align-items:center; gap:4px;">⬅️ Orqaga qaytish</button>
     <div id="myUserIdBadge" onclick="copyMyUserId()" title="ID nusxalash uchun bosing" style="display:none; position:fixed; top:calc(8px + env(safe-area-inset-top)); right:10px; z-index:2500; background:linear-gradient(135deg, rgba(15,23,42,0.94), rgba(30,58,138,0.94)); border:1.5px solid rgba(253,224,71,0.8); color:#fde047; padding:5px 11px; border-radius:14px; font-size:0.78rem; font-weight:800; letter-spacing:0.4px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.45); backdrop-filter:blur(8px);">🆔 ID: ------</div>
     <div id="adminPresenceStatsBadge" onclick="refreshAdminPresenceStats()" title="Faqat adminlar uchun: saytdagi jami va online foydalanuvchilar" style="display:none; position:fixed; top:calc(38px + env(safe-area-inset-top)); right:10px; z-index:2500; background:linear-gradient(135deg, rgba(15,23,42,0.94), rgba(20,83,45,0.92)); border:1.5px solid rgba(74,222,128,0.75); color:#ecfdf5; padding:4px 10px; border-radius:12px; font-size:0.73rem; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.45); backdrop-filter:blur(8px);">👥 Jami: 0 • 🟢 Online: 0</div>
@@ -1157,7 +1158,7 @@
     <header>
         <div class="header-top-bar">
             <button type="button" class="top-pill-btn" id="topSettingsBtn" onclick="handleTopSettingsClick()">⚙️ Bosh sozlamalar</button>
-            <a href="https://t.me/Sariwinn" target="_blank" rel="noopener noreferrer" class="top-pill-btn">✈️ Sayt admini</a>
+            <button type="button" class="top-pill-btn" onclick="openComplaintModal()">📝 Maktab qo‘shish va shikoyat</button>
         </div>
         <div class="school-badge">🏫 Toshkent viloyati</div>
         <h1 id="mainHeaderTitle">Toshkent viloyati, Bekobod shahar 1-19 maktablar</h1>
@@ -1183,7 +1184,7 @@
     <div id="homeView" class="home-wrapper" style="display:none;">
         <div class="home-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
-                <button type="button" class="back-btn" onclick="goSchools()">⬅️ Orqaga qaytish</button>
+                <button type="button" class="back-btn admin-only-control" onclick="goSchools()">⬅️ Orqaga qaytish</button>
                 <button type="button" id="addClassMainBtn" class="action-btn admin-only-control" onclick="openManageClassesAuthModal()" style="background:linear-gradient(135deg, #2563eb, #0284c7); border:1.5px solid rgba(147,197,253,0.7); padding:8px 14px; border-radius:12px; font-size:0.84rem; font-weight:800; box-shadow:0 4px 14px rgba(37,99,235,0.35);">
                     ➕ Sinf qo‘shish
                 </button>
@@ -1732,24 +1733,6 @@
                 <div id="adminsListBox" style="display:flex; flex-direction:column; gap:5px; font-size:0.84rem;"></div>
             </div>
 
-            <!-- 4. SAYTDA ONLAYN BO'LMAGANDA TELEFONGA SMS (MK ULANISH) -->
-            <div style="background:rgba(30,58,138,0.28); padding:12px; border-radius:12px; border:1px solid rgba(96,165,250,0.35); margin-bottom:12px;">
-                <h4 style="font-size:0.95rem; color:#4ade80; margin-bottom:8px;">📱 Offline Telefon SMS (MK ulanganlar uchun)</h4>
-                <label style="color:#cbd5e1;">Mening MK ID / loginim va Telefon raqamim:</label>
-                <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
-                    <input type="text" id="settingsMyMkInput" placeholder="MK ID yoki login" style="margin-bottom:0;">
-                    <input type="tel" id="settingsMyPhoneInput" placeholder="+998901234567" style="margin-bottom:0;">
-                    <button type="button" class="action-btn save-btn" onclick="saveMyMkAndPhoneFromSettings()">Ulash</button>
-                </div>
-                <label style="color:#cbd5e1;">SMS Gateway / Webhook URL (saytga kirmaganda haqiqiy SMS yuborish uchun):</label>
-                <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
-                    <input type="url" id="smsWebhookUrlInput" placeholder="https://your-sms-webhook.example.com/send" style="margin-bottom:0;">
-                    <button type="button" class="action-btn" onclick="saveSmsWebhookSetting()">Saqlash</button>
-                </div>
-                <label style="color:#cbd5e1;">Yuborilgan / navbatdagi Telefon SMS xabarlar:</label>
-                <div id="smsAlertLogBox" style="display:flex; flex-direction:column; gap:6px; max-height:170px; overflow-y:auto; font-size:0.8rem;"></div>
-            </div>
-
             <div class="modal-actions" style="margin-top: 8px;">
                 <button class="btn-cancel" style="width:100%;" onclick="closeMainSettingsModal()">Yopish</button>
             </div>
@@ -1890,6 +1873,55 @@
 
             <div class="modal-actions" style="margin-top:8px;">
                 <button class="btn-cancel" style="width:100%;" onclick="closeManageSchoolsPanelModal()">Yopish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAKTAB QO'SHISH VA SHIKOYAT MODALI -->
+    <div class="modal-overlay" id="complaintModal" style="z-index:3200;">
+        <div class="modal-box db-modal-box" style="max-width:410px;">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+                <button type="button" class="del-btn" onclick="closeComplaintModal()" title="Yopish" style="width:32px; height:32px; min-width:32px; font-size:1.1rem; border-radius:10px;">✕</button>
+            </div>
+            <h3 style="text-align:center;">📝 Maktab qo‘shish va shikoyat</h3>
+            <p style="text-align:center;">Maktab qo‘shish yoki shikoyat/ariza yuborish uchun ma’lumotlaringizni to‘ldiring:</p>
+
+            <label style="color:#cbd5e1;">Ism va familiya:</label>
+            <input type="text" id="complaintFullNameInput" placeholder="Ismingiz va familiyangiz">
+
+            <label style="color:#cbd5e1;">ID raqamingiz:</label>
+            <input type="text" id="complaintUserIdInput" placeholder="Masalan: 482910" style="font-weight:700; letter-spacing:1px;">
+
+            <label style="color:#cbd5e1;">Nima ariza bermoqchisiz?</label>
+            <textarea id="complaintTextInput" rows="3" placeholder="Ariza yoki shikoyatingizni batafsil yozing (masalan: yangi maktab qo‘shish, muammo haqida)..." style="width:100%; padding:10px 12px; border:1.5px solid rgba(148,163,184,0.3); border-radius:10px; font-size:0.92rem; background:#0b1120; color:#f8fafc; outline:none; margin-bottom:10px;"></textarea>
+
+            <div style="background:rgba(220, 38, 38, 0.22); border:1px solid rgba(248, 113, 113, 0.75); color:#fecaca; padding:7px 10px; border-radius:10px; font-size:0.8rem; font-weight:700; margin-bottom:6px; text-align:center;">
+                ⚠️ Diqqat: Telegram link noto‘g‘ri bo‘lsa ariza o‘qilmaydi!
+            </div>
+            <label style="color:#cbd5e1;">Telegram linkingiz (@username yoki https://t.me/...):</label>
+            <input type="text" id="complaintTelegramInput" placeholder="Masalan: @username yoki https://t.me/username">
+
+            <div class="modal-error" id="complaintModalError" style="text-align:center;">❌ Iltimos, barcha maydonlarni to‘liq kiriting!</div>
+
+            <div class="modal-actions" style="margin-top:8px;">
+                <button type="button" class="btn-cancel" onclick="closeComplaintModal()">Bekor qilish</button>
+                <button type="button" class="btn-confirm" onclick="submitComplaintRequest()">Yuborish ➤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMINLAR UCHUN ARIZALAR RO'YXATI MODALI -->
+    <div class="modal-overlay" id="adminApplicationsModal" style="z-index:3300;">
+        <div class="modal-box db-modal-box" style="max-width:460px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <button type="button" class="action-btn" onclick="refreshAdminApplications()" style="padding:5px 10px; min-height:30px; font-size:0.78rem;">🔄 Yangilash</button>
+                <button type="button" class="del-btn" onclick="closeAdminApplicationsModal()" title="Yopish" style="width:32px; height:32px; min-width:32px; font-size:1.1rem; border-radius:10px;">✕</button>
+            </div>
+            <h3 style="text-align:center; color:#fde047;">📋 Kelib tushgan arizalar</h3>
+            <p style="text-align:center;">Faqat adminlar ko‘ra oladigan arizalar va shikoyatlar ro‘yxati</p>
+            <div id="adminApplicationsListBox" style="display:flex; flex-direction:column; gap:10px; max-height:58vh; overflow-y:auto; margin-bottom:10px;"></div>
+            <div class="modal-actions" style="margin-top:8px;">
+                <button type="button" class="btn-cancel" style="width:100%;" onclick="closeAdminApplicationsModal()">Yopish</button>
             </div>
         </div>
     </div>
@@ -2560,6 +2592,12 @@
                     el.style.setProperty('display', adminFlag ? 'inline-flex' : 'none', 'important');
                 }
             });
+            const appsBtn = document.getElementById('adminApplicationsCornerBtn');
+            if (appsBtn) {
+                appsBtn.style.setProperty('display', adminFlag ? 'inline-flex' : 'none', 'important');
+            }
+            updateAdminAppsBadgeCount();
+            if (adminFlag) attachAdminComplaintsListener();
         }
 
         
@@ -2962,6 +3000,8 @@
 
         function hasOpenClosableModal() {
             const modalIds = [
+                'adminApplicationsModal',
+                'complaintModal',
                 'classPassModal',
                 'teachersPassModal',
                 'editAuthModal',
@@ -2993,7 +3033,7 @@
                 if (topBar) topBar.style.paddingLeft = '132px';
             } else {
                 btn.style.display = 'none';
-                if (topBar) topBar.style.paddingLeft = '0px';
+                if (topBar) topBar.style.paddingLeft = isAdminUser() ? '126px' : '0px';
             }
         }
 
@@ -3060,6 +3100,17 @@
         }
 
         function renderSchoolsGrid() {
+            if (!isAdminUser()) {
+                const sv = document.getElementById('schoolView');
+                if (sv) sv.style.display = 'none';
+                if (getSavedFullName()) {
+                    const uSchool = Number(localStorage.getItem('bekobod_user_school_v1')) || currentSchoolNum || 5;
+                    if (!currentSchoolNum && document.getElementById('homeView').style.display === 'none' && !document.getElementById('classView').classList.contains('active')) {
+                        selectSchool(uSchool);
+                    }
+                }
+                return;
+            }
             const grid = document.getElementById('schoolsGrid');
             if (!grid) return;
             grid.innerHTML = '';
@@ -3282,6 +3333,14 @@
 
         function goBackUniversal() {
             // 0. Agar biror modal (Sozlamalar, parol oynasi) ochiq bo'lsa, avval uni yopadi
+            if (document.getElementById('adminApplicationsModal') && document.getElementById('adminApplicationsModal').classList.contains('active')) {
+                closeAdminApplicationsModal();
+                return;
+            }
+            if (document.getElementById('complaintModal') && document.getElementById('complaintModal').classList.contains('active')) {
+                closeComplaintModal();
+                return;
+            }
             if (document.getElementById('mainSettingsModal').classList.contains('active')) {
                 closeMainSettingsModal();
                 return;
@@ -3350,8 +3409,12 @@
                 goHome();
                 return;
             }
-            // 3. Maktab sinflari menyusida bo'lsa -> maktablar ro'yxatiga qaytadi
+            // 3. Maktab sinflari menyusida bo'lsa -> faqat adminlar bosh sahifaga qaytadi
             if (document.getElementById('homeView').style.display !== 'none') {
+                if (!isAdminUser()) {
+                    showSyncToast("⛔ Bosh sahifani faqat adminlar ko‘ra oladi!", "err");
+                    return;
+                }
                 goSchools();
                 return;
             }
@@ -3365,6 +3428,12 @@
         }
 
         function goSchools() {
+            if (!isAdminUser()) {
+                const userSchool = Number(localStorage.getItem('bekobod_user_school_v1')) || currentSchoolNum || 5;
+                showSyncToast("⛔ Bosh sahifani faqat adminlar ko‘ra oladi!", "err");
+                selectSchool(userSchool);
+                return;
+            }
             if (activeClassChatRef) { activeClassChatRef.off(); activeClassChatRef = null; }
             currentClassId = null;
             currentSchoolNum = null;
@@ -3675,13 +3744,7 @@
                 }).catch(() => {});
             }
             renderAdminsListBox();
-            const mkInp = document.getElementById('settingsMyMkInput');
-            const phInp = document.getElementById('settingsMyPhoneInput');
-            const whInp = document.getElementById('smsWebhookUrlInput');
-            if (mkInp) mkInp.value = localStorage.getItem('bekobod_user_mk_id_v1') || '';
-            if (phInp) phInp.value = localStorage.getItem('bekobod_user_phone_v1') || '';
-            if (whInp) whInp.value = getSmsWebhookUrl();
-            renderSmsAlertLogBox();
+
             document.getElementById('mainSettingsModal').classList.add('active');
         }
 
@@ -4606,13 +4669,15 @@ function renderNews() {
             if (title && text) {
                 getCurrentClassData().newsItems.unshift({ date, title, text, durationHours: hours, expiresAt });
                 saveAllClassesStore();
+                const activeSchoolForAlert = currentSchoolNum || Number(localStorage.getItem('bekobod_user_school_v1')) || 5;
+                dispatchTeacherAnnouncementAlerts(activeSchoolForAlert, currentClassId || 'ALL_CLASSES', title, text, date);
                 dateInput.value = '';
                 titleInput.value = '';
                 textInput.value = '';
                 renderNews();
                 updateRedDotsUI();
                 pushAllToGitHub();
-                showSyncToast(`✅ E’lon ${hours} soatga joylandi!`, "ok");
+                showSyncToast(`✅ E’lon ${hours} soatga joylandi va SMS avtomatik yuborildi!`, "ok");
             }
         }
 
@@ -5306,12 +5371,12 @@ function renderNews() {
                 });
             }
 
-            // Faqat saytda ONLAYN bo'lmagan foydalanuvchilarning telefoniga SMS yuboriladi
+            // Saytda onlayn bo'lmagan foydalanuvchilarga avtomatik SMS yuboriladi
             const offlineRecipients = matchedUsers.filter(u => !isUserOnlineOnSite(u));
             if (!offlineRecipients.length) return;
 
             const timeNow = new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
-            const smsBody = `[${sNumStr}-maktab Ustozlar e'loni] ${title}: ${text} (${dateStr})`;
+            const smsBody = `[${sNumStr}-maktab E'lon] ${title}: ${text} (${dateStr})`;
 
             let sentCount = 0;
             for (const u of offlineRecipients) {
@@ -5323,16 +5388,16 @@ function renderNews() {
                     school: sNumStr,
                     target: target || 'TEACHERS_ONLY',
                     mkId: u.mkId || `MK-${sNumStr}`,
-                    phone: phone || 'Raqam kiritilmagan',
+                    phone: phone || 'Avtomatik MK SMS',
                     smsText: smsBody,
                     time: timeNow,
                     ts: Date.now(),
-                    status: 'Saytda offline — telefonga yuborildi'
+                    status: 'Avtomatik SMS yuborildi'
                 };
 
                 if (phone) {
                     const delivered = await sendRealPhoneSmsViaWebhook(phone, smsBody, entry);
-                    entry.status = delivered ? 'SMS Gateway orqali telefonga yuborildi' : 'Telefon SMS navbatiga yuborildi';
+                    entry.status = delivered ? 'Avtomatik SMS Gateway orqali yuborildi' : 'Avtomatik SMS navbatiga yuborildi';
                 }
 
                 smsAlertLog.push(entry);
@@ -5340,6 +5405,7 @@ function renderNews() {
 
                 if (fbDb) {
                     fbDb.ref('offline_phone_sms/school_' + sNumStr).push(entry).catch(() => {});
+                    fbDb.ref('auto_sms_queue').push(entry).catch(() => {});
                 }
             }
 
@@ -5347,7 +5413,7 @@ function renderNews() {
             renderSmsAlertLogBox();
 
             if (sentCount > 0) {
-                showSyncToast(`📱 Saytda onlayn bo‘lmagan ${sentCount} ta MK foydalanuvchining telefoniga SMS yuborildi!`, "ok");
+                showSyncToast(`📱 Saytda onlayn bo‘lmagan ${sentCount} ta foydalanuvchiga avtomatik SMS yuborildi!`, "ok");
             }
         }
 
@@ -5538,6 +5604,211 @@ function renderNews() {
         }
 
         // ==========================================
+        // 10C. MAKTAB QO'SHISH VA SHIKOYAT / ARIZA YUBORISH
+        // ==========================================
+        let complaintsList = JSON.parse(localStorage.getItem('bekobod_complaints_list_v1') || '[]');
+
+        function openComplaintModal() {
+            const nameInput = document.getElementById('complaintFullNameInput');
+            const idInput = document.getElementById('complaintUserIdInput');
+            const textInput = document.getElementById('complaintTextInput');
+            const tgInput = document.getElementById('complaintTelegramInput');
+            const errEl = document.getElementById('complaintModalError');
+
+            if (nameInput) nameInput.value = getSavedFullName() || '';
+            if (idInput) idInput.value = getMyUserId() || '';
+            if (textInput) textInput.value = '';
+            if (tgInput) tgInput.value = localStorage.getItem('bekobod_user_tg_link_v1') || '';
+            if (errEl) errEl.style.display = 'none';
+
+            document.getElementById('complaintModal').classList.add('active');
+            setTimeout(() => {
+                if (nameInput && !nameInput.value) nameInput.focus();
+                else if (textInput) textInput.focus();
+            }, 100);
+        }
+
+        function closeComplaintModal() {
+            document.getElementById('complaintModal').classList.remove('active');
+        }
+
+        function submitComplaintRequest() {
+            const fullName = (document.getElementById('complaintFullNameInput').value || '').trim();
+            const userId = (document.getElementById('complaintUserIdInput').value || '').trim();
+            const message = (document.getElementById('complaintTextInput').value || '').trim();
+            const tgLink = (document.getElementById('complaintTelegramInput').value || '').trim();
+            const errEl = document.getElementById('complaintModalError');
+
+            if (!fullName || !userId || !message || !tgLink) {
+                errEl.innerText = '❌ Iltimos, ism-familiya, ID, ariza matni va Telegram linkingizni kiriting!';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            localStorage.setItem('bekobod_user_tg_link_v1', tgLink);
+
+            const entry = {
+                id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                fullName,
+                userId,
+                message,
+                telegramLink: tgLink,
+                school: currentSchoolNum || localStorage.getItem('bekobod_user_school_v1') || '',
+                createdAt: new Date().toLocaleString('uz-UZ'),
+                ts: Date.now()
+            };
+
+            complaintsList.unshift(entry);
+            try {
+                localStorage.setItem('bekobod_complaints_list_v1', JSON.stringify(complaintsList.slice(0, 200)));
+            } catch (e) {}
+
+            if (fbDb) {
+                const newRef = fbDb.ref('complaints_and_schools').push();
+                entry.fbKey = newRef.key;
+                newRef.set(entry).catch(() => {});
+            }
+
+            updateAdminAppsBadgeCount();
+            if (document.getElementById('adminApplicationsModal')?.classList.contains('active')) {
+                renderAdminApplicationsList();
+            }
+
+            closeComplaintModal();
+            showSyncToast("✅ Arizangiz muvaffaqiyatli yuborildi!", "ok");
+        }
+
+        let _adminComplaintsListenerAttached = false;
+
+        function formatTelegramHref(rawLink) {
+            const val = (rawLink || '').trim();
+            if (!val) return '#';
+            if (/^https?:\/\//i.test(val)) return val;
+            if (val.startsWith('@')) return 'https://t.me/' + val.slice(1);
+            if (/^t\.me\//i.test(val)) return 'https://' + val;
+            return 'https://t.me/' + val.replace(/^@+/, '');
+        }
+
+        function updateAdminAppsBadgeCount() {
+            const badge = document.getElementById('adminAppsCountBadge');
+            if (!badge) return;
+            badge.innerText = String((complaintsList || []).length);
+        }
+
+        function attachAdminComplaintsListener() {
+            if (!fbDb || _adminComplaintsListenerAttached || !isAdminUser()) return;
+            _adminComplaintsListenerAttached = true;
+            fbDb.ref('complaints_and_schools').on('value', (snap) => {
+                const val = snap.val();
+                const arr = [];
+                if (val && typeof val === 'object') {
+                    Object.keys(val).forEach((k) => {
+                        const item = val[k];
+                        if (item && typeof item === 'object') {
+                            arr.push({ ...item, fbKey: k });
+                        }
+                    });
+                    arr.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+                }
+                complaintsList = arr;
+                try {
+                    localStorage.setItem('bekobod_complaints_list_v1', JSON.stringify(complaintsList.slice(0, 200)));
+                } catch (e) {}
+                updateAdminAppsBadgeCount();
+                if (document.getElementById('adminApplicationsModal')?.classList.contains('active')) {
+                    renderAdminApplicationsList();
+                }
+            });
+        }
+
+        function openAdminApplicationsModal() {
+            if (!isAdminUser()) {
+                showSyncToast("⛔ Bu bo‘lim faqat adminlar uchun!", "err");
+                return;
+            }
+            attachAdminComplaintsListener();
+            renderAdminApplicationsList();
+            document.getElementById('adminApplicationsModal').classList.add('active');
+        }
+
+        function closeAdminApplicationsModal() {
+            document.getElementById('adminApplicationsModal').classList.remove('active');
+        }
+
+        async function refreshAdminApplications() {
+            if (!isAdminUser()) return;
+            if (fbDb) {
+                try {
+                    const snap = await fbDb.ref('complaints_and_schools').once('value');
+                    const val = snap.val();
+                    const arr = [];
+                    if (val && typeof val === 'object') {
+                        Object.keys(val).forEach((k) => {
+                            const item = val[k];
+                            if (item && typeof item === 'object') {
+                                arr.push({ ...item, fbKey: k });
+                            }
+                        });
+                        arr.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+                    }
+                    complaintsList = arr;
+                    localStorage.setItem('bekobod_complaints_list_v1', JSON.stringify(complaintsList.slice(0, 200)));
+                } catch (e) {}
+            }
+            updateAdminAppsBadgeCount();
+            renderAdminApplicationsList();
+            showSyncToast("🔄 Arizalar ro‘yxati yangilandi", "ok");
+        }
+
+        function deleteAdminApplication(idx) {
+            if (!isAdminUser()) return;
+            const target = complaintsList[idx];
+            if (!target) return;
+            complaintsList.splice(idx, 1);
+            try {
+                localStorage.setItem('bekobod_complaints_list_v1', JSON.stringify(complaintsList.slice(0, 200)));
+            } catch (e) {}
+            if (fbDb && target.fbKey) {
+                fbDb.ref('complaints_and_schools/' + target.fbKey).remove().catch(() => {});
+            }
+            updateAdminAppsBadgeCount();
+            renderAdminApplicationsList();
+            showSyncToast("🗑️ Ariza o‘chirildi", "ok");
+        }
+
+        function renderAdminApplicationsList() {
+            const box = document.getElementById('adminApplicationsListBox');
+            if (!box) return;
+            box.innerHTML = '';
+            if (!complaintsList || complaintsList.length === 0) {
+                box.innerHTML = '<div style="text-align:center; color:#94a3b8; padding:18px; font-size:0.88rem;">📭 Hozircha kelib tushgan arizalar yo‘q.</div>';
+                return;
+            }
+            complaintsList.forEach((item, idx) => {
+                const tgHref = formatTelegramHref(item.telegramLink);
+                const card = document.createElement('div');
+                card.style.cssText = 'background:rgba(15,23,42,0.92); border:1.5px solid rgba(253,224,71,0.35); border-radius:12px; padding:11px 12px; color:#f1f5f9;';
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+                        <div>
+                            <div style="font-size:0.95rem; font-weight:800; color:#fef08a;">👤 ${escapeHtml(item.fullName || 'Noma’lum')}</div>
+                            <div style="font-size:0.78rem; color:#93c5fd; font-weight:700;">🆔 ID: ${escapeHtml(item.userId || '—')} ${item.school ? `• 🏫 ${escapeHtml(String(item.school))}-maktab` : ''}</div>
+                        </div>
+                        <button type="button" class="del-btn" onclick="deleteAdminApplication(${idx})" title="Arizani o‘chirish" style="width:28px; height:28px; min-width:28px;">🗑️</button>
+                    </div>
+                    <div style="background:rgba(30,41,59,0.85); border-radius:8px; padding:8px 10px; font-size:0.86rem; color:#e2e8f0; margin-bottom:7px; word-break:break-word;">
+                        ${escapeHtml(item.message || '')}
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:0.8rem;">
+                        <a href="${escapeHtml(tgHref)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; font-weight:700; text-decoration:underline;">✈️ ${escapeHtml(item.telegramLink || 'Telegram')}</a>
+                        <span style="color:#94a3b8; font-size:0.74rem;">🕒 ${escapeHtml(item.createdAt || '')}</span>
+                    </div>
+                `;
+                box.appendChild(card);
+            });
+        }
+
+        // ==========================================
         // 11. ORQA FON PARTICLES EFFEKTI
         // ==========================================
         const canvas = document.getElementById('particles-canvas');
@@ -5630,8 +5901,9 @@ function renderNews() {
                 registeredFullNames.push(_existingUser);
                 localStorage.setItem(REGISTERED_NAMES_KEY, JSON.stringify(registeredFullNames));
             }
-            if (!isAdminUser() && _existingSchool !== 'ALL') {
-                selectSchool(Number(_existingSchool));
+            if (!isAdminUser()) {
+                const targetSch = (_existingSchool && _existingSchool !== 'ALL') ? Number(_existingSchool) : 5;
+                selectSchool(targetSch);
             }
         }
         document.addEventListener('keydown', (e) => {
