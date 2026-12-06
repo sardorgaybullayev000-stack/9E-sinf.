@@ -57,7 +57,7 @@
             background:
                 radial-gradient(ellipse 55% 40% at 20% 25%, rgba(37, 99, 235, 0.18), transparent 70%),
                 radial-gradient(ellipse 50% 45% at 80% 65%, rgba(14, 165, 233, 0.14), transparent 70%);
-            filter: blur(45px);
+            filter: blur(28px);
             animation: ambientShift 14s ease-in-out infinite alternate;
         }
 
@@ -2443,71 +2443,23 @@
                 updateRedDotsUI();
             });
 
-            // 3) Shu maktabdagi BARCHA sinflarning ma'lumotlari, rasmlari va xabarlari real-vaqtda
+            // 3) Shu maktabdagi sinflar e'lonlari (yengil va tezkor)
             const cIds = getActiveSchoolClassIds(sKey);
             cIds.forEach(cid => {
-                const cRef = fbDb.ref(getClassDataFbPath(sKey, cid));
+                const cRef = fbDb.ref(getClassDataFbPath(sKey, cid) + '/newsItems');
                 cRef.on('value', (snap) => {
-                    const remote = snap.val();
-                    if (!remote || typeof remote !== 'object') return;
+                    const remoteNews = snap.val();
+                    if (!Array.isArray(remoteNews)) return;
                     if (!allClassesStore[cid]) allClassesStore[cid] = createDefaultClassData(cid);
-                    const nextObj = {
-                        ...allClassesStore[cid],
-                        aboutData: remote.aboutData ? { ...allClassesStore[cid].aboutData, ...remote.aboutData } : allClassesStore[cid].aboutData,
-                        scheduleData: remote.hasSchedule ? (Array.isArray(remote.scheduleData) ? remote.scheduleData : []) : allClassesStore[cid].scheduleData,
-                        students: remote.hasStudents ? (Array.isArray(remote.students) ? remote.students : []) : allClassesStore[cid].students,
-                        newsItems: remote.hasNews ? (Array.isArray(remote.newsItems) ? remote.newsItems.filter(n => !isNewsExpired(n)) : []) : allClassesStore[cid].newsItems
-                    };
-                    allClassesStore[cid] = filterPermanentlyDeletedForClass(cid, nextObj);
+                    allClassesStore[cid].newsItems = remoteNews.filter(n => n && !isNewsExpired(n));
+                    allClassesStore[cid] = filterPermanentlyDeletedForClass(cid, allClassesStore[cid]);
                     saveAllClassesStore();
-                    if (currentClassId === cid) {
-                        if (!isAboutEditing) renderAboutView();
-                        if (!isScheduleEditing) renderSchedule();
-                        if (!isStudentsEditing) renderStudents();
-                        if (!isNewsEditing) renderNews();
+                    if (currentClassId === cid && !isNewsEditing) {
+                        renderNews();
                     }
                     updateRedDotsUI();
                 });
                 schoolAllClassesRealtimeRefs.push(cRef);
-
-                const mRef = fbDb.ref(getClassMediaFbPath(sKey, cid));
-                const dRef = fbDb.ref(getClassDeletedMediaFbPath(sKey, cid));
-                const syncBgMedia = async () => {
-                    try {
-                        const [dSnap, mSnap] = await Promise.all([
-                            fbDb.ref(getClassDeletedMediaFbPath(sKey, cid)).once('value'),
-                            fbDb.ref(getClassMediaFbPath(sKey, cid)).once('value')
-                        ]);
-                        ensureDeletedRegistryShape();
-                        const scopedKey = sKey + '::' + cid;
-                        const delSet = new Set(permanentlyDeleted.media[scopedKey] || []);
-                        const dVal = dSnap.val();
-                        if (dVal && typeof dVal === 'object') {
-                            Object.values(dVal).forEach(entry => { if (entry && entry.sig) delSet.add(entry.sig); });
-                            permanentlyDeleted.media[scopedKey] = Array.from(delSet);
-                            try { localStorage.setItem(DELETED_ITEMS_KEY, JSON.stringify(permanentlyDeleted)); } catch (e) {}
-                        }
-                        const mVal = mSnap.val();
-                        const items = [];
-                        if (mVal && typeof mVal === 'object') {
-                            Object.keys(mVal).forEach(k => {
-                                const m = mVal[k];
-                                if (!m || typeof m !== 'object' || !m.src) return;
-                                const sig = m.sig || mediaSignature(m);
-                                if (delSet.has(sig)) return;
-                                items.push({ ...m, mediaId: m.mediaId || k, sig });
-                            });
-                        }
-                        items.sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
-                        if (!allClassesStore[cid]) allClassesStore[cid] = createDefaultClassData(cid);
-                        allClassesStore[cid].mediaItems = items;
-                        saveAllClassesStore();
-                        updateRedDotsUI();
-                    } catch (e) {}
-                };
-                mRef.on('value', syncBgMedia);
-                dRef.on('value', syncBgMedia);
-                schoolAllClassesRealtimeRefs.push(mRef, dRef);
             });
         }
 
@@ -3493,21 +3445,20 @@
             return itemObj;
         }
 
+        let _saveStoreTimer = null;
         function saveAllClassesStore() {
-            try {
-                const sid = getActiveSchoolId();
-                const bucket = ensureSchoolBucket(sid);
-                bucket.allClassesStore = deepClone(allClassesStore);
-                bucket.teacherNewsData = deepClone(teacherNewsData);
-                bucket.teacherChatMessages = deepClone(teacherChatMessages);
-                saveSchoolStoresMap();
-                CLASS_IDS.forEach(id => {
-                    if (allClassesStore[id]) {
-                        localStorage.setItem(`maktab5_class_${id}_v1__school_${sid}`, JSON.stringify(allClassesStore[id]));
-                    }
-                });
-                localStorage.setItem(`maktab5_all_classes_v1__school_${sid}`, JSON.stringify(allClassesStore));
-            } catch (e) {}
+            if (_saveStoreTimer) clearTimeout(_saveStoreTimer);
+            _saveStoreTimer = setTimeout(() => {
+                _saveStoreTimer = null;
+                try {
+                    const sid = getActiveSchoolId();
+                    const bucket = ensureSchoolBucket(sid);
+                    bucket.allClassesStore = deepClone(allClassesStore);
+                    bucket.teacherNewsData = deepClone(teacherNewsData);
+                    bucket.teacherChatMessages = deepClone(teacherChatMessages);
+                    saveSchoolStoresMap();
+                } catch (e) {}
+            }, 120);
         }
 
         let currentClassId = null;
@@ -5400,19 +5351,12 @@
             showSyncToast("🔄 Jonli chat ulangan", "ok");
         }
 
-        setInterval(async () => {
-            if (document.hidden || !currentClassId) return;
-            await loadSharedDataFromGitHub();
+        // E'lonlar va chatlar Firebase real-time listenerlar orqali bir zumda yangilanadi
+        setInterval(() => {
+            if (document.hidden) return;
             pruneExpiredAnnouncements();
-            const chatSec = document.getElementById('chat');
-            if (chatSec && chatSec.classList.contains('active')) renderChatMessages();
-            const newsSec = document.getElementById('news');
-            if (newsSec && newsSec.classList.contains('active') && !isNewsEditing) renderNews();
-            const schedSec = document.getElementById('schedule');
-            if (schedSec && schedSec.classList.contains('active') && !isScheduleEditing) renderSchedule();
-            const studSec = document.getElementById('students');
-            if (studSec && studSec.classList.contains('active') && !isStudentsEditing) renderStudents();
-        }, 9000);
+            updateRedDotsUI();
+        }, 15000);
 
         function compressImageToDataURL(file, maxW = 900, quality = 0.78) {
             return new Promise((resolve, reject) => {
@@ -6407,7 +6351,7 @@
 
         function executePushNow() {
             const cfg = getAutoRepoConfig();
-            if (!cfg.token) return Promise.resolve();
+            if (!cfg || !cfg.token) return Promise.resolve();
 
             _githubPushChain = _githubPushChain.then(async () => {
                 saveAllClassesStore();
@@ -6511,7 +6455,7 @@
 
         function pushAllToGitHub(delayMs = 350) {
             const cfg = getAutoRepoConfig();
-            if (!cfg.token) return Promise.resolve();
+            if (!cfg || !cfg.token) return Promise.resolve();
             if (_githubPushTimer) clearTimeout(_githubPushTimer);
             if (!delayMs) return executePushNow();
             return new Promise((resolve) => {
@@ -7086,7 +7030,7 @@
             }
         }
 
-        for (let i = 0; i < 24; i++) {
+        for (let i = 0; i < 12; i++) {
             particles.push(new Particle());
         }
 
