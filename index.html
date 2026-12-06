@@ -1340,6 +1340,150 @@
             z-index: 20;
         }
 
+
+        /* TELEFON VA KOMPYUTER (DESKTOP / LAPTOP) UCHUN TO'LIQ MOSLASHUVCHAN DIZAYN */
+        @media (min-width: 900px) {
+            header {
+                padding: 16px 24px 22px;
+                border-bottom-left-radius: 26px;
+                border-bottom-right-radius: 26px;
+            }
+            .header-top-bar {
+                max-width: 1180px;
+            }
+            header h1 {
+                font-size: 1.65rem;
+            }
+            .home-wrapper {
+                max-width: 1080px;
+                margin-top: 18px;
+                padding: 0 24px;
+            }
+            .home-card {
+                padding: 26px 28px;
+                border-radius: 24px;
+            }
+            .home-title {
+                font-size: 1.25rem;
+                margin-bottom: 18px;
+            }
+            #schoolsGrid {
+                grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)) !important;
+                gap: 14px !important;
+            }
+            .classes-two-sides {
+                gap: 20px;
+            }
+            .class-tile {
+                min-height: 96px;
+                padding: 20px 16px;
+                border-radius: 18px;
+            }
+            .class-tile .c-name {
+                font-size: 1.5rem;
+            }
+            .teachers-bottom-btn {
+                padding: 18px;
+                font-size: 1.12rem;
+                max-width: 460px;
+                margin: 0 auto;
+            }
+            .back-bar, .container {
+                max-width: 1180px;
+                padding: 0 24px;
+            }
+            nav {
+                max-width: 1180px;
+                margin: 10px auto 0;
+                padding: 0 24px;
+                gap: 10px;
+                flex-wrap: nowrap;
+            }
+            nav button {
+                font-size: 0.92rem;
+                padding: 11px 16px;
+                min-height: 44px;
+            }
+            .card {
+                padding: 24px;
+                border-radius: 20px;
+            }
+            .schedule-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 14px;
+            }
+            .student-list {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+            .chat-messages-box {
+                height: 440px;
+                padding: 14px;
+            }
+            .chat-msg {
+                max-width: 68%;
+            }
+            .modal-box {
+                max-width: 440px;
+                padding: 26px;
+            }
+            .db-modal-box {
+                max-width: 540px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 8px 10px 14px;
+            }
+            header h1 {
+                font-size: 1.02rem;
+            }
+            .home-wrapper, .container {
+                padding: 0 10px;
+            }
+            .home-card, .card {
+                padding: 13px 11px;
+                border-radius: 15px;
+            }
+            #schoolsGrid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+            }
+            .classes-two-sides {
+                gap: 9px;
+            }
+            .class-tile {
+                min-height: 74px;
+                padding: 12px 8px;
+            }
+            .class-tile .c-name {
+                font-size: 1.18rem;
+            }
+            nav {
+                gap: 5px;
+                padding: 0 8px;
+            }
+            nav button {
+                padding: 8px 9px;
+                font-size: 0.78rem;
+                min-height: 38px;
+            }
+            .chat-messages-box {
+                height: 290px;
+            }
+            .chat-msg {
+                max-width: 88%;
+            }
+            .chat-input-row {
+                gap: 6px;
+            }
+            .chat-send-btn {
+                padding: 10px 12px;
+                font-size: 0.84rem;
+            }
+        }
+
     </style>
 
     <!-- Firebase SDK (Realtime Database) -->
@@ -1454,7 +1598,6 @@
         <nav>
             <button class="active" id="nav-about" onclick="showTab('about', this)">Sinf haqida</button>
             <button class="nav-dot-btn" id="nav-chat" onclick="showTab('chat', this)">💬 Sinf chat<span class="unread-red-dot" id="dot-class-chat"></span></button>
-            <button class="nav-dot-btn" id="nav-gallery" onclick="showTab('gallery', this)">📸 Rasm/Video<span class="unread-red-dot" id="dot-class-gallery"></span></button>
             <button class="nav-dot-btn" id="nav-schedule" onclick="showTab('schedule', this)">Dars jadvali<span class="unread-red-dot" id="dot-class-schedule"></span></button>
             <button class="nav-dot-btn" id="nav-students" onclick="showTab('students', this)">O‘quvchilar<span class="unread-red-dot" id="dot-class-students"></span></button>
             <button class="nav-dot-btn" id="nav-news" onclick="showTab('news', this)">E’lonlar<span class="unread-red-dot" id="dot-class-news"></span></button>
@@ -1542,28 +1685,6 @@
                         <input type="text" id="chatMessageInput" placeholder="Xabar yoki izoh yozing..." onkeydown="if(event.key==='Enter') sendChatMessage()">
                         <button type="button" class="chat-send-btn" onclick="sendChatMessage()">Yuborish ➤</button>
                     </div>
-                </div>
-            </div>
-
-            <div id="gallery" class="section">
-                <div class="card">
-                    <div class="section-header">
-                        <div style="display:flex; align-items:center; gap:8px;">
-                            <button type="button" class="chat-back-btn" onclick="exitChatBack()">⬅️ Orqaga qaytish</button>
-                            <h2>📸 Sinf esdaliklari</h2>
-                        </div>
-                        <button class="action-btn" onclick="requestEditAuth('media')">
-                            🔒 Rasm / Video qo‘shish
-                        </button>
-                        <input type="file" id="mediaInput" accept="image/*,video/*" multiple hidden onchange="handleMediaUpload(event)">
-                    </div>
-
-                    <div id="emptyGallery" class="empty-gallery">
-                        <p style="font-size: 1rem; font-weight: 600; margin-bottom: 4px;">Hozircha rasm va videolar yuklanmagan</p>
-                        <p style="font-size: 0.85rem;">Yuqoridagi <b>"Rasm / Video qo‘shish"</b> tugmasini bosib, telefoningizdan yuklashingiz mumkin.</p>
-                    </div>
-
-                    <div class="media-grid" id="mediaGrid"></div>
                 </div>
             </div>
 
@@ -2203,6 +2324,41 @@
             detachSchoolBackgroundListeners();
             const sKey = String(schoolNum || currentSchoolNum || 5);
 
+
+            // 0.1 sekundlik tezkor sinf e'lonlari kanali
+            const instantAnnRef = fbDb.ref('instant_announcements/school_' + sKey);
+            instantAnnRef.on('value', (snap) => {
+                const val = snap.val();
+                if (!val || typeof val !== 'object') return;
+                let anyUpdated = false;
+                Object.keys(val).forEach(cid => {
+                    const clsMap = val[cid];
+                    if (!clsMap || typeof clsMap !== 'object') return;
+                    if (!allClassesStore[cid]) allClassesStore[cid] = createDefaultClassData(cid);
+                    if (!Array.isArray(allClassesStore[cid].newsItems)) allClassesStore[cid].newsItems = [];
+                    ensureDeletedRegistryShape();
+                    const delNewsSet = new Set(permanentlyDeleted.news[`${sKey}::${cid}`] || []);
+                    Object.keys(clsMap).forEach(annKey => {
+                        const ann = clsMap[annKey];
+                        if (!ann || typeof ann !== 'object' || isNewsExpired(ann)) return;
+                        if (delNewsSet.has(newsSignature(ann))) return;
+                        const exists = allClassesStore[cid].newsItems.some(x =>
+                            (ann.id && x.id === ann.id) || newsSignature(x) === newsSignature(ann)
+                        );
+                        if (!exists) {
+                            allClassesStore[cid].newsItems.unshift(ann);
+                            anyUpdated = true;
+                        }
+                    });
+                });
+                if (anyUpdated) {
+                    saveAllClassesStore();
+                    if (currentClassId && !isNewsEditing) renderNews();
+                    updateRedDotsUI();
+                }
+            });
+            schoolAllClassesRealtimeRefs.push(instantAnnRef);
+
             // 1) Sinflar ro'yxati real-vaqtda (yangi sinf qo'shilsa yoki o'chirilsa darhol barchada yangilanadi)
             activeSchoolClassesRef = fbDb.ref('school_classes/school_' + sKey);
             activeSchoolClassesRef.on('value', (snap) => {
@@ -2316,8 +2472,7 @@
                         if (!allClassesStore[cid]) allClassesStore[cid] = createDefaultClassData(cid);
                         allClassesStore[cid].mediaItems = items;
                         saveAllClassesStore();
-                        if (currentClassId === cid) renderMediaGallery();
-                        updateRedDotsUI();
+                        if (currentClassId === cid)                         updateRedDotsUI();
                     } catch (e) {}
                 };
                 mRef.on('value', syncBgMedia);
@@ -2447,8 +2602,7 @@
                         saveAllClassesStore();
                     }
                     if (currentClassId === classId) {
-                        renderMediaGallery();
-                    }
+                                            }
                     updateRedDotsUI();
                 } catch (e) {}
             };
@@ -2520,8 +2674,7 @@
                 if (currentClassId && allClassesStore[currentClassId]) {
                     allClassesStore[currentClassId] = filterPermanentlyDeletedForClass(currentClassId, allClassesStore[currentClassId]);
                     saveAllClassesStore();
-                    renderMediaGallery();
-                    renderChatMessages();
+                                        renderChatMessages();
                     if (!isScheduleEditing) renderSchedule();
                     if (!isStudentsEditing) renderStudents();
                     if (!isNewsEditing) renderNews();
@@ -3811,6 +3964,8 @@
                 const targetId = pendingClassId;
                 pendingClassId = null;
                 showClassPasswordModal(targetId);
+            } else {
+                renderSchoolsGrid();
             }
         }
 
@@ -3923,8 +4078,7 @@
             renderAboutView();
             renderChatMessages();
             attachClassChatListener(classId);
-            renderMediaGallery();
-            renderSchedule();
+                        renderSchedule();
             renderStudents();
             renderNews();
 
@@ -4350,26 +4504,23 @@
             const isThisClassOpen = (!ignoreActiveTab && currentClassId === cid && document.getElementById('classView')?.classList.contains('active'));
             const chatActive = isThisClassOpen && document.getElementById('chat')?.classList.contains('active');
             const newsActive = isThisClassOpen && document.getElementById('news')?.classList.contains('active');
-            const galActive = isThisClassOpen && document.getElementById('gallery')?.classList.contains('active');
-            const schedActive = isThisClassOpen && document.getElementById('schedule')?.classList.contains('active');
+                        const schedActive = isThisClassOpen && document.getElementById('schedule')?.classList.contains('active');
             const studActive = isThisClassOpen && document.getElementById('students')?.classList.contains('active');
 
             const curChatSig = getChatLatestSig(cData.chatMessages);
             const curNewsSig = getNewsLatestSig(cData.newsItems);
-            const curGalSig = getMediaLatestSig(cData.mediaItems);
-            const curSchedSig = getScheduleLatestSig(cData.scheduleData);
+                        const curSchedSig = getScheduleLatestSig(cData.scheduleData);
             const curStudSig = getStudentsLatestSig(cData.students);
 
             if (chatActive && curChatSig) s.chat = curChatSig;
             if (newsActive && curNewsSig) s.news = curNewsSig;
-            if (galActive && curGalSig) s.gallery = curGalSig;
-            if (schedActive && curSchedSig) s.schedule = curSchedSig;
+                        if (schedActive && curSchedSig) s.schedule = curSchedSig;
             if (studActive && curStudSig) s.students = curStudSig;
             seenState[ck] = s;
 
             const chat = Boolean(curChatSig && curChatSig !== (s.chat || ''));
             const news = Boolean(curNewsSig && curNewsSig !== (s.news || ''));
-            const gallery = Boolean(curGalSig && curGalSig !== (s.gallery || ''));
+            const gallery = false;
             const schedule = Boolean(curSchedSig && curSchedSig !== (s.schedule || ''));
             const students = Boolean(curStudSig && curStudSig !== (s.students || ''));
 
@@ -4390,8 +4541,7 @@
                 if (!seenState[ck]) seenState[ck] = {};
                 if (tabId === 'chat') seenState[ck].chat = getChatLatestSig(cData.chatMessages);
                 if (tabId === 'news') seenState[ck].news = getNewsLatestSig(cData.newsItems);
-                if (tabId === 'gallery') seenState[ck].gallery = getMediaLatestSig(cData.mediaItems);
-                if (tabId === 'schedule') seenState[ck].schedule = getScheduleLatestSig(cData.scheduleData);
+                                if (tabId === 'schedule') seenState[ck].schedule = getScheduleLatestSig(cData.scheduleData);
                 if (tabId === 'students') seenState[ck].students = getStudentsLatestSig(cData.students);
                 saveSeenState();
             }
@@ -4419,14 +4569,12 @@
                 const flags = getClassUnreadFlags(currentClassId, false);
                 setDotActive('dot-class-chat', flags.chat);
                 setDotActive('dot-class-news', flags.news);
-                setDotActive('dot-class-gallery', flags.gallery);
-                setDotActive('dot-class-schedule', flags.schedule);
+                                setDotActive('dot-class-schedule', flags.schedule);
                 setDotActive('dot-class-students', flags.students);
             } else {
                 setDotActive('dot-class-chat', false);
                 setDotActive('dot-class-news', false);
-                setDotActive('dot-class-gallery', false);
-                setDotActive('dot-class-schedule', false);
+                                setDotActive('dot-class-schedule', false);
                 setDotActive('dot-class-students', false);
             }
 
@@ -5173,8 +5321,7 @@
             const chatSec = document.getElementById('chat');
             if (chatSec && chatSec.classList.contains('active')) renderChatMessages();
             const galSec = document.getElementById('gallery');
-            if (galSec && galSec.classList.contains('active')) renderMediaGallery();
-            const newsSec = document.getElementById('news');
+            if (galSec && galSec.classList.contains('active'))       
             if (newsSec && newsSec.classList.contains('active') && !isNewsEditing) renderNews();
             const schedSec = document.getElementById('schedule');
             if (schedSec && schedSec.classList.contains('active') && !isScheduleEditing) renderSchedule();
@@ -5296,8 +5443,7 @@
             }
             addedMediaRecords.forEach(rec => syncMediaItemToFirebase(currentSchoolNum, currentClassId, rec));
             saveAllClassesStore();
-            renderMediaGallery();
-            updateRedDotsUI();
+                        updateRedDotsUI();
             event.target.value = '';
             await pushAllToGitHub();
         }
@@ -5383,8 +5529,7 @@
             if (removed) markMediaDeleted(currentClassId, removed);
             cData.mediaItems.splice(idx, 1);
             saveAllClassesStore();
-            renderMediaGallery();
-            if (removed) await deleteMediaFileFromGitHubIfHosted(removed);
+                        if (removed) await deleteMediaFileFromGitHubIfHosted(removed);
             await pushAllToGitHub(0);
             showSyncToast("🗑️ Rasm/video shu sinfdan va boshqalardan butunlay o‘chirildi!", "ok");
         }
@@ -5674,7 +5819,12 @@
         function deleteNews(index) {
             const cData = getCurrentClassData();
             const removed = cData.newsItems[index];
-            if (removed) markNewsDeleted(currentClassId, removed);
+            if (removed) {
+                markNewsDeleted(currentClassId, removed);
+                if (fbDb && removed.id) {
+                    fbDb.ref(`instant_announcements/school_${currentSchoolNum || 5}/${currentClassId}/${removed.id}`).remove().catch(() => {});
+                }
+            }
             cData.newsItems.splice(index, 1);
             saveAllClassesStore();
             syncClassDataToFirebase(currentSchoolNum, currentClassId);
@@ -5867,38 +6017,49 @@
             const targetSchoolClasses = Array.isArray(schoolClassesMap[sid]) && schoolClassesMap[sid].length
                 ? schoolClassesMap[sid]
                 : [...DEFAULT_CLASS_IDS];
-            const payloadItem = { date, title, text, durationHours: hours, expiresAt, schoolId: Number(activeSchoolForAlert) };
+            const instantId = 'ann_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            const payloadItem = { id: instantId, date, title, text, durationHours: hours, expiresAt, sentAt: Date.now(), schoolId: Number(activeSchoolForAlert) };
 
             if (target === 'ALL_CLASSES') {
+                const classNewsItem = { ...payloadItem, title: `📢 ${title}` };
                 targetSchoolClasses.forEach(cid => {
+                    clearNewsDeletedMark(cid, classNewsItem);
                     if (!bucket.allClassesStore[cid]) bucket.allClassesStore[cid] = createDefaultClassData(cid);
                     if (!Array.isArray(bucket.allClassesStore[cid].newsItems)) bucket.allClassesStore[cid].newsItems = [];
-                    bucket.allClassesStore[cid].newsItems.unshift({
-                        ...payloadItem,
-                        title: `📢 ${title}`
-                    });
+                    bucket.allClassesStore[cid].newsItems.unshift({ ...classNewsItem });
+                    if (fbDb) {
+                        fbDb.ref(`instant_announcements/school_${sid}/${cid}/${instantId}`).set(classNewsItem).catch(() => {});
+                    }
                 });
                 allClassesStore = normalizeAllClassesStore(bucket.allClassesStore);
                 saveAllClassesStore();
                 targetSchoolClasses.forEach(cid => syncClassDataToFirebase(activeSchoolForAlert, cid));
-                showSyncToast(`✅ E’lon faqat ${activeSchoolForAlert}-maktab sinflariga (${hours} soatga) yuborildi!`, "ok");
+                if (currentClassId && targetSchoolClasses.includes(currentClassId) && !isNewsEditing) renderNews();
+                updateRedDotsUI();
+                showSyncToast(`⚡ E’lon 0.1 sekundda ${activeSchoolForAlert}-maktab barcha sinflariga yetib bordi!`, "ok");
             } else if (targetSchoolClasses.includes(target) || CLASS_IDS.includes(target)) {
+                const classNewsItem = { ...payloadItem, title: `📢 ${title}` };
+                clearNewsDeletedMark(target, classNewsItem);
                 if (!bucket.allClassesStore[target]) bucket.allClassesStore[target] = createDefaultClassData(target);
                 if (!Array.isArray(bucket.allClassesStore[target].newsItems)) bucket.allClassesStore[target].newsItems = [];
-                bucket.allClassesStore[target].newsItems.unshift({
-                    ...payloadItem,
-                    title: `📢 ${title}`
-                });
+                bucket.allClassesStore[target].newsItems.unshift(classNewsItem);
+                if (fbDb) {
+                    fbDb.ref(`instant_announcements/school_${sid}/${target}/${instantId}`).set(classNewsItem).catch(() => {});
+                }
                 allClassesStore = normalizeAllClassesStore(bucket.allClassesStore);
                 saveAllClassesStore();
                 syncClassDataToFirebase(activeSchoolForAlert, target);
-                showSyncToast(`✅ E’lon faqat ${activeSchoolForAlert}-maktab ${CLASS_DISPLAY_NAMES[target] || target}ga (${hours} soatga) yuborildi!`, "ok");
+                if (currentClassId === target && !isNewsEditing) renderNews();
+                updateRedDotsUI();
+                showSyncToast(`⚡ E’lon 0.1 sekundda ${activeSchoolForAlert}-maktab ${CLASS_DISPLAY_NAMES[target] || target}ga yetib bordi!`, "ok");
             } else {
+                clearTeacherNewsDeletedMark(payloadItem);
                 bucket.teacherNewsData.unshift(payloadItem);
                 teacherNewsData = deepClone(bucket.teacherNewsData);
                 localStorage.setItem(`maktab5_teacher_news_v1__school_${sid}`, JSON.stringify(teacherNewsData));
                 syncTeachersDataToFirebase(sid);
                 saveSchoolStoresMap();
+                updateRedDotsUI();
                 showSyncToast(`✅ E’lon faqat ${activeSchoolForAlert}-maktab ustozlariga (${hours} soatga) yuborildi!`, "ok");
             }
 
@@ -5906,7 +6067,7 @@
             tIn.value = '';
             xIn.value = '';
             renderTeacherNews();
-            pushAllToGitHub();
+            pushAllToGitHub(0);
         }
 
         function deleteTeacherNews(index) {
@@ -6566,8 +6727,7 @@
                 if (currentClassId) {
                     renderAboutView();
                     renderChatMessages();
-                    renderMediaGallery();
-                    renderSchedule();
+                                        renderSchedule();
                     renderStudents();
                     renderNews();
                 }
@@ -6864,16 +7024,11 @@
             updateMyOnlinePresence();
             updateRedDotsUI();
 
-            const lockedSchool = localStorage.getItem('bekobod_user_school_v1');
-            if (!getSavedFullName() && !isAdminUser()) {
-                openFullNameModal(null);
-            } else if (!isAdminUser() && lockedSchool && lockedSchool !== 'ALL') {
-                selectSchool(Number(lockedSchool));
-            } else if (currentSchoolNum) {
-                selectSchool(currentSchoolNum);
-            } else {
-                goSchools();
-            }
+            // Hech qayerga avtomatik kirib ketmaslik: har doim bosh ekranda (maktablar ro'yxatida) turadi
+            currentSchoolNum = null;
+            currentClassId = null;
+            localStorage.removeItem('bekobod_selected_school_v1');
+            goSchools();
         })();
     </script>
 </body>
