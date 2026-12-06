@@ -2325,6 +2325,36 @@
             const sKey = String(schoolNum || currentSchoolNum || 5);
 
 
+            // 0.1 sekundlik tezkor ustozlar e'lonlari kanali
+            const instantTeacherAnnRef = fbDb.ref('instant_teacher_announcements/school_' + sKey);
+            instantTeacherAnnRef.on('value', (snap) => {
+                const val = snap.val();
+                if (!val || typeof val !== 'object') return;
+                ensureDeletedRegistryShape();
+                const delTNSet = new Set(permanentlyDeleted.teacherNews || []);
+                let updatedT = false;
+                Object.keys(val).forEach(k => {
+                    const ann = val[k];
+                    if (!ann || typeof ann !== 'object' || isNewsExpired(ann)) return;
+                    if (delTNSet.has(newsSignature(ann))) return;
+                    const exists = teacherNewsData.some(x => (ann.id && x.id === ann.id) || newsSignature(x) === newsSignature(ann));
+                    if (!exists) {
+                        teacherNewsData.unshift(ann);
+                        updatedT = true;
+                    }
+                });
+                if (updatedT) {
+                    const b = ensureSchoolBucket(sKey);
+                    b.teacherNewsData = deepClone(teacherNewsData);
+                    saveSchoolStoresMap();
+                    localStorage.setItem('maktab5_teacher_news_v1', JSON.stringify(teacherNewsData));
+                    localStorage.setItem(`maktab5_teacher_news_v1__school_${sKey}`, JSON.stringify(teacherNewsData));
+                    if (!isTeacherNewsEditing) renderTeacherNews();
+                    updateRedDotsUI();
+                }
+            });
+            schoolAllClassesRealtimeRefs.push(instantTeacherAnnRef);
+
             // 0.1 sekundlik tezkor sinf e'lonlari kanali
             const instantAnnRef = fbDb.ref('instant_announcements/school_' + sKey);
             instantAnnRef.on('value', (snap) => {
@@ -2472,7 +2502,7 @@
                         if (!allClassesStore[cid]) allClassesStore[cid] = createDefaultClassData(cid);
                         allClassesStore[cid].mediaItems = items;
                         saveAllClassesStore();
-                        if (currentClassId === cid)                         updateRedDotsUI();
+                        updateRedDotsUI();
                     } catch (e) {}
                 };
                 mRef.on('value', syncBgMedia);
@@ -2601,8 +2631,7 @@
                         allClassesStore[classId].mediaItems = items;
                         saveAllClassesStore();
                     }
-                    if (currentClassId === classId) {
-                                            }
+
                     updateRedDotsUI();
                 } catch (e) {}
             };
@@ -2624,7 +2653,7 @@
                     aboutData: remote.aboutData ? { ...allClassesStore[classId].aboutData, ...remote.aboutData } : allClassesStore[classId].aboutData,
                     scheduleData: remote.hasSchedule ? (Array.isArray(remote.scheduleData) ? remote.scheduleData : []) : allClassesStore[classId].scheduleData,
                     students: remote.hasStudents ? (Array.isArray(remote.students) ? remote.students : []) : allClassesStore[classId].students,
-                    newsItems: remote.hasNews ? (Array.isArray(remote.newsItems) ? remote.newsItems.filter(n => !isNewsExpired(n)) : []) : allClassesStore[cid]?.newsItems || allClassesStore[classId].newsItems
+                    newsItems: remote.hasNews ? (Array.isArray(remote.newsItems) ? remote.newsItems.filter(n => !isNewsExpired(n)) : []) : allClassesStore[classId].newsItems
                 });
                 allClassesStore[classId] = merged;
                 saveAllClassesStore();
@@ -5320,8 +5349,7 @@
             pruneExpiredAnnouncements();
             const chatSec = document.getElementById('chat');
             if (chatSec && chatSec.classList.contains('active')) renderChatMessages();
-            const galSec = document.getElementById('gallery');
-            if (galSec && galSec.classList.contains('active'))       
+            const newsSec = document.getElementById('news');
             if (newsSec && newsSec.classList.contains('active') && !isNewsEditing) renderNews();
             const schedSec = document.getElementById('schedule');
             if (schedSec && schedSec.classList.contains('active') && !isScheduleEditing) renderSchedule();
@@ -5801,18 +5829,23 @@
             const text = textInput.value.trim();
 
             if (title && text) {
-                const newItem = { date, title, text, durationHours: hours, expiresAt };
+                const sKey = String(currentSchoolNum || localStorage.getItem('bekobod_user_school_v1') || 5);
+                const instantId = 'ann_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+                const newItem = { id: instantId, date, title, text, durationHours: hours, expiresAt, sentAt: Date.now(), schoolId: Number(sKey) };
                 clearNewsDeletedMark(currentClassId, newItem);
                 getCurrentClassData().newsItems.unshift(newItem);
                 saveAllClassesStore();
-                syncClassDataToFirebase(currentSchoolNum, currentClassId);
+                if (fbDb && currentClassId) {
+                    fbDb.ref(`instant_announcements/school_${sKey}/${currentClassId}/${instantId}`).set(newItem).catch(() => {});
+                }
+                syncClassDataToFirebase(sKey, currentClassId);
                 dateInput.value = '';
                 titleInput.value = '';
                 textInput.value = '';
                 renderNews();
                 updateRedDotsUI();
                 pushAllToGitHub(0);
-                showSyncToast(`✅ E’lon ${hours} soatga joylandi!`, "ok");
+                showSyncToast(`⚡ E’lon ${hours} soatga barcha qurilmalarga yuborildi!`, "ok");
             }
         }
 
@@ -6056,11 +6089,15 @@
                 clearTeacherNewsDeletedMark(payloadItem);
                 bucket.teacherNewsData.unshift(payloadItem);
                 teacherNewsData = deepClone(bucket.teacherNewsData);
+                localStorage.setItem('maktab5_teacher_news_v1', JSON.stringify(teacherNewsData));
                 localStorage.setItem(`maktab5_teacher_news_v1__school_${sid}`, JSON.stringify(teacherNewsData));
+                if (fbDb) {
+                    fbDb.ref(`instant_teacher_announcements/school_${sid}/${instantId}`).set(payloadItem).catch(() => {});
+                }
                 syncTeachersDataToFirebase(sid);
                 saveSchoolStoresMap();
                 updateRedDotsUI();
-                showSyncToast(`✅ E’lon faqat ${activeSchoolForAlert}-maktab ustozlariga (${hours} soatga) yuborildi!`, "ok");
+                showSyncToast(`⚡ E’lon 0.1 sekundda ${activeSchoolForAlert}-maktab ustozlariga (${hours} soatga) yuborildi!`, "ok");
             }
 
             dIn.value = '';
