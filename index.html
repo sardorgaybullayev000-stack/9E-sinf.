@@ -3522,6 +3522,8 @@
             return allClassesStore[currentClassId];
         }
 
+        const SOLE_ADMIN_ID = '536849';
+        const SOLE_ADMIN_NAME = 'Gaybullayev Sardor';
         const ADMIN_MODE_KEY = 'bekobod_is_admin_v1';
         const USER_ID_KEY = 'bekobod_user_id_v1';
         const REGISTERED_USERS_KEY = 'bekobod_registered_users_v1';
@@ -3604,7 +3606,7 @@
 
         function generateUniqueUserId() {
             const usedIds = new Set(Object.keys(registeredUsersMap || {}));
-            usedIds.add('100001');
+            usedIds.add(SOLE_ADMIN_ID);
             let candidate = '';
             let guard = 0;
             do {
@@ -3807,18 +3809,27 @@
 
         function applyUserPermissionsLocally(rec) {
             if (!rec || typeof rec !== 'object') return;
-            const uid = getMyUserId();
-            if (uid) {
-                registeredUsersMap[uid] = rec;
+            const uid = String(getMyUserId() || '').trim();
+            const isSoleAdmin = (uid === SOLE_ADMIN_ID) || (String(rec.id || '').trim() === SOLE_ADMIN_ID);
+            const cleanRec = {
+                ...rec,
+                id: isSoleAdmin ? SOLE_ADMIN_ID : String(rec.id || uid),
+                fullName: isSoleAdmin ? SOLE_ADMIN_NAME : (rec.fullName || ''),
+                isAdmin: isSoleAdmin,
+                allowedSchool: isSoleAdmin ? 'ALL' : String(rec.school || '5')
+            };
+            if (cleanRec.id) {
+                registeredUsersMap[cleanRec.id] = cleanRec;
+                enforceSingleAdminRule(registeredUsersMap);
                 saveRegisteredUsersMap();
             }
-            if (rec.isAdmin) {
+            if (isSoleAdmin) {
                 localStorage.setItem(ADMIN_MODE_KEY, 'true');
-                localStorage.setItem('bekobod_user_school_v1', rec.allowedSchool || 'ALL');
+                localStorage.setItem('bekobod_user_school_v1', 'ALL');
             } else {
                 localStorage.removeItem(ADMIN_MODE_KEY);
-                if (rec.school) {
-                    localStorage.setItem('bekobod_user_school_v1', String(rec.school));
+                if (cleanRec.school && cleanRec.school !== 'ALL') {
+                    localStorage.setItem('bekobod_user_school_v1', String(cleanRec.school));
                 }
             }
             updateUserIdBadge();
@@ -3855,10 +3866,39 @@
             }
         }
 
+        function enforceSingleAdminRule(usersMap) {
+            if (!usersMap || typeof usersMap !== 'object') return;
+            Object.keys(usersMap).forEach(k => {
+                const u = usersMap[k];
+                if (!u || typeof u !== 'object') return;
+                const uidStr = String(u.id || k).trim();
+                if (uidStr === SOLE_ADMIN_ID) {
+                    u.id = SOLE_ADMIN_ID;
+                    u.fullName = SOLE_ADMIN_NAME;
+                    u.isAdmin = true;
+                    u.allowedSchool = 'ALL';
+                } else if (u.isAdmin) {
+                    u.isAdmin = false;
+                    u.allowedSchool = String(u.school || '5');
+                }
+            });
+            if (!usersMap[SOLE_ADMIN_ID]) {
+                usersMap[SOLE_ADMIN_ID] = {
+                    id: SOLE_ADMIN_ID,
+                    fullName: SOLE_ADMIN_NAME,
+                    school: 'ALL',
+                    allowedSchool: 'ALL',
+                    isAdmin: true,
+                    createdAt: Date.now()
+                };
+            }
+        }
+
         function isAdminUser() {
-            if (localStorage.getItem(ADMIN_MODE_KEY) === 'true') return true;
-            const uid = getMyUserId();
-            if (uid && registeredUsersMap[uid] && registeredUsersMap[uid].isAdmin) return true;
+            const uid = String(getMyUserId() || '').trim();
+            if (uid === SOLE_ADMIN_ID) return true;
+            const normName = normalizeFullName(getSavedFullName());
+            if (normName === normalizeFullName(SOLE_ADMIN_NAME)) return true;
             return false;
         }
 
@@ -3930,19 +3970,25 @@
 
             let uid = getMyUserId();
             const devFp = getDeviceFingerprint();
-            if (!uid) {
+            const normEnteredName = normalizeFullName(fullName);
+            const isSoleAdminName = (normEnteredName === 'gaybullayev sardor' || normEnteredName === 'sardor gaybullayev');
+            if (isSoleAdminName) {
+                uid = SOLE_ADMIN_ID;
+                persistOneTimeIdEverywhere(uid);
+            } else if (!uid) {
                 if (fbDb) {
                     try {
                         const snap = await fbDb.ref('users').once('value');
                         const val = snap.val();
                         if (val && typeof val === 'object') {
                             registeredUsersMap = { ...registeredUsersMap, ...val };
+                            enforceSingleAdminRule(registeredUsersMap);
                             saveRegisteredUsersMap();
                         }
                     } catch (e) {}
                 }
                 const existingByDevice = Object.values(registeredUsersMap).find(
-                    u => u && u.id && devFp && u.deviceFp === devFp
+                    u => u && u.id && String(u.id) !== SOLE_ADMIN_ID && devFp && u.deviceFp === devFp
                 );
                 if (existingByDevice) {
                     uid = String(existingByDevice.id);
@@ -3962,20 +4008,28 @@
             localStorage.setItem('bekobod_user_school_v1', schoolVal);
 
             const existingUserData = registeredUsersMap[uid] || {};
+            const isSoleAdminUser = (String(uid) === SOLE_ADMIN_ID);
             const rec = {
                 ...existingUserData,
                 id: uid,
-                fullName,
+                fullName: isSoleAdminUser ? SOLE_ADMIN_NAME : fullName,
                 classId: classVal,
-                school: schoolVal,
-                allowedSchool: existingUserData.allowedSchool || schoolVal,
-                isAdmin: Boolean(existingUserData.isAdmin),
+                school: isSoleAdminUser ? 'ALL' : schoolVal,
+                allowedSchool: isSoleAdminUser ? 'ALL' : schoolVal,
+                isAdmin: isSoleAdminUser,
                 deviceFp: devFp,
                 oneTimeIssued: true,
                 onlineOnSite: true,
                 lastSeen: Date.now(),
                 createdAt: existingUserData.createdAt || Date.now()
             };
+            if (isSoleAdminUser) {
+                localStorage.setItem(ADMIN_MODE_KEY, 'true');
+                localStorage.setItem('bekobod_user_school_v1', 'ALL');
+            } else {
+                localStorage.removeItem(ADMIN_MODE_KEY);
+            }
+            enforceSingleAdminRule(registeredUsersMap);
             syncUserRecordToCloud(rec);
             attachMyUserListener();
             attachGlobalDeletedRegistryListener();
@@ -4834,6 +4888,10 @@
 
         async function grantAdminByUserId() {
             const uid = (document.getElementById('newAdminIdInput').value || '').trim();
+            if (uid !== SOLE_ADMIN_ID) {
+                showSyncToast("⛔ Faqat ID 536849 (Gaybullayev Sardor) yagona admin bo‘la oladi!", "err");
+                return;
+            }
             const grantChoice = document.getElementById('adminGrantSchoolSelect').value;
             if (!uid) {
                 showSyncToast("❌ Foydalanuvchi ID raqamini kiriting!", "err");
@@ -4883,25 +4941,24 @@
         function renderAdminsListBox() {
             const box = document.getElementById('adminsListBox');
             if (!box) return;
+            enforceSingleAdminRule(registeredUsersMap);
             box.innerHTML = '';
-            const adminUsers = Object.values(registeredUsersMap).filter(u => u && u.isAdmin);
-            if (adminUsers.length === 0) {
-                box.innerHTML = '<div style="color:#94a3b8; font-size:0.8rem;">Hozircha qo‘shimcha adminlar yo‘q.</div>';
-                return;
-            }
-            adminUsers.forEach((u) => {
-                const scope = (u.allowedSchool === 'ALL') ? 'Barcha maktablar + sinflar' : `${u.allowedSchool}-maktab + sinflar`;
-                const row = document.createElement('div');
-                row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px; background:rgba(15,23,42,0.85); padding:7px 10px; border-radius:8px; border:1px solid rgba(148,163,184,0.2); color:#f1f5f9;';
-                row.innerHTML = `
-                    <div>
-                        <div>👑 <b>${escapeHtml(u.fullName)}</b> <span style="color:#fde047;">(ID: ${escapeHtml(u.id)})</span></div>
-                        <div style="font-size:0.74rem; color:#93c5fd;">🔓 ${escapeHtml(scope)}</div>
-                    </div>
-                    ${u.id !== '100001' ? `<button type="button" class="del-btn" style="width:26px;height:26px;min-width:26px;" onclick="revokeAdminByUserId('${escapeHtml(u.id)}')" title="Ruxsatni bekor qilish">×</button>` : '<span style="font-size:0.72rem;color:#fde047;">Asosiy</span>'}
-                `;
-                box.appendChild(row);
-            });
+            const soleAdmin = registeredUsersMap[SOLE_ADMIN_ID] || {
+                id: SOLE_ADMIN_ID,
+                fullName: SOLE_ADMIN_NAME,
+                allowedSchool: 'ALL',
+                isAdmin: true
+            };
+            const row = document.createElement('div');
+            row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px; background:rgba(15,23,42,0.85); padding:7px 10px; border-radius:8px; border:1px solid rgba(148,163,184,0.2); color:#f1f5f9;';
+            row.innerHTML = `
+                <div>
+                    <div>👑 <b>${escapeHtml(soleAdmin.fullName)}</b> <span style="color:#fde047;">(ID: ${escapeHtml(soleAdmin.id)})</span></div>
+                    <div style="font-size:0.74rem; color:#93c5fd;">🔓 Barcha maktablar + sinflar (Yagona admin)</div>
+                </div>
+                <span style="font-size:0.72rem;color:#fde047;font-weight:700;">Asosiy admin</span>
+            `;
+            box.appendChild(row);
         }
 
         function showClassSettingsPanelModal() {
@@ -6708,6 +6765,7 @@
                             };
                         }
                     });
+                    enforceSingleAdminRule(mergedUsers);
                     registeredUsersMap = mergedUsers;
                     saveRegisteredUsersMap();
                     const myId = getMyUserId();
@@ -7046,6 +7104,43 @@
             const persistedId = readPersistedOneTimeId();
             if (persistedId) {
                 persistOneTimeIdEverywhere(persistedId);
+            }
+            if (String(persistedId) !== SOLE_ADMIN_ID && normalizeFullName(getSavedFullName()) !== normalizeFullName(SOLE_ADMIN_NAME)) {
+                localStorage.removeItem(ADMIN_MODE_KEY);
+                const curS = localStorage.getItem('bekobod_user_school_v1');
+                if (curS === 'ALL') {
+                    localStorage.setItem('bekobod_user_school_v1', '5');
+                }
+            } else {
+                persistOneTimeIdEverywhere(SOLE_ADMIN_ID);
+                localStorage.setItem(ADMIN_MODE_KEY, 'true');
+                localStorage.setItem('bekobod_user_school_v1', 'ALL');
+                if (!getSavedFullName()) {
+                    localStorage.setItem(USER_FULLNAME_KEY, SOLE_ADMIN_NAME);
+                }
+            }
+            enforceSingleAdminRule(registeredUsersMap);
+            saveRegisteredUsersMap();
+            if (fbDb) {
+                fbDb.ref('users').once('value').then((snap) => {
+                    const val = snap.val();
+                    if (val && typeof val === 'object') {
+                        Object.keys(val).forEach(k => {
+                            const u = val[k];
+                            if (u && typeof u === 'object' && String(u.id || k) !== SOLE_ADMIN_ID && u.isAdmin) {
+                                fbDb.ref('users/' + k + '/isAdmin').set(false).catch(() => {});
+                                fbDb.ref('users/' + k + '/allowedSchool').set(String(u.school || '5')).catch(() => {});
+                            }
+                        });
+                    }
+                    fbDb.ref('users/' + SOLE_ADMIN_ID).update({
+                        id: SOLE_ADMIN_ID,
+                        fullName: SOLE_ADMIN_NAME,
+                        school: 'ALL',
+                        allowedSchool: 'ALL',
+                        isAdmin: true
+                    }).catch(() => {});
+                }).catch(() => {});
             }
             updateTopLeftSettingsButton();
             renderSchoolsGrid();
